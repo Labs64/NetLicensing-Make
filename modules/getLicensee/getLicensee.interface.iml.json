@@ -1,0 +1,83 @@
+[
+  {
+    "name": "number",
+    "label": "Licensee number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "productNumber",
+    "label": "Product number",
+    "type": "text"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "aliases",
+    "label": "Aliases",
+    "type": "text"
+  },
+  {
+    "name": "markedForTransfer",
+    "label": "Marked for transfer",
+    "type": "boolean"
+  },
+  {
+    "name": "warningLevelSummary",
+    "label": "Warning level summary",
+    "type": "text"
+  },
+  {
+    "name": "email",
+    "label": "Email",
+    "type": "email"
+  },
+  {
+    "name": "fullName",
+    "label": "Full name",
+    "type": "text"
+  },
+  {
+    "name": "companyName",
+    "label": "Company name",
+    "type": "text"
+  },
+  {
+    "name": "address1",
+    "label": "Address",
+    "type": "text"
+  },
+  {
+    "name": "zip",
+    "label": "ZIP code",
+    "type": "text"
+  },
+  {
+    "name": "city",
+    "label": "City",
+    "type": "text"
+  },
+  {
+    "name": "country",
+    "label": "Country",
+    "type": "text"
+  },
+  {
+    "name": "inUse",
+    "label": "In use",
+    "type": "boolean"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  }
+]

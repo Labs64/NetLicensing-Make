@@ -1,0 +1,67 @@
+[
+  {
+    "name": "number",
+    "label": "Product number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "version",
+    "label": "Version",
+    "type": "text"
+  },
+  {
+    "name": "description",
+    "label": "Description",
+    "type": "text"
+  },
+  {
+    "name": "licenseeAutoCreate",
+    "label": "Auto-create licensees",
+    "type": "boolean"
+  },
+  {
+    "name": "licensingInfo",
+    "label": "Licensing information",
+    "type": "text"
+  },
+  {
+    "name": "licenseeSecretMode",
+    "label": "Licensee secret mode",
+    "type": "text"
+  },
+  {
+    "name": "vatMode",
+    "label": "VAT mode",
+    "type": "text"
+  },
+  {
+    "name": "inUse",
+    "label": "In use",
+    "type": "boolean"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  },
+  {
+    "name": "lists",
+    "type": "array",
+    "label": "Lists",
+    "help": "Nested entries, for example the volume discounts of a product. Each entry has a name and properties.",
+    "spec": {
+      "type": "any"
+    }
+  }
+]

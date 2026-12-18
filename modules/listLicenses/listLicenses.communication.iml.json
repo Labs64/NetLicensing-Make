@@ -1,0 +1,45 @@
+{
+  "url": "/license",
+  "method": "GET",
+  "qs": {
+    "filter": "{{'page=0;items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.licenseeNumber, ';licenseeNumber=' + replace(parameters.licenseeNumber, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+  },
+  "pagination": {
+    "qs": {
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.licenseeNumber, ';licenseeNumber=' + replace(parameters.licenseeNumber, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+    },
+    "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "number": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'name')}}",
+      "price": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'price'), parseNumber(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'price')), undefined)}}",
+      "currency": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'currency')}}",
+      "hidden": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'hidden') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'hidden') === 'false', false, undefined))}}",
+      "licenseeNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'licenseeNumber')}}",
+      "licenseTemplateNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'licenseTemplateNumber')}}",
+      "productModuleNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'productModuleNumber')}}",
+      "quantity": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'quantity'), parseNumber(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'quantity')), undefined)}}",
+      "usedQuantity": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'usedQuantity'), parseNumber(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'usedQuantity')), undefined)}}",
+      "timeVolume": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'timeVolume'), parseNumber(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'timeVolume')), undefined)}}",
+      "timeVolumePeriod": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'timeVolumePeriod')}}",
+      "maxSessions": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'maxSessions'), parseNumber(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'maxSessions')), undefined)}}",
+      "startDate": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'startDate'), parseDate(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'startDate')), undefined)}}",
+      "gracePeriod": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'gracePeriod') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'gracePeriod') === 'false', false, undefined))}}",
+      "parentFeature": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'parentFeature')}}",
+      "inUse": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(item.property, emptyarray), 'name', 'value')}}"
+    },
+    "iterate": {
+      "container": "{{body.items.item}}",
+      "condition": "{{(!get(get(parameters.matchProperties, 1), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 1), 'name')), 1) === get(get(parameters.matchProperties, 1), 'value')) && (!get(get(parameters.matchProperties, 2), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 2), 'name')), 1) === get(get(parameters.matchProperties, 2), 'value')) && (!get(get(parameters.matchProperties, 3), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 3), 'name')), 1) === get(get(parameters.matchProperties, 3), 'value')) && (!get(get(parameters.matchProperties, 4), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 4), 'name')), 1) === get(get(parameters.matchProperties, 4), 'value')) && (!get(get(parameters.matchProperties, 5), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 5), 'name')), 1) === get(get(parameters.matchProperties, 5), 'value'))}}"
+    }
+  }
+}

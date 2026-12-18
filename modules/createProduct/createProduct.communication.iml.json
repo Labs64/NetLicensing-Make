@@ -1,0 +1,37 @@
+{
+  "url": "/product",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
+    "name": "{{parameters.name}}",
+    "active": "{{parameters.active}}",
+    "number": "{{parameters.number}}",
+    "version": "{{parameters.version}}",
+    "description": "{{parameters.description}}",
+    "licenseeAutoCreate": "{{parameters.licenseeAutoCreate}}",
+    "licensingInfo": "{{parameters.licensingInfo}}",
+    "licenseeSecretMode": "{{parameters.licenseeSecretMode}}",
+    "vatMode": "{{parameters.vatMode}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "version": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'version')}}",
+      "description": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'description')}}",
+      "licenseeAutoCreate": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeAutoCreate') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeAutoCreate') === 'false', false, undefined))}}",
+      "licensingInfo": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licensingInfo')}}",
+      "licenseeSecretMode": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeSecretMode')}}",
+      "vatMode": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'vatMode')}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}",
+      "lists": "{{ifempty(body.items.item[1].list, emptyarray)}}"
+    }
+  }
+}

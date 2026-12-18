@@ -1,0 +1,23 @@
+[
+  {
+    "name": "report",
+    "type": "text",
+    "label": "Report"
+  },
+  {
+    "name": "series",
+    "type": "text",
+    "label": "Series"
+  },
+  {
+    "name": "data",
+    "type": "any",
+    "label": "Data",
+    "help": "Points as [timestamp in milliseconds, value] or [label, value]."
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Report properties"
+  }
+]

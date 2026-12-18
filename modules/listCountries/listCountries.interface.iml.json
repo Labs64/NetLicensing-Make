@@ -1,0 +1,22 @@
+[
+  {
+    "name": "code",
+    "label": "Code",
+    "type": "text"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "vatPercent",
+    "label": "VAT percent",
+    "type": "number"
+  },
+  {
+    "name": "isEu",
+    "label": "In the EU",
+    "type": "boolean"
+  }
+]

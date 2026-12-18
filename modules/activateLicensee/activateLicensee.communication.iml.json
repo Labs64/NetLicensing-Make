@@ -1,0 +1,32 @@
+{
+  "url": "/licensee/{{encodeURL(parameters.licenseeNumber)}}",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "active": "true"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "productNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productNumber')}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "aliases": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'aliases')}}",
+      "markedForTransfer": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'markedForTransfer') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'markedForTransfer') === 'false', false, undefined))}}",
+      "warningLevelSummary": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'warningLevelSummary')}}",
+      "email": "{{ifempty(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'email'), get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'eMail'))}}",
+      "fullName": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'fullName')}}",
+      "companyName": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'companyName')}}",
+      "address1": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'address1')}}",
+      "zip": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'zip')}}",
+      "city": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'city')}}",
+      "country": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'country')}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}"
+    }
+  }
+}

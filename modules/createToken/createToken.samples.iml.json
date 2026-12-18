@@ -1,0 +1,32 @@
+{
+  "number": "N-001",
+  "active": true,
+  "tokenType": "SHOP",
+  "expirationTime": "2026-09-01T00:30:00.000Z",
+  "licenseeNumber": "I-001",
+  "productNumber": "P-001",
+  "apiKeyRole": "ROLE_APIKEY_LICENSEE",
+  "vendorNumber": "V-001",
+  "bundleNumber": "B-001",
+  "licenseTemplateNumber": "LT-001",
+  "shopURL": "https://go.netlicensing.io/shop/v2/?shoptoken=00000000",
+  "customerPortalURL": "https://ui.netlicensing.io/#/portal?token=00000000",
+  "successURL": "https://example.com/thanks",
+  "cancelURL": "https://example.com/cancel",
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "tokenType": "SHOP",
+    "expirationTime": "2026-09-01T00:30:00.000Z",
+    "licenseeNumber": "I-001",
+    "productNumber": "P-001",
+    "apiKeyRole": "ROLE_APIKEY_LICENSEE",
+    "vendorNumber": "V-001",
+    "bundleNumber": "B-001",
+    "licenseTemplateNumber": "LT-001",
+    "shopURL": "https://go.netlicensing.io/shop/v2/?shoptoken=00000000",
+    "customerPortalURL": "https://ui.netlicensing.io/#/portal?token=00000000",
+    "successURL": "https://example.com/thanks",
+    "cancelURL": "https://example.com/cancel"
+  }
+}

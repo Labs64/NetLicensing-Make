@@ -1,0 +1,47 @@
+{
+  "url": "/token",
+  "method": "GET",
+  "qs": {
+    "filter": "{{'page=0;items=100' + if(parameters.tokenType, ';tokenType=' + replace(parameters.tokenType, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+  },
+  "pagination": {
+    "qs": {
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.tokenType, ';tokenType=' + replace(parameters.tokenType, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+    },
+    "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "number": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "tokenType": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'tokenType')}}",
+      "expirationTime": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'expirationTime'), parseDate(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'expirationTime')), undefined)}}",
+      "licenseeNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'licenseeNumber')}}",
+      "productNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'productNumber')}}",
+      "apiKeyRole": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'apiKeyRole')}}",
+      "vendorNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'vendorNumber')}}",
+      "bundleNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'bundleNumber')}}",
+      "licenseTemplateNumber": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'licenseTemplateNumber')}}",
+      "shopURL": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'shopURL')}}",
+      "customerPortalURL": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'customerPortalURL')}}",
+      "successURL": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'successURL')}}",
+      "cancelURL": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'cancelURL')}}",
+      "properties": "{{omit(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'privateKey')}}"
+    },
+    "iterate": {
+      "container": "{{body.items.item}}",
+      "condition": "{{(!get(get(parameters.matchProperties, 1), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 1), 'name')), 1) === get(get(parameters.matchProperties, 1), 'value')) && (!get(get(parameters.matchProperties, 2), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 2), 'name')), 1) === get(get(parameters.matchProperties, 2), 'value')) && (!get(get(parameters.matchProperties, 3), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 3), 'name')), 1) === get(get(parameters.matchProperties, 3), 'value')) && (!get(get(parameters.matchProperties, 4), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 4), 'name')), 1) === get(get(parameters.matchProperties, 4), 'value')) && (!get(get(parameters.matchProperties, 5), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 5), 'name')), 1) === get(get(parameters.matchProperties, 5), 'value'))}}"
+    }
+  }
+}

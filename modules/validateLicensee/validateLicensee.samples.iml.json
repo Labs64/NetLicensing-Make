@@ -1,0 +1,17 @@
+{
+  "licenseeNumber": "I-001",
+  "allValid": true,
+  "ttl": "2026-09-19T05:30:00.000Z",
+  "modules": [
+    {
+      "valid": true,
+      "productModuleNumber": "PM-001",
+      "productModuleName": "Subscription Module",
+      "licensingModel": "Subscription",
+      "warningLevel": "GREEN",
+      "expires": "2026-12-31T00:00:00.000Z",
+      "features": []
+    }
+  ],
+  "infos": []
+}

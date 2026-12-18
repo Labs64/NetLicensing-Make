@@ -1,0 +1,77 @@
+[
+  {
+    "name": "number",
+    "label": "Transaction number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "status",
+    "label": "Status",
+    "type": "text"
+  },
+  {
+    "name": "source",
+    "label": "Source",
+    "type": "text"
+  },
+  {
+    "name": "grandTotal",
+    "label": "Grand total",
+    "type": "number"
+  },
+  {
+    "name": "discount",
+    "label": "Discount",
+    "type": "number"
+  },
+  {
+    "name": "currency",
+    "label": "Currency",
+    "type": "text"
+  },
+  {
+    "name": "paymentMethod",
+    "label": "Payment method",
+    "type": "text"
+  },
+  {
+    "name": "licenseeNumber",
+    "label": "Licensee number",
+    "type": "text"
+  },
+  {
+    "name": "dateCreated",
+    "label": "Date created",
+    "type": "date"
+  },
+  {
+    "name": "dateClosed",
+    "label": "Date closed",
+    "type": "date"
+  },
+  {
+    "name": "inUse",
+    "label": "In use",
+    "type": "boolean"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  },
+  {
+    "name": "lists",
+    "type": "array",
+    "label": "Lists",
+    "help": "Nested entries, for example the volume discounts of a product. Each entry has a name and properties.",
+    "spec": {
+      "type": "any"
+    }
+  }
+]

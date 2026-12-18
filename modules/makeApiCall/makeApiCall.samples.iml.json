@@ -1,0 +1,22 @@
+{
+  "body": {
+    "items": {
+      "item": [
+        {
+          "type": "Product",
+          "property": [
+            {
+              "name": "number",
+              "value": "P-001"
+            }
+          ],
+          "list": []
+        }
+      ]
+    }
+  },
+  "headers": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "statusCode": 200
+}

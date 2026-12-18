@@ -1,0 +1,10 @@
+[
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "required": true,
+    "mode": "edit"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "number": "PAYPAL",
+  "active": true,
+  "paypalSubject": "billing@example.com",
+  "stripePublishableKey": "pk_live_example",
+  "stripeUserId": "acct_example"
+}

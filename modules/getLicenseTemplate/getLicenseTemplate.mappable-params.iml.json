@@ -1,0 +1,10 @@
+[
+  {
+    "name": "licenseTemplateNumber",
+    "type": "select",
+    "label": "License template number",
+    "options": "rpc://listLicenseTemplates",
+    "required": true,
+    "mode": "edit"
+  }
+]

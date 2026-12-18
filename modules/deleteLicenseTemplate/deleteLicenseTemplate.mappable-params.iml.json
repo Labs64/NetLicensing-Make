@@ -1,0 +1,17 @@
+[
+  {
+    "name": "licenseTemplateNumber",
+    "type": "select",
+    "label": "License template number",
+    "options": "rpc://listLicenseTemplates",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "forceCascade",
+    "type": "boolean",
+    "label": "Force cascade",
+    "default": false,
+    "help": "Also delete what depends on it, for example the licenses of a licensee. This cannot be undone."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "productModuleNumber",
+    "type": "text",
+    "label": "Product module number"
+  },
+  {
+    "name": "html",
+    "type": "text",
+    "label": "HTML"
+  }
+]

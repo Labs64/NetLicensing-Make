@@ -1,0 +1,21 @@
+{
+  "url": "/notification",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "name": "Make.com ({{join(parameters.events, ',')}})",
+    "events": "{{join(parameters.events, ',')}}",
+    "protocol": "WEBHOOK",
+    "endpoint": "{{webhook.url}}",
+    "payload": "{$}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "data": {
+      "externalHookId": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}"
+    }
+  }
+}

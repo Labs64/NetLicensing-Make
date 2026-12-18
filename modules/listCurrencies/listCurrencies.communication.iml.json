@@ -1,0 +1,15 @@
+{
+  "url": "/utility/currencies",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "iterate": "{{body.items.item}}",
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "name": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'name')}}"
+    }
+  }
+}

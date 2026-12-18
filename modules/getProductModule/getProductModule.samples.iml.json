@@ -1,0 +1,24 @@
+{
+  "number": "N-001",
+  "active": true,
+  "name": "Subscription Module",
+  "productNumber": "P-001",
+  "licensingModel": "Subscription",
+  "maxCheckoutValidity": 3600,
+  "yellowThreshold": 30,
+  "redThreshold": 7,
+  "nodeSecretMode": "CLIENT",
+  "inUse": false,
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "name": "Subscription Module",
+    "productNumber": "P-001",
+    "licensingModel": "Subscription",
+    "maxCheckoutValidity": "3600",
+    "yellowThreshold": "30",
+    "redThreshold": "7",
+    "nodeSecretMode": "CLIENT",
+    "inUse": "false"
+  }
+}

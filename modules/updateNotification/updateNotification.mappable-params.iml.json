@@ -1,0 +1,90 @@
+[
+  {
+    "name": "notificationNumber",
+    "type": "select",
+    "label": "Notification number",
+    "options": "rpc://listNotifications",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "events",
+    "type": "select",
+    "label": "Events",
+    "multiple": true,
+    "options": [
+      {
+        "label": "License created",
+        "value": "LICENSE_CREATED"
+      },
+      {
+        "label": "Licensee created",
+        "value": "LICENSEE_CREATED"
+      },
+      {
+        "label": "Payment transaction processed",
+        "value": "PAYMENT_TRANSACTION_PROCESSED"
+      },
+      {
+        "label": "Warning level changed",
+        "value": "WARNING_LEVEL_CHANGED"
+      }
+    ],
+    "required": false
+  },
+  {
+    "name": "endpoint",
+    "type": "url",
+    "label": "Endpoint",
+    "required": false,
+    "validate": {
+      "pattern": "^(?!.*\\*\\*\\*).*$"
+    },
+    "help": "HTTPS address to notify. A masked address (***) is not accepted."
+  },
+  {
+    "name": "payload",
+    "type": "text",
+    "label": "Payload",
+    "multiline": true,
+    "help": "Template of the body sent with the notification, such as {$} for the standard payload."
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

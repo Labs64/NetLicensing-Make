@@ -1,0 +1,8 @@
+[
+  {
+    "name": "tokenNumber",
+    "type": "text",
+    "label": "Token number",
+    "required": true
+  }
+]

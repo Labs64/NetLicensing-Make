@@ -1,0 +1,1017 @@
+{
+  "fileVersion": 1,
+  "generalCodeFiles": {
+    "base": "general/base.iml.json",
+    "common": "general/common.json",
+    "readme": "general/readme.md",
+    "groups": "modules/groups.json"
+  },
+  "components": {
+    "connection": {
+      "netlicensing": {
+        "label": "NetLicensing API key",
+        "connectionType": "basic",
+        "codeFiles": {
+          "communication": "connections/netlicensing/netlicensing.communication.iml.json",
+          "params": "connections/netlicensing/netlicensing.params.iml.json",
+          "common": null
+        }
+      }
+    },
+    "webhook": {
+      "netlicensing": {
+        "label": "NetLicensing notifications",
+        "webhookType": "web",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "webhooks/netlicensing/netlicensing.communication.iml.json",
+          "params": "webhooks/netlicensing/netlicensing.params.iml.json",
+          "attach": "webhooks/netlicensing/netlicensing.attach.iml.json",
+          "detach": "webhooks/netlicensing/netlicensing.detach.iml.json",
+          "update": null,
+          "requiredScope": null
+        }
+      }
+    },
+    "module": {
+      "listProducts": {
+        "label": "Search products",
+        "description": "Searches your products. API key role: Licensee or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listProducts/listProducts.communication.iml.json",
+          "staticParams": "modules/listProducts/listProducts.static-params.iml.json",
+          "mappableParams": "modules/listProducts/listProducts.mappable-params.iml.json",
+          "interface": "modules/listProducts/listProducts.interface.iml.json",
+          "samples": "modules/listProducts/listProducts.samples.iml.json"
+        }
+      },
+      "getProduct": {
+        "label": "Get a product",
+        "description": "Gets one product. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getProduct/getProduct.communication.iml.json",
+          "staticParams": "modules/getProduct/getProduct.static-params.iml.json",
+          "mappableParams": "modules/getProduct/getProduct.mappable-params.iml.json",
+          "interface": "modules/getProduct/getProduct.interface.iml.json",
+          "samples": "modules/getProduct/getProduct.samples.iml.json"
+        }
+      },
+      "createProduct": {
+        "label": "Create a product",
+        "description": "Creates a product. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createProduct/createProduct.communication.iml.json",
+          "staticParams": "modules/createProduct/createProduct.static-params.iml.json",
+          "mappableParams": "modules/createProduct/createProduct.mappable-params.iml.json",
+          "interface": "modules/createProduct/createProduct.interface.iml.json",
+          "samples": "modules/createProduct/createProduct.samples.iml.json"
+        }
+      },
+      "updateProduct": {
+        "label": "Update a product",
+        "description": "Changes fields of a product. Fields you leave empty stay unchanged. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateProduct/updateProduct.communication.iml.json",
+          "staticParams": "modules/updateProduct/updateProduct.static-params.iml.json",
+          "mappableParams": "modules/updateProduct/updateProduct.mappable-params.iml.json",
+          "interface": "modules/updateProduct/updateProduct.interface.iml.json",
+          "samples": "modules/updateProduct/updateProduct.samples.iml.json"
+        }
+      },
+      "updateProductDiscounts": {
+        "label": "Update the volume discounts of a product",
+        "description": "Replaces all volume discounts of a product. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateProductDiscounts/updateProductDiscounts.communication.iml.json",
+          "staticParams": "modules/updateProductDiscounts/updateProductDiscounts.static-params.iml.json",
+          "mappableParams": "modules/updateProductDiscounts/updateProductDiscounts.mappable-params.iml.json",
+          "interface": "modules/updateProductDiscounts/updateProductDiscounts.interface.iml.json",
+          "samples": "modules/updateProductDiscounts/updateProductDiscounts.samples.iml.json"
+        }
+      },
+      "deleteProduct": {
+        "label": "Delete a product",
+        "description": "Deletes a product permanently. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteProduct/deleteProduct.communication.iml.json",
+          "staticParams": "modules/deleteProduct/deleteProduct.static-params.iml.json",
+          "mappableParams": "modules/deleteProduct/deleteProduct.mappable-params.iml.json",
+          "interface": "modules/deleteProduct/deleteProduct.interface.iml.json",
+          "samples": "modules/deleteProduct/deleteProduct.samples.iml.json"
+        }
+      },
+      "resolveDiscount": {
+        "label": "Get the discount of a promo code",
+        "description": "Gets the discount license template that matches a promo code of a product. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/resolveDiscount/resolveDiscount.communication.iml.json",
+          "staticParams": "modules/resolveDiscount/resolveDiscount.static-params.iml.json",
+          "mappableParams": "modules/resolveDiscount/resolveDiscount.mappable-params.iml.json",
+          "interface": "modules/resolveDiscount/resolveDiscount.interface.iml.json",
+          "samples": "modules/resolveDiscount/resolveDiscount.samples.iml.json"
+        }
+      },
+      "listProductModules": {
+        "label": "Search product modules",
+        "description": "Searches product modules. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listProductModules/listProductModules.communication.iml.json",
+          "staticParams": "modules/listProductModules/listProductModules.static-params.iml.json",
+          "mappableParams": "modules/listProductModules/listProductModules.mappable-params.iml.json",
+          "interface": "modules/listProductModules/listProductModules.interface.iml.json",
+          "samples": "modules/listProductModules/listProductModules.samples.iml.json"
+        }
+      },
+      "getProductModule": {
+        "label": "Get a product module",
+        "description": "Gets one product module. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getProductModule/getProductModule.communication.iml.json",
+          "staticParams": "modules/getProductModule/getProductModule.static-params.iml.json",
+          "mappableParams": "modules/getProductModule/getProductModule.mappable-params.iml.json",
+          "interface": "modules/getProductModule/getProductModule.interface.iml.json",
+          "samples": "modules/getProductModule/getProductModule.samples.iml.json"
+        }
+      },
+      "createProductModule": {
+        "label": "Create a product module",
+        "description": "Creates a module of a product. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createProductModule/createProductModule.communication.iml.json",
+          "staticParams": "modules/createProductModule/createProductModule.static-params.iml.json",
+          "mappableParams": "modules/createProductModule/createProductModule.mappable-params.iml.json",
+          "interface": "modules/createProductModule/createProductModule.interface.iml.json",
+          "samples": "modules/createProductModule/createProductModule.samples.iml.json"
+        }
+      },
+      "updateProductModule": {
+        "label": "Update a product module",
+        "description": "Changes fields of a product module. Fields you leave empty stay unchanged. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateProductModule/updateProductModule.communication.iml.json",
+          "staticParams": "modules/updateProductModule/updateProductModule.static-params.iml.json",
+          "mappableParams": "modules/updateProductModule/updateProductModule.mappable-params.iml.json",
+          "interface": "modules/updateProductModule/updateProductModule.interface.iml.json",
+          "samples": "modules/updateProductModule/updateProductModule.samples.iml.json"
+        }
+      },
+      "deleteProductModule": {
+        "label": "Delete a product module",
+        "description": "Deletes a product module permanently. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteProductModule/deleteProductModule.communication.iml.json",
+          "staticParams": "modules/deleteProductModule/deleteProductModule.static-params.iml.json",
+          "mappableParams": "modules/deleteProductModule/deleteProductModule.mappable-params.iml.json",
+          "interface": "modules/deleteProductModule/deleteProductModule.interface.iml.json",
+          "samples": "modules/deleteProductModule/deleteProductModule.samples.iml.json"
+        }
+      },
+      "renderPricingTable": {
+        "label": "Get a pricing table",
+        "description": "Gets the HTML pricing table of a module with the PricingTable model. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/renderPricingTable/renderPricingTable.communication.iml.json",
+          "staticParams": "modules/renderPricingTable/renderPricingTable.static-params.iml.json",
+          "mappableParams": "modules/renderPricingTable/renderPricingTable.mappable-params.iml.json",
+          "interface": "modules/renderPricingTable/renderPricingTable.interface.iml.json",
+          "samples": "modules/renderPricingTable/renderPricingTable.samples.iml.json"
+        }
+      },
+      "listLicenseTemplates": {
+        "label": "Search license templates",
+        "description": "Searches license templates. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listLicenseTemplates/listLicenseTemplates.communication.iml.json",
+          "staticParams": "modules/listLicenseTemplates/listLicenseTemplates.static-params.iml.json",
+          "mappableParams": "modules/listLicenseTemplates/listLicenseTemplates.mappable-params.iml.json",
+          "interface": "modules/listLicenseTemplates/listLicenseTemplates.interface.iml.json",
+          "samples": "modules/listLicenseTemplates/listLicenseTemplates.samples.iml.json"
+        }
+      },
+      "getLicenseTemplate": {
+        "label": "Get a license template",
+        "description": "Gets one license template. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getLicenseTemplate/getLicenseTemplate.communication.iml.json",
+          "staticParams": "modules/getLicenseTemplate/getLicenseTemplate.static-params.iml.json",
+          "mappableParams": "modules/getLicenseTemplate/getLicenseTemplate.mappable-params.iml.json",
+          "interface": "modules/getLicenseTemplate/getLicenseTemplate.interface.iml.json",
+          "samples": "modules/getLicenseTemplate/getLicenseTemplate.samples.iml.json"
+        }
+      },
+      "createLicenseTemplate": {
+        "label": "Create a license template",
+        "description": "Creates a license template of a product module. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createLicenseTemplate/createLicenseTemplate.communication.iml.json",
+          "staticParams": "modules/createLicenseTemplate/createLicenseTemplate.static-params.iml.json",
+          "mappableParams": "modules/createLicenseTemplate/createLicenseTemplate.mappable-params.iml.json",
+          "interface": "modules/createLicenseTemplate/createLicenseTemplate.interface.iml.json",
+          "samples": "modules/createLicenseTemplate/createLicenseTemplate.samples.iml.json"
+        }
+      },
+      "updateLicenseTemplate": {
+        "label": "Update a license template",
+        "description": "Changes fields of a license template. Fields you leave empty stay unchanged. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateLicenseTemplate/updateLicenseTemplate.communication.iml.json",
+          "staticParams": "modules/updateLicenseTemplate/updateLicenseTemplate.static-params.iml.json",
+          "mappableParams": "modules/updateLicenseTemplate/updateLicenseTemplate.mappable-params.iml.json",
+          "interface": "modules/updateLicenseTemplate/updateLicenseTemplate.interface.iml.json",
+          "samples": "modules/updateLicenseTemplate/updateLicenseTemplate.samples.iml.json"
+        }
+      },
+      "deleteLicenseTemplate": {
+        "label": "Delete a license template",
+        "description": "Deletes a license template permanently. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteLicenseTemplate/deleteLicenseTemplate.communication.iml.json",
+          "staticParams": "modules/deleteLicenseTemplate/deleteLicenseTemplate.static-params.iml.json",
+          "mappableParams": "modules/deleteLicenseTemplate/deleteLicenseTemplate.mappable-params.iml.json",
+          "interface": "modules/deleteLicenseTemplate/deleteLicenseTemplate.interface.iml.json",
+          "samples": "modules/deleteLicenseTemplate/deleteLicenseTemplate.samples.iml.json"
+        }
+      },
+      "listLicensees": {
+        "label": "Search licensees",
+        "description": "Searches your customers. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listLicensees/listLicensees.communication.iml.json",
+          "staticParams": "modules/listLicensees/listLicensees.static-params.iml.json",
+          "mappableParams": "modules/listLicensees/listLicensees.mappable-params.iml.json",
+          "interface": "modules/listLicensees/listLicensees.interface.iml.json",
+          "samples": "modules/listLicensees/listLicensees.samples.iml.json"
+        }
+      },
+      "getLicensee": {
+        "label": "Get a licensee",
+        "description": "Gets one customer. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getLicensee/getLicensee.communication.iml.json",
+          "staticParams": "modules/getLicensee/getLicensee.static-params.iml.json",
+          "mappableParams": "modules/getLicensee/getLicensee.mappable-params.iml.json",
+          "interface": "modules/getLicensee/getLicensee.interface.iml.json",
+          "samples": "modules/getLicensee/getLicensee.samples.iml.json"
+        }
+      },
+      "createLicensee": {
+        "label": "Create a licensee",
+        "description": "Creates a customer of a product. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createLicensee/createLicensee.communication.iml.json",
+          "staticParams": "modules/createLicensee/createLicensee.static-params.iml.json",
+          "mappableParams": "modules/createLicensee/createLicensee.mappable-params.iml.json",
+          "interface": "modules/createLicensee/createLicensee.interface.iml.json",
+          "samples": "modules/createLicensee/createLicensee.samples.iml.json"
+        }
+      },
+      "updateLicensee": {
+        "label": "Update a licensee",
+        "description": "Changes the name, contact details or properties of a customer. Fields you leave empty stay unchanged. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateLicensee/updateLicensee.communication.iml.json",
+          "staticParams": "modules/updateLicensee/updateLicensee.static-params.iml.json",
+          "mappableParams": "modules/updateLicensee/updateLicensee.mappable-params.iml.json",
+          "interface": "modules/updateLicensee/updateLicensee.interface.iml.json",
+          "samples": "modules/updateLicensee/updateLicensee.samples.iml.json"
+        }
+      },
+      "deleteLicensee": {
+        "label": "Delete a licensee",
+        "description": "Deletes a customer permanently. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteLicensee/deleteLicensee.communication.iml.json",
+          "staticParams": "modules/deleteLicensee/deleteLicensee.static-params.iml.json",
+          "mappableParams": "modules/deleteLicensee/deleteLicensee.mappable-params.iml.json",
+          "interface": "modules/deleteLicensee/deleteLicensee.interface.iml.json",
+          "samples": "modules/deleteLicensee/deleteLicensee.samples.iml.json"
+        }
+      },
+      "activateLicensee": {
+        "label": "Activate a licensee",
+        "description": "Unblocks a customer. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/activateLicensee/activateLicensee.communication.iml.json",
+          "staticParams": "modules/activateLicensee/activateLicensee.static-params.iml.json",
+          "mappableParams": "modules/activateLicensee/activateLicensee.mappable-params.iml.json",
+          "interface": "modules/activateLicensee/activateLicensee.interface.iml.json",
+          "samples": "modules/activateLicensee/activateLicensee.samples.iml.json"
+        }
+      },
+      "deactivateLicensee": {
+        "label": "Deactivate a licensee",
+        "description": "Blocks a customer: no validation and no new licenses. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deactivateLicensee/deactivateLicensee.communication.iml.json",
+          "staticParams": "modules/deactivateLicensee/deactivateLicensee.static-params.iml.json",
+          "mappableParams": "modules/deactivateLicensee/deactivateLicensee.mappable-params.iml.json",
+          "interface": "modules/deactivateLicensee/deactivateLicensee.interface.iml.json",
+          "samples": "modules/deactivateLicensee/deactivateLicensee.samples.iml.json"
+        }
+      },
+      "transferLicenses": {
+        "label": "Transfer licenses",
+        "description": "Moves the licenses of another licensee to this one. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/transferLicenses/transferLicenses.communication.iml.json",
+          "staticParams": "modules/transferLicenses/transferLicenses.static-params.iml.json",
+          "mappableParams": "modules/transferLicenses/transferLicenses.mappable-params.iml.json",
+          "interface": "modules/transferLicenses/transferLicenses.interface.iml.json",
+          "samples": "modules/transferLicenses/transferLicenses.samples.iml.json"
+        }
+      },
+      "validateLicensee": {
+        "label": "Validate a licensee",
+        "description": "Checks what a customer is allowed to use. Can start a trial or use up quota, unless Dry run is on. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/validateLicensee/validateLicensee.communication.iml.json",
+          "staticParams": "modules/validateLicensee/validateLicensee.static-params.iml.json",
+          "mappableParams": "modules/validateLicensee/validateLicensee.mappable-params.iml.json",
+          "interface": "modules/validateLicensee/validateLicensee.interface.iml.json",
+          "samples": "modules/validateLicensee/validateLicensee.samples.iml.json"
+        }
+      },
+      "createShopLink": {
+        "label": "Create a shop link",
+        "description": "Creates a NetLicensing Shop link where a customer can buy or renew licenses. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createShopLink/createShopLink.communication.iml.json",
+          "staticParams": "modules/createShopLink/createShopLink.static-params.iml.json",
+          "mappableParams": "modules/createShopLink/createShopLink.mappable-params.iml.json",
+          "interface": "modules/createShopLink/createShopLink.interface.iml.json",
+          "samples": "modules/createShopLink/createShopLink.samples.iml.json"
+        }
+      },
+      "listLicenses": {
+        "label": "Search licenses",
+        "description": "Searches licenses. API key role: Licensee or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listLicenses/listLicenses.communication.iml.json",
+          "staticParams": "modules/listLicenses/listLicenses.static-params.iml.json",
+          "mappableParams": "modules/listLicenses/listLicenses.mappable-params.iml.json",
+          "interface": "modules/listLicenses/listLicenses.interface.iml.json",
+          "samples": "modules/listLicenses/listLicenses.samples.iml.json"
+        }
+      },
+      "getLicense": {
+        "label": "Get a license",
+        "description": "Gets one license. API key role: Licensee or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getLicense/getLicense.communication.iml.json",
+          "staticParams": "modules/getLicense/getLicense.static-params.iml.json",
+          "mappableParams": "modules/getLicense/getLicense.mappable-params.iml.json",
+          "interface": "modules/getLicense/getLicense.interface.iml.json",
+          "samples": "modules/getLicense/getLicense.samples.iml.json"
+        }
+      },
+      "createLicense": {
+        "label": "Create a license",
+        "description": "Creates a license from a template for a customer. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createLicense/createLicense.communication.iml.json",
+          "staticParams": "modules/createLicense/createLicense.static-params.iml.json",
+          "mappableParams": "modules/createLicense/createLicense.mappable-params.iml.json",
+          "interface": "modules/createLicense/createLicense.interface.iml.json",
+          "samples": "modules/createLicense/createLicense.samples.iml.json"
+        }
+      },
+      "updateLicense": {
+        "label": "Update a license",
+        "description": "Changes fields of a license. Fields you leave empty stay unchanged. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateLicense/updateLicense.communication.iml.json",
+          "staticParams": "modules/updateLicense/updateLicense.static-params.iml.json",
+          "mappableParams": "modules/updateLicense/updateLicense.mappable-params.iml.json",
+          "interface": "modules/updateLicense/updateLicense.interface.iml.json",
+          "samples": "modules/updateLicense/updateLicense.samples.iml.json"
+        }
+      },
+      "deleteLicense": {
+        "label": "Delete a license",
+        "description": "Deletes a license permanently. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteLicense/deleteLicense.communication.iml.json",
+          "staticParams": "modules/deleteLicense/deleteLicense.static-params.iml.json",
+          "mappableParams": "modules/deleteLicense/deleteLicense.mappable-params.iml.json",
+          "interface": "modules/deleteLicense/deleteLicense.interface.iml.json",
+          "samples": "modules/deleteLicense/deleteLicense.samples.iml.json"
+        }
+      },
+      "activateLicense": {
+        "label": "Activate a license",
+        "description": "Counts a deactivated license in validation again. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/activateLicense/activateLicense.communication.iml.json",
+          "staticParams": "modules/activateLicense/activateLicense.static-params.iml.json",
+          "mappableParams": "modules/activateLicense/activateLicense.mappable-params.iml.json",
+          "interface": "modules/activateLicense/activateLicense.interface.iml.json",
+          "samples": "modules/activateLicense/activateLicense.samples.iml.json"
+        }
+      },
+      "deactivateLicense": {
+        "label": "Deactivate a license",
+        "description": "Revokes a license without deleting it. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deactivateLicense/deactivateLicense.communication.iml.json",
+          "staticParams": "modules/deactivateLicense/deactivateLicense.static-params.iml.json",
+          "mappableParams": "modules/deactivateLicense/deactivateLicense.mappable-params.iml.json",
+          "interface": "modules/deactivateLicense/deactivateLicense.interface.iml.json",
+          "samples": "modules/deactivateLicense/deactivateLicense.samples.iml.json"
+        }
+      },
+      "listBundles": {
+        "label": "Search bundles",
+        "description": "Searches license bundles. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listBundles/listBundles.communication.iml.json",
+          "staticParams": "modules/listBundles/listBundles.static-params.iml.json",
+          "mappableParams": "modules/listBundles/listBundles.mappable-params.iml.json",
+          "interface": "modules/listBundles/listBundles.interface.iml.json",
+          "samples": "modules/listBundles/listBundles.samples.iml.json"
+        }
+      },
+      "getBundle": {
+        "label": "Get a bundle",
+        "description": "Gets one bundle. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getBundle/getBundle.communication.iml.json",
+          "staticParams": "modules/getBundle/getBundle.static-params.iml.json",
+          "mappableParams": "modules/getBundle/getBundle.mappable-params.iml.json",
+          "interface": "modules/getBundle/getBundle.interface.iml.json",
+          "samples": "modules/getBundle/getBundle.samples.iml.json"
+        }
+      },
+      "createBundle": {
+        "label": "Create a bundle",
+        "description": "Creates a bundle of license templates. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createBundle/createBundle.communication.iml.json",
+          "staticParams": "modules/createBundle/createBundle.static-params.iml.json",
+          "mappableParams": "modules/createBundle/createBundle.mappable-params.iml.json",
+          "interface": "modules/createBundle/createBundle.interface.iml.json",
+          "samples": "modules/createBundle/createBundle.samples.iml.json"
+        }
+      },
+      "updateBundle": {
+        "label": "Update a bundle",
+        "description": "Changes fields of a bundle. Fields you leave empty stay unchanged. API key role: Maintenance or higher.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateBundle/updateBundle.communication.iml.json",
+          "staticParams": "modules/updateBundle/updateBundle.static-params.iml.json",
+          "mappableParams": "modules/updateBundle/updateBundle.mappable-params.iml.json",
+          "interface": "modules/updateBundle/updateBundle.interface.iml.json",
+          "samples": "modules/updateBundle/updateBundle.samples.iml.json"
+        }
+      },
+      "deleteBundle": {
+        "label": "Delete a bundle",
+        "description": "Deletes a bundle permanently. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteBundle/deleteBundle.communication.iml.json",
+          "staticParams": "modules/deleteBundle/deleteBundle.static-params.iml.json",
+          "mappableParams": "modules/deleteBundle/deleteBundle.mappable-params.iml.json",
+          "interface": "modules/deleteBundle/deleteBundle.interface.iml.json",
+          "samples": "modules/deleteBundle/deleteBundle.samples.iml.json"
+        }
+      },
+      "obtainBundle": {
+        "label": "Obtain a bundle",
+        "description": "Creates the licenses of a bundle for a customer. API key role: Operation or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/obtainBundle/obtainBundle.communication.iml.json",
+          "staticParams": "modules/obtainBundle/obtainBundle.static-params.iml.json",
+          "mappableParams": "modules/obtainBundle/obtainBundle.mappable-params.iml.json",
+          "interface": "modules/obtainBundle/obtainBundle.interface.iml.json",
+          "samples": "modules/obtainBundle/obtainBundle.samples.iml.json"
+        }
+      },
+      "listTokens": {
+        "label": "Search tokens",
+        "description": "Searches shop links, API keys and other tokens. API key role: Admin.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listTokens/listTokens.communication.iml.json",
+          "staticParams": "modules/listTokens/listTokens.static-params.iml.json",
+          "mappableParams": "modules/listTokens/listTokens.mappable-params.iml.json",
+          "interface": "modules/listTokens/listTokens.interface.iml.json",
+          "samples": "modules/listTokens/listTokens.samples.iml.json"
+        }
+      },
+      "getToken": {
+        "label": "Get a token",
+        "description": "Gets one token. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getToken/getToken.communication.iml.json",
+          "staticParams": "modules/getToken/getToken.static-params.iml.json",
+          "mappableParams": "modules/getToken/getToken.mappable-params.iml.json",
+          "interface": "modules/getToken/getToken.interface.iml.json",
+          "samples": "modules/getToken/getToken.samples.iml.json"
+        }
+      },
+      "createToken": {
+        "label": "Create a token",
+        "description": "Creates an API key, a customer portal link or a default token; for a shop link use Create a shop link. API keys and default tokens need an Admin key.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createToken/createToken.communication.iml.json",
+          "staticParams": "modules/createToken/createToken.static-params.iml.json",
+          "mappableParams": "modules/createToken/createToken.mappable-params.iml.json",
+          "interface": "modules/createToken/createToken.interface.iml.json",
+          "samples": "modules/createToken/createToken.samples.iml.json"
+        }
+      },
+      "deleteToken": {
+        "label": "Delete a token",
+        "description": "Deletes a token, for example to revoke an API key. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteToken/deleteToken.communication.iml.json",
+          "staticParams": "modules/deleteToken/deleteToken.static-params.iml.json",
+          "mappableParams": "modules/deleteToken/deleteToken.mappable-params.iml.json",
+          "interface": "modules/deleteToken/deleteToken.interface.iml.json",
+          "samples": "modules/deleteToken/deleteToken.samples.iml.json"
+        }
+      },
+      "listTransactions": {
+        "label": "Search transactions",
+        "description": "Searches transactions, newest first. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listTransactions/listTransactions.communication.iml.json",
+          "staticParams": "modules/listTransactions/listTransactions.static-params.iml.json",
+          "mappableParams": "modules/listTransactions/listTransactions.mappable-params.iml.json",
+          "interface": "modules/listTransactions/listTransactions.interface.iml.json",
+          "samples": "modules/listTransactions/listTransactions.samples.iml.json"
+        }
+      },
+      "getTransaction": {
+        "label": "Get a transaction",
+        "description": "Gets one transaction. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getTransaction/getTransaction.communication.iml.json",
+          "staticParams": "modules/getTransaction/getTransaction.static-params.iml.json",
+          "mappableParams": "modules/getTransaction/getTransaction.mappable-params.iml.json",
+          "interface": "modules/getTransaction/getTransaction.interface.iml.json",
+          "samples": "modules/getTransaction/getTransaction.samples.iml.json"
+        }
+      },
+      "createTransaction": {
+        "label": "Create a transaction",
+        "description": "Records a transaction. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createTransaction/createTransaction.communication.iml.json",
+          "staticParams": "modules/createTransaction/createTransaction.static-params.iml.json",
+          "mappableParams": "modules/createTransaction/createTransaction.mappable-params.iml.json",
+          "interface": "modules/createTransaction/createTransaction.interface.iml.json",
+          "samples": "modules/createTransaction/createTransaction.samples.iml.json"
+        }
+      },
+      "updateTransaction": {
+        "label": "Update a transaction",
+        "description": "Changes fields of a transaction. Fields you leave empty stay unchanged. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateTransaction/updateTransaction.communication.iml.json",
+          "staticParams": "modules/updateTransaction/updateTransaction.static-params.iml.json",
+          "mappableParams": "modules/updateTransaction/updateTransaction.mappable-params.iml.json",
+          "interface": "modules/updateTransaction/updateTransaction.interface.iml.json",
+          "samples": "modules/updateTransaction/updateTransaction.samples.iml.json"
+        }
+      },
+      "sendOrderConfirmation": {
+        "label": "Send an order confirmation",
+        "description": "Emails the order confirmation of a transaction. This sends a real email. API key role: Analytics or higher.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/sendOrderConfirmation/sendOrderConfirmation.communication.iml.json",
+          "staticParams": "modules/sendOrderConfirmation/sendOrderConfirmation.static-params.iml.json",
+          "mappableParams": "modules/sendOrderConfirmation/sendOrderConfirmation.mappable-params.iml.json",
+          "interface": "modules/sendOrderConfirmation/sendOrderConfirmation.interface.iml.json",
+          "samples": "modules/sendOrderConfirmation/sendOrderConfirmation.samples.iml.json"
+        }
+      },
+      "listNotifications": {
+        "label": "Search notifications",
+        "description": "Searches webhook notifications. API key role: Admin.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listNotifications/listNotifications.communication.iml.json",
+          "staticParams": "modules/listNotifications/listNotifications.static-params.iml.json",
+          "mappableParams": "modules/listNotifications/listNotifications.mappable-params.iml.json",
+          "interface": "modules/listNotifications/listNotifications.interface.iml.json",
+          "samples": "modules/listNotifications/listNotifications.samples.iml.json"
+        }
+      },
+      "getNotification": {
+        "label": "Get a notification",
+        "description": "Gets one webhook notification. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getNotification/getNotification.communication.iml.json",
+          "staticParams": "modules/getNotification/getNotification.static-params.iml.json",
+          "mappableParams": "modules/getNotification/getNotification.mappable-params.iml.json",
+          "interface": "modules/getNotification/getNotification.interface.iml.json",
+          "samples": "modules/getNotification/getNotification.samples.iml.json"
+        }
+      },
+      "createNotification": {
+        "label": "Create a notification",
+        "description": "Creates a webhook notification for another system. To start a Make scenario, use Watch events instead. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/createNotification/createNotification.communication.iml.json",
+          "staticParams": "modules/createNotification/createNotification.static-params.iml.json",
+          "mappableParams": "modules/createNotification/createNotification.mappable-params.iml.json",
+          "interface": "modules/createNotification/createNotification.interface.iml.json",
+          "samples": "modules/createNotification/createNotification.samples.iml.json"
+        }
+      },
+      "updateNotification": {
+        "label": "Update a notification",
+        "description": "Changes fields of a webhook notification. Fields you leave empty stay unchanged. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updateNotification/updateNotification.communication.iml.json",
+          "staticParams": "modules/updateNotification/updateNotification.static-params.iml.json",
+          "mappableParams": "modules/updateNotification/updateNotification.mappable-params.iml.json",
+          "interface": "modules/updateNotification/updateNotification.interface.iml.json",
+          "samples": "modules/updateNotification/updateNotification.samples.iml.json"
+        }
+      },
+      "deleteNotification": {
+        "label": "Delete a notification",
+        "description": "Deletes a webhook notification permanently. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "delete",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/deleteNotification/deleteNotification.communication.iml.json",
+          "staticParams": "modules/deleteNotification/deleteNotification.static-params.iml.json",
+          "mappableParams": "modules/deleteNotification/deleteNotification.mappable-params.iml.json",
+          "interface": "modules/deleteNotification/deleteNotification.interface.iml.json",
+          "samples": "modules/deleteNotification/deleteNotification.samples.iml.json"
+        }
+      },
+      "listPaymentMethods": {
+        "label": "List payment methods",
+        "description": "Lists the payment methods of the NetLicensing Shop. API key role: Admin.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listPaymentMethods/listPaymentMethods.communication.iml.json",
+          "staticParams": "modules/listPaymentMethods/listPaymentMethods.static-params.iml.json",
+          "mappableParams": "modules/listPaymentMethods/listPaymentMethods.mappable-params.iml.json",
+          "interface": "modules/listPaymentMethods/listPaymentMethods.interface.iml.json",
+          "samples": "modules/listPaymentMethods/listPaymentMethods.samples.iml.json"
+        }
+      },
+      "getPaymentMethod": {
+        "label": "Get a payment method",
+        "description": "Gets one payment method. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getPaymentMethod/getPaymentMethod.communication.iml.json",
+          "staticParams": "modules/getPaymentMethod/getPaymentMethod.static-params.iml.json",
+          "mappableParams": "modules/getPaymentMethod/getPaymentMethod.mappable-params.iml.json",
+          "interface": "modules/getPaymentMethod/getPaymentMethod.interface.iml.json",
+          "samples": "modules/getPaymentMethod/getPaymentMethod.samples.iml.json"
+        }
+      },
+      "updatePaymentMethod": {
+        "label": "Update a payment method",
+        "description": "Turns a payment method on or off. API key role: Admin.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/updatePaymentMethod/updatePaymentMethod.communication.iml.json",
+          "staticParams": "modules/updatePaymentMethod/updatePaymentMethod.static-params.iml.json",
+          "mappableParams": "modules/updatePaymentMethod/updatePaymentMethod.mappable-params.iml.json",
+          "interface": "modules/updatePaymentMethod/updatePaymentMethod.interface.iml.json",
+          "samples": "modules/updatePaymentMethod/updatePaymentMethod.samples.iml.json"
+        }
+      },
+      "getReport": {
+        "label": "List report series",
+        "description": "Gets the data of a chart report, one bundle per series. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/getReport/getReport.communication.iml.json",
+          "staticParams": "modules/getReport/getReport.static-params.iml.json",
+          "mappableParams": "modules/getReport/getReport.mappable-params.iml.json",
+          "interface": "modules/getReport/getReport.interface.iml.json",
+          "samples": "modules/getReport/getReport.samples.iml.json"
+        }
+      },
+      "listCountries": {
+        "label": "List countries",
+        "description": "Lists countries with their VAT rates. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listCountries/listCountries.communication.iml.json",
+          "staticParams": "modules/listCountries/listCountries.static-params.iml.json",
+          "mappableParams": "modules/listCountries/listCountries.mappable-params.iml.json",
+          "interface": "modules/listCountries/listCountries.interface.iml.json",
+          "samples": "modules/listCountries/listCountries.samples.iml.json"
+        }
+      },
+      "listCurrencies": {
+        "label": "List currencies",
+        "description": "Lists the supported currencies. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listCurrencies/listCurrencies.communication.iml.json",
+          "staticParams": "modules/listCurrencies/listCurrencies.static-params.iml.json",
+          "mappableParams": "modules/listCurrencies/listCurrencies.mappable-params.iml.json",
+          "interface": "modules/listCurrencies/listCurrencies.interface.iml.json",
+          "samples": "modules/listCurrencies/listCurrencies.samples.iml.json"
+        }
+      },
+      "listLicenseTypes": {
+        "label": "List license types",
+        "description": "Lists the license types. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listLicenseTypes/listLicenseTypes.communication.iml.json",
+          "staticParams": "modules/listLicenseTypes/listLicenseTypes.static-params.iml.json",
+          "mappableParams": "modules/listLicenseTypes/listLicenseTypes.mappable-params.iml.json",
+          "interface": "modules/listLicenseTypes/listLicenseTypes.interface.iml.json",
+          "samples": "modules/listLicenseTypes/listLicenseTypes.samples.iml.json"
+        }
+      },
+      "listLicensingModels": {
+        "label": "List licensing models",
+        "description": "Lists the licensing models. API key role: Analytics or higher.",
+        "moduleType": "search",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/listLicensingModels/listLicensingModels.communication.iml.json",
+          "staticParams": "modules/listLicensingModels/listLicensingModels.static-params.iml.json",
+          "mappableParams": "modules/listLicensingModels/listLicensingModels.mappable-params.iml.json",
+          "interface": "modules/listLicensingModels/listLicensingModels.interface.iml.json",
+          "samples": "modules/listLicensingModels/listLicensingModels.samples.iml.json"
+        }
+      },
+      "watchEvents": {
+        "label": "Watch events",
+        "description": "Starts when NetLicensing creates a license or licensee, changes a warning level or processes a payment. API key role: Admin.",
+        "moduleType": "instant_trigger",
+        "connection": null,
+        "webhook": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/watchEvents/watchEvents.communication.iml.json",
+          "staticParams": "modules/watchEvents/watchEvents.static-params.iml.json",
+          "mappableParams": "modules/watchEvents/watchEvents.mappable-params.iml.json",
+          "interface": "modules/watchEvents/watchEvents.interface.iml.json",
+          "samples": "modules/watchEvents/watchEvents.samples.iml.json"
+        }
+      },
+      "watchTransactions": {
+        "label": "Watch new transactions",
+        "description": "Starts when there is a new transaction. API key role: Analytics or higher.",
+        "moduleType": "trigger",
+        "actionCrud": "read",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/watchTransactions/watchTransactions.communication.iml.json",
+          "staticParams": "modules/watchTransactions/watchTransactions.static-params.iml.json",
+          "mappableParams": "modules/watchTransactions/watchTransactions.mappable-params.iml.json",
+          "interface": "modules/watchTransactions/watchTransactions.interface.iml.json",
+          "samples": "modules/watchTransactions/watchTransactions.samples.iml.json",
+          "epoch": "modules/watchTransactions/watchTransactions.epoch.iml.json"
+        }
+      },
+      "makeApiCall": {
+        "label": "Make an API call",
+        "description": "Performs an arbitrary authorized API call.",
+        "moduleType": "universal",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "modules/makeApiCall/makeApiCall.communication.iml.json",
+          "staticParams": "modules/makeApiCall/makeApiCall.static-params.iml.json",
+          "mappableParams": "modules/makeApiCall/makeApiCall.mappable-params.iml.json",
+          "interface": "modules/makeApiCall/makeApiCall.interface.iml.json",
+          "samples": "modules/makeApiCall/makeApiCall.samples.iml.json"
+        }
+      }
+    },
+    "rpc": {
+      "listProducts": {
+        "label": "List products",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listProducts/listProducts.communication.iml.json",
+          "params": "rpcs/listProducts/listProducts.params.iml.json"
+        }
+      },
+      "listProductModules": {
+        "label": "List product modules",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listProductModules/listProductModules.communication.iml.json",
+          "params": "rpcs/listProductModules/listProductModules.params.iml.json"
+        }
+      },
+      "listLicenseTemplates": {
+        "label": "List license templates",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listLicenseTemplates/listLicenseTemplates.communication.iml.json",
+          "params": "rpcs/listLicenseTemplates/listLicenseTemplates.params.iml.json"
+        }
+      },
+      "listLicensees": {
+        "label": "List licensees",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listLicensees/listLicensees.communication.iml.json",
+          "params": "rpcs/listLicensees/listLicensees.params.iml.json"
+        }
+      },
+      "listLicenses": {
+        "label": "List licenses",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listLicenses/listLicenses.communication.iml.json",
+          "params": "rpcs/listLicenses/listLicenses.params.iml.json"
+        }
+      },
+      "listBundles": {
+        "label": "List bundles",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listBundles/listBundles.communication.iml.json",
+          "params": "rpcs/listBundles/listBundles.params.iml.json"
+        }
+      },
+      "listNotifications": {
+        "label": "List notifications",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listNotifications/listNotifications.communication.iml.json",
+          "params": "rpcs/listNotifications/listNotifications.params.iml.json"
+        }
+      },
+      "listTransactions": {
+        "label": "List transactions",
+        "connection": "netlicensing",
+        "codeFiles": {
+          "communication": "rpcs/listTransactions/listTransactions.communication.iml.json",
+          "params": "rpcs/listTransactions/listTransactions.params.iml.json"
+        }
+      }
+    },
+    "function": {},
+    "endpoint": {}
+  },
+  "origins": []
+}

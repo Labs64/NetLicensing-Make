@@ -1,0 +1,43 @@
+{
+  "number": "N-001",
+  "active": true,
+  "status": "CLOSED",
+  "source": "SHOP",
+  "grandTotal": 9.99,
+  "discount": 0,
+  "currency": "EUR",
+  "paymentMethod": "PAYPAL",
+  "licenseeNumber": "I-001",
+  "dateCreated": "2026-09-19T04:30:00.000Z",
+  "dateClosed": "2026-09-19T04:31:00.000Z",
+  "inUse": false,
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "status": "CLOSED",
+    "source": "SHOP",
+    "grandTotal": "9.99",
+    "discount": "0",
+    "currency": "EUR",
+    "paymentMethod": "PAYPAL",
+    "licenseeNumber": "I-001",
+    "datecreated": "2026-09-19T04:30:00.000Z",
+    "dateclosed": "2026-09-19T04:31:00.000Z",
+    "inUse": "false"
+  },
+  "lists": [
+    {
+      "name": "licenseTransactionJoin",
+      "property": [
+        {
+          "name": "licenseNumber",
+          "value": "L-001"
+        },
+        {
+          "name": "transactionNumber",
+          "value": "T-001"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "number",
+    "label": "Payment method number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "paypalSubject",
+    "label": "PayPal subject",
+    "type": "text"
+  },
+  {
+    "name": "stripePublishableKey",
+    "label": "Stripe publishable key",
+    "type": "text"
+  },
+  {
+    "name": "stripeUserId",
+    "label": "Stripe user ID",
+    "type": "text"
+  }
+]

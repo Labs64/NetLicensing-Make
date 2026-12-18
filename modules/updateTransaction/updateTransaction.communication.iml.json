@@ -1,0 +1,41 @@
+{
+  "url": "/transaction/{{encodeURL(parameters.transactionNumber)}}",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
+    "status": "{{parameters.status}}",
+    "source": "{{parameters.source}}",
+    "active": "{{parameters.active}}",
+    "number": "{{parameters.newNumber}}",
+    "licenseeNumber": "{{parameters.licenseeNumber}}",
+    "grandTotal": "{{parameters.grandTotal}}",
+    "discount": "{{parameters.discount}}",
+    "currency": "{{parameters.currency}}",
+    "paymentMethod": "{{parameters.paymentMethod}}",
+    "datecreated": "{{if(parameters.dateCreated, formatDate(parameters.dateCreated, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}",
+    "dateclosed": "{{if(parameters.dateClosed, formatDate(parameters.dateClosed, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "status": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'status')}}",
+      "source": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'source')}}",
+      "grandTotal": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'grandTotal'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'grandTotal')), undefined)}}",
+      "discount": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discount'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discount')), undefined)}}",
+      "currency": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'currency')}}",
+      "paymentMethod": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'paymentMethod')}}",
+      "licenseeNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeNumber')}}",
+      "dateCreated": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'datecreated'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'datecreated')), undefined)}}",
+      "dateClosed": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'dateclosed'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'dateclosed')), undefined)}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}",
+      "lists": "{{ifempty(body.items.item[1].list, emptyarray)}}"
+    }
+  }
+}

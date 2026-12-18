@@ -1,0 +1,10 @@
+[
+  {
+    "name": "notificationNumber",
+    "type": "select",
+    "label": "Notification number",
+    "options": "rpc://listNotifications",
+    "required": true,
+    "mode": "edit"
+  }
+]

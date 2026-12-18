@@ -1,0 +1,10 @@
+[
+  {
+    "name": "transactionNumber",
+    "type": "select",
+    "label": "Transaction number",
+    "options": "rpc://listTransactions",
+    "required": true,
+    "mode": "edit"
+  }
+]

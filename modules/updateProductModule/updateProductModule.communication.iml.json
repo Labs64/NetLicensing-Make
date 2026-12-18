@@ -1,0 +1,35 @@
+{
+  "url": "/productmodule/{{encodeURL(parameters.productModuleNumber)}}",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
+    "name": "{{parameters.name}}",
+    "active": "{{parameters.active}}",
+    "number": "{{parameters.newNumber}}",
+    "licensingModel": "{{parameters.licensingModel}}",
+    "maxCheckoutValidity": "{{parameters.maxCheckoutValidity}}",
+    "nodeSecretMode": "{{parameters.nodeSecretMode}}",
+    "yellowThreshold": "{{parameters.yellowThreshold}}",
+    "redThreshold": "{{parameters.redThreshold}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "productNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productNumber')}}",
+      "licensingModel": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licensingModel')}}",
+      "maxCheckoutValidity": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxCheckoutValidity'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxCheckoutValidity')), undefined)}}",
+      "yellowThreshold": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'yellowThreshold'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'yellowThreshold')), undefined)}}",
+      "redThreshold": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'redThreshold'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'redThreshold')), undefined)}}",
+      "nodeSecretMode": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'nodeSecretMode')}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}"
+    }
+  }
+}

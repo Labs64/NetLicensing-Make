@@ -1,0 +1,78 @@
+[
+  {
+    "name": "number",
+    "label": "Token number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "tokenType",
+    "label": "Token type",
+    "type": "text"
+  },
+  {
+    "name": "expirationTime",
+    "label": "Valid until",
+    "type": "date"
+  },
+  {
+    "name": "licenseeNumber",
+    "label": "Licensee number",
+    "type": "text"
+  },
+  {
+    "name": "productNumber",
+    "label": "Product number",
+    "type": "text"
+  },
+  {
+    "name": "apiKeyRole",
+    "label": "API key role",
+    "type": "text"
+  },
+  {
+    "name": "vendorNumber",
+    "label": "Vendor number",
+    "type": "text"
+  },
+  {
+    "name": "bundleNumber",
+    "label": "Bundle number",
+    "type": "text"
+  },
+  {
+    "name": "licenseTemplateNumber",
+    "label": "License template number",
+    "type": "text"
+  },
+  {
+    "name": "shopURL",
+    "label": "Shop URL",
+    "type": "url"
+  },
+  {
+    "name": "customerPortalURL",
+    "label": "Customer portal URL",
+    "type": "url"
+  },
+  {
+    "name": "successURL",
+    "label": "Success URL",
+    "type": "url"
+  },
+  {
+    "name": "cancelURL",
+    "label": "Cancel URL",
+    "type": "url"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  }
+]

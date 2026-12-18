@@ -1,0 +1,277 @@
+// What the modules do with realistic answers, evaluated by the stand-in in test/support.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { app, base, envelope, item, json, moduleByName, modules } from './support/app.mjs';
+import { render } from './support/iml.mjs';
+import { run } from './support/run.mjs';
+import { entities } from '../scripts/app/entities.mjs';
+
+/** Runs a module against fixed answers and records the requests. */
+async function call(name, parameters = {}, answers = [envelope([])]) {
+  const requests = [];
+  const output = await run({
+    base, communication: moduleByName[name].api, parameters,
+    send: async (request) => {
+      requests.push(request);
+      return answers[Math.min(requests.length, answers.length) - 1];
+    }
+  });
+  return { requests, output };
+}
+
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const product = (number) => item('Product', { number, name: `Product ${number}`, active: 'true' });
+
+// Each entity's output must turn an API answer into exactly the documented sample.
+const ENTITY_OF = {
+  getProduct: 'product', listProducts: 'product', createProduct: 'product', updateProduct: 'product',
+  getProductModule: 'productModule', listProductModules: 'productModule',
+  getLicenseTemplate: 'licenseTemplate', resolveDiscount: 'licenseTemplate',
+  getLicensee: 'licensee', listLicensees: 'licensee',
+  getLicense: 'license', listLicenses: 'license',
+  getBundle: 'bundle', listBundles: 'bundle',
+  getToken: 'token', listTokens: 'token', createShopLink: 'token',
+  getTransaction: 'transaction', listTransactions: 'transaction', watchTransactions: 'transaction',
+  getNotification: 'notification', listNotifications: 'notification',
+  getPaymentMethod: 'paymentMethod', listPaymentMethods: 'paymentMethod',
+  listCountries: 'country', listCurrencies: 'currency', listLicenseTypes: 'licenseType', listLicensingModels: 'licensingModel'
+};
+
+const PARAMETERS = {
+  productNumber: 'P', productModuleNumber: 'M', licenseTemplateNumber: 'T', licenseeNumber: 'I', licenseNumber: 'L',
+  bundleNumber: 'B', tokenNumber: 'K', transactionNumber: 'X', notificationNumber: 'N', paymentMethodNumber: 'PAYPAL',
+  promoCode: 'SAVE10'
+};
+
+for (const [name, entity] of Object.entries(ENTITY_OF)) {
+  test(`${name} maps an answer to its sample`, async () => {
+    const { output } = await call(name, PARAMETERS, [envelope([entities[entity].item('Any')])]);
+    const result = Array.isArray(output) ? output[0] : output;
+    assert.deepEqual(plain(result), moduleByName[name].samples);
+  });
+}
+
+test('samples have the types of the interface', () => {
+  const types = { boolean: 'boolean', number: 'number', text: 'string', url: 'string', email: 'string' };
+  for (const { name, iface, samples } of modules) {
+    for (const [key, value] of Object.entries(samples)) {
+      const field = iface.find((f) => f.name === key);
+      assert.ok(field, `${name}: sample "${key}" is not in the interface`);
+      if (types[field.type]) assert.equal(typeof value, types[field.type], `${name}.${key}`);
+      if (field.type === 'array') assert.ok(Array.isArray(value), `${name}.${key}`);
+    }
+  }
+});
+
+test('an empty answer leaves optional values out instead of inventing them', async () => {
+  const { output } = await call('getLicense', { licenseNumber: 'L1' }, [envelope([item('License', { number: 'L1' })])]);
+  assert.deepEqual(plain(output), { number: 'L1', properties: { number: 'L1' } });
+});
+
+test('searches page until the last page and respect the limit', async () => {
+  const pages = [0, 1, 2].map((page) => envelope([product(`A${page}`), product(`B${page}`)], { totalpages: '3' }));
+  const all = await call('listProducts', {}, pages);
+  assert.deepEqual(all.requests.map((r) => r.qs.filter), ['page=0;items=100', 'page=1;items=100', 'page=2;items=100']);
+  assert.equal(all.output.length, 6);
+  const some = await call('listProducts', { limit: 3 }, pages);
+  assert.equal(some.output.length, 3);
+  assert.equal(some.requests.length, 2);
+});
+
+test('a list that ignores paging is read once', async () => {
+  const same = envelope([item('PaymentMethod', { number: 'PAYPAL', active: 'false' })], { totalpages: null });
+  const { requests, output } = await call('listPaymentMethods', {}, [same]);
+  assert.equal(requests.length, 1);
+  assert.equal(output.length, 1);
+});
+
+test('filters and sorting are sent, and a value cannot add a filter', async () => {
+  const { requests } = await call('listLicensees', {
+    active: 'false', productNumber: 'P1;active=true', sortBy: 'number', sortDirection: 'DESC'
+  });
+  assert.equal(requests[0].qs.filter,
+    'page=0;items=100;active=false;productNumber=P1 active=true;sortorder=number;sortdirection=DESC');
+});
+
+test('properties are matched by the app, not left to NetLicensing', async () => {
+  const licensees = envelope([
+    item('Licensee', { number: 'A', eMail: 'a@b.de', 'x.ref': '1' }),
+    item('Licensee', { number: 'B', eMail: 'other@b.de', 'x.ref': '1' }),
+    item('Licensee', { number: 'C' })
+  ]);
+  const search = async (matchProperties) => (await call('listLicensees', { active: 'any', matchProperties }, [licensees]));
+  const byMail = await search([{ name: 'eMail', value: 'a@b.de' }]);
+  assert.deepEqual(byMail.output.map((l) => l.number), ['A']);
+  assert.equal(byMail.requests[0].qs.filter, 'page=0;items=100', 'no filter is sent for it');
+  assert.deepEqual((await search([{ name: 'x.ref', value: '1' }, { name: 'number', value: 'B' }])).output.map((l) => l.number), ['B']);
+  assert.deepEqual((await search([{ name: 'noSuchProperty', value: '1' }])).output, [], 'a typo must not return everything');
+  assert.equal((await search([])).output.length, 3);
+});
+
+test('update modules send only what was filled in', async () => {
+  const { requests } = await call('updateProduct', { productNumber: 'P 1', name: 'New', licenseeAutoCreate: false }, [envelope([product('P1')])]);
+  assert.ok(requests[0].url.endsWith('/product/P%201'));
+  assert.deepEqual(requests[0].body, { name: 'New', licenseeAutoCreate: false });
+});
+
+test('custom properties and dates are sent in the API form', async () => {
+  const { requests } = await call('createLicense', {
+    licenseeNumber: 'I', licenseTemplateNumber: 'T', active: true, startDate: new Date('2026-09-01T12:30:00.000Z'),
+    customProperties: [{ name: 'orderId', value: '42' }]
+  }, [envelope([item('License', { number: 'L' })])]);
+  assert.deepEqual(requests[0].body, { orderId: '42', licenseeNumber: 'I', licenseTemplateNumber: 'T', active: true, startDate: '2026-09-01T12:30:00Z' });
+});
+
+test('volume discounts are repeated and encoded, and an empty list removes them', async () => {
+  const set = await call('updateProductDiscounts', { productNumber: 'P', discounts: ['100.00;EUR;10%', '50.00;USD;5.00'] });
+  assert.equal(set.requests[0].body, 'discount=100.00%3BEUR%3B10%25&discount=50.00%3BUSD%3B5.00');
+  assert.deepEqual(new URLSearchParams(set.requests[0].body).getAll('discount'), ['100.00;EUR;10%', '50.00;USD;5.00']);
+  const injected = await call('updateProductDiscounts', { productNumber: 'P', discounts: ['1&active=false'] });
+  assert.deepEqual([...new URLSearchParams(injected.requests[0].body).keys()], ['discount']);
+  const cleared = await call('updateProductDiscounts', { productNumber: 'P' });
+  assert.equal(cleared.requests[0].body, 'discount=');
+});
+
+// Shapes of the answers as the wiki's licensing model pages document them.
+const nested = (name, properties) => ({ name, property: Object.entries(properties).map(([n, value]) => ({ name: n, value })) });
+const moduleResult = (number, licensingModel, valid, features = []) => item('ProductModuleValidation',
+  { productModuleNumber: number, licensingModel, ...(valid !== undefined && { valid }) },
+  features.map(([name, featureValid]) => nested(name, { valid: featureValid })));
+const validate = async (modules, parameters = {}) => (await call('validateLicensee', { licenseeNumber: 'I', ...parameters }, [envelope(modules)])).output;
+
+test('validation numbers the module parameters', async () => {
+  const { requests } = await call('validateLicensee', {
+    licenseeNumber: 'I', dryRun: true, forOfflineUse: false, featureNumber: 'F1',
+    modules: [{ productModuleNumber: 'M1', sessionId: 's', action: 'checkOut' }, { productModuleNumber: 'M2', usedQuantity: 0 }]
+  }, [envelope([])]);
+  assert.deepEqual(requests[0].body, {
+    dryRun: 'true', productModuleNumber0: 'M1', sessionId0: 's', action0: 'checkOut', productModuleNumber1: 'M2', usedQuantity1: 0
+  });
+});
+
+test('validation returns one typed entry per product module', async () => {
+  const answer = envelope([item('ProductModuleValidation', {
+    productModuleNumber: 'M1', licensingModel: 'PayPerUse', valid: 'false', remainingQuantity: '-5', warningLevel: 'RED'
+  })], { ttl: '2026-09-19T05:30:00.000Z' });
+  const { output } = await call('validateLicensee', { licenseeNumber: 'I' }, [answer]);
+  assert.equal(output.modules.length, 1);
+  assert.equal(output.modules[0].valid, false);
+  assert.equal(output.modules[0].remainingQuantity, -5);
+  assert.equal(output.modules[0].warningLevel, 'RED');
+  assert.equal(output.allValid, false);
+  assert.equal(output.ttl.toISOString(), '2026-09-19T05:30:00.000Z');
+});
+
+test('all modules valid fails closed', async () => {
+  const subscription = moduleResult('S', 'Subscription', 'true');
+  assert.equal((await validate([subscription])).allValid, true);
+  assert.equal((await validate([])).allValid, false, 'no module at all');
+  assert.equal((await validate([subscription, moduleResult('X', 'Quota', 'false')])).allValid, false);
+  assert.equal((await validate([moduleResult('X', 'Quota')])).allValid, false, 'no verdict at all');
+  // Rental reports per feature only: an expired module must not hide behind a valid one.
+  const expired = moduleResult('R', 'Rental', undefined, [['F1', 'false'], ['F2', 'false']]);
+  assert.equal((await validate([subscription, expired])).allValid, false);
+  const running = moduleResult('R', 'Rental', undefined, [['F1', 'true'], ['F2', 'false']]);
+  assert.equal((await validate([subscription, running])).allValid, true);
+  // NetLicensing reports MultiFeature as valid even when no feature is licensed.
+  const nothing = await validate([moduleResult('MF', 'MultiFeature', 'true', [['lite', 'false'], ['pro', 'false']])]);
+  assert.equal(nothing.modules[0].valid, false);
+  assert.equal(nothing.allValid, false);
+  // A module reported as invalid stays invalid, whatever its features say.
+  assert.equal((await validate([moduleResult('PT', 'PricingTable', 'false', [['F1', 'true']])])).allValid, false);
+});
+
+test('one feature can be checked by its number', async () => {
+  const modules = [moduleResult('MF', 'MultiFeature', 'true', [['lite', 'true'], ['pro', 'false']])];
+  assert.equal((await validate(modules, { featureNumber: 'lite' })).featureValid, true);
+  assert.equal((await validate(modules, { featureNumber: 'pro' })).featureValid, false);
+  assert.equal((await validate(modules, { featureNumber: 'unknown' })).featureValid, false);
+  assert.equal((await validate(modules)).featureValid, undefined);
+});
+
+test('deleting cascades only when asked', async () => {
+  const no = await call('deleteLicensee', { licenseeNumber: 'I' }, [{ statusCode: 204, body: undefined }]);
+  assert.equal(no.requests[0].qs.forceCascade, 'false');
+  assert.deepEqual(no.output, { number: 'I', deleted: true });
+  const yes = await call('deleteLicensee', { licenseeNumber: 'I', forceCascade: true }, [{ statusCode: 204 }]);
+  assert.equal(yes.requests[0].qs.forceCascade, 'true');
+});
+
+test('obtaining a bundle returns the new licenses and their numbers', async () => {
+  const answer = envelope([item('License', { number: 'L1', active: 'true' }), item('License', { number: 'L2' })]);
+  const { output } = await call('obtainBundle', { bundleNumber: 'B', licenseeNumber: 'I' }, [answer]);
+  assert.deepEqual(output.licenseNumbers, ['L1', 'L2']);
+  assert.equal(output.licenses[0].active, true);
+});
+
+test('a report returns one bundle per series with parsed points', async () => {
+  const list = (name, properties) => ({ name, property: Object.entries(properties).map(([n, value]) => ({ name: n, value })) });
+  const chart = item('Chart', {}, [list('Properties', { unit: 'day' }), list('RequestsPerDay', { data: '[[1,2]]' }), list('ValidationsPerDay', { data: '[[1,3]]' })]);
+  const { requests, output } = await call('getReport', {
+    reportName: 'requests-day', start: new Date('2026-01-01T00:00:00Z'), customFilters: [{ name: 'unit', value: 'day' }]
+  }, [envelope([chart])]);
+  assert.equal(requests[0].qs.filter, 'start=1767225600000;unit=day');
+  assert.deepEqual(output.map((s) => s.series), ['RequestsPerDay', 'ValidationsPerDay']);
+  assert.deepEqual(output[0], { report: 'requests-day', series: 'RequestsPerDay', data: [[1, 2]], properties: { unit: 'day' } });
+  const unfiltered = await call('getReport', { reportName: 'requests-day' }, [envelope([chart])]);
+  assert.deepEqual(unfiltered.requests[0].qs, {});
+});
+
+test('secrets stay out of the output', async () => {
+  const method = item('PaymentMethod', { number: 'STRIPE', active: 'true', 'stripe.refreshToken': 'rt_secret', 'stripe.accessToken': 'sk_secret', 'paypal.subject': 'a@b.de' });
+  const payment = await call('getPaymentMethod', { paymentMethodNumber: 'STRIPE' }, [envelope([method])]);
+  assert.doesNotMatch(JSON.stringify(payment.output), /secret/);
+  assert.equal(payment.output.paypalSubject, 'a@b.de');
+  const token = await call('getToken', { tokenNumber: 'K' }, [envelope([item('Token', { number: 'K', privateKey: 'pem-secret' })])]);
+  assert.doesNotMatch(JSON.stringify(token.output), /pem-secret/);
+  const hook = item('Notification', { number: 'N', endpoint: 'https://hook.eu1.make.com/abc123secret', events: 'LICENSE_CREATED' });
+  const notification = await call('getNotification', { notificationNumber: 'N' }, [envelope([hook])]);
+  assert.equal(notification.output.endpoint, 'https://hook.eu1.make.com/***');
+  assert.doesNotMatch(JSON.stringify(notification.output), /abc123secret/);
+  const pattern = new RegExp(moduleByName.updateNotification.fields.find((f) => f.name === 'endpoint').validate.pattern);
+  assert.ok(!pattern.test(notification.output.endpoint));
+  assert.ok(pattern.test('https://example.com/hook'));
+});
+
+test('the universal module takes a path from the API version on and cannot leave the host', async () => {
+  const ok = await call('makeApiCall', { url: '/v2/rest/product', method: 'GET' }, [{ statusCode: 200, body: {} }]);
+  assert.equal(ok.requests[0].url, 'https://go.netlicensing.io/core/v2/rest/product');
+  for (const url of ['v2/rest/product', 'https://evil.example/x', '//evil.example', '@evil.example']) {
+    const { requests } = await call('makeApiCall', { url, method: 'GET' }, [{ statusCode: 200, body: {} }]);
+    assert.equal(new URL(requests[0].url).host, 'go.netlicensing.io', url);
+  }
+});
+
+test('the connection can point to another https endpoint', async () => {
+  const requests = [];
+  await run({
+    base, communication: moduleByName.getProduct.api, parameters: { productNumber: 'P' },
+    connection: { apiKey: 'k', baseUrl: 'https://agent.example.com/core/v2/rest' },
+    send: async (request) => { requests.push(request); return envelope([product('P')]); }
+  });
+  assert.equal(requests[0].url, 'https://agent.example.com/core/v2/rest/product/P');
+  const field = json(app.connections.netlicensing, 'parameters').find((f) => f.name === 'baseUrl');
+  assert.ok(!new RegExp(field.validate.pattern).test('http://agent.example.com'));
+});
+
+test('errors carry the message of NetLicensing', async () => {
+  const rejected = (statusCode) => [{ statusCode, body: { infos: { info: [{ type: 'ERROR', value: 'Requested product does not exist.' }] } } }];
+  await assert.rejects(call('getProduct', { productNumber: 'X' }, rejected(400)), /Requested product does not exist\. \(HTTP 400\)/);
+  await assert.rejects(call('getProduct', { productNumber: 'X' }, rejected(200)), /does not exist/);
+  await assert.rejects(call('getProduct', { productNumber: 'X' }, [{ statusCode: 500 }]), /HTTP 500/);
+});
+
+test('dropdown labels tell entries apart', () => {
+  const api = json(app.rpcs.listLicenses, 'api');
+  const label = (properties) => render(api.response.output, { item: item('License', properties) }).label;
+  assert.equal(label({ number: 'L1', name: 'Pro', licenseeNumber: 'I1' }), 'Pro (L1, I1)');
+  assert.equal(label({ number: 'L1' }), 'L1');
+});
+
+test('the webhook output names the event and its entities', () => {
+  const { output } = json(app.webhooks.netlicensing, 'api');
+  const event = render(output, { body: { entities: { Event: [{ name: 'LICENSE_CREATED' }], License: [{ number: 'L1', licensee: 'I1' }] } } });
+  assert.equal(event.event, 'LICENSE_CREATED');
+  assert.equal(event.licenseeNumber, 'I1');
+  assert.equal(event.licenseNumber, 'L1');
+});

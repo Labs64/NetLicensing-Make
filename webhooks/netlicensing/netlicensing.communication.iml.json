@@ -1,0 +1,18 @@
+{
+  "output": {
+    "event": "{{get(ifempty(first(ifempty(get(body.entities, 'Event'), emptyarray)), emptyarray), 'name')}}",
+    "timestamp": "{{if(body.timestamp, parseDate(body.timestamp), undefined)}}",
+    "origin": "{{get(body, 'origin')}}",
+    "licenseeNumber": "{{ifempty(get(ifempty(first(ifempty(get(body.entities, 'Licensee'), emptyarray)), emptyarray), 'number'), ifempty(get(ifempty(first(ifempty(get(body.entities, 'License'), emptyarray)), emptyarray), 'licensee'), get(ifempty(first(ifempty(get(body.entities, 'Transaction'), emptyarray)), emptyarray), 'licenseeNumber')))}}",
+    "licenseNumber": "{{get(ifempty(first(ifempty(get(body.entities, 'License'), emptyarray)), emptyarray), 'number')}}",
+    "licenseTemplateNumber": "{{get(ifempty(first(ifempty(get(body.entities, 'License'), emptyarray)), emptyarray), 'licenseTemplate')}}",
+    "transactionNumber": "{{get(ifempty(first(ifempty(get(body.entities, 'Transaction'), emptyarray)), emptyarray), 'number')}}",
+    "transactionStatus": "{{get(ifempty(first(ifempty(get(body.entities, 'Transaction'), emptyarray)), emptyarray), 'status')}}",
+    "transactionSource": "{{get(ifempty(first(ifempty(get(body.entities, 'Transaction'), emptyarray)), emptyarray), 'source')}}",
+    "productModuleNumber": "{{get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'productModuleNumber')}}",
+    "valid": "{{if(get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'valid') === 'true' || get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'valid') === true, true, if(get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'valid') === 'false' || get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'valid') === false, false, undefined))}}",
+    "warningLevel": "{{get(ifempty(first(ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)), emptyarray), 'warningLevel')}}",
+    "productModuleValidations": "{{ifempty(get(body.entities, 'ProductModuleValidation'), emptyarray)}}",
+    "payload": "{{body}}"
+  }
+}

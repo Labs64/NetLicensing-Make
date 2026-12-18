@@ -1,0 +1,24 @@
+{
+  "url": "/reporting/{{encodeURL(parameters.reportName)}}",
+  "method": "GET",
+  "qs": {
+    "filter": "{{if(length(if(parameters.start, ';start=' + formatDate(parameters.start, 'x'), '') + if(parameters.end, ';end=' + formatDate(parameters.end, 'x'), '') + if(get(get(parameters.customFilters, 1), 'name'), ';' + replace(get(get(parameters.customFilters, 1), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 1), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 2), 'name'), ';' + replace(get(get(parameters.customFilters, 2), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 2), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 3), 'name'), ';' + replace(get(get(parameters.customFilters, 3), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 3), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 4), 'name'), ';' + replace(get(get(parameters.customFilters, 4), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 4), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 5), 'name'), ';' + replace(get(get(parameters.customFilters, 5), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 5), 'value'), ''), ';', ' '), '')) > 0, substring(if(parameters.start, ';start=' + formatDate(parameters.start, 'x'), '') + if(parameters.end, ';end=' + formatDate(parameters.end, 'x'), '') + if(get(get(parameters.customFilters, 1), 'name'), ';' + replace(get(get(parameters.customFilters, 1), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 1), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 2), 'name'), ';' + replace(get(get(parameters.customFilters, 2), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 2), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 3), 'name'), ';' + replace(get(get(parameters.customFilters, 3), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 3), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 4), 'name'), ';' + replace(get(get(parameters.customFilters, 4), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 4), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 5), 'name'), ';' + replace(get(get(parameters.customFilters, 5), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 5), 'value'), ''), ';', ' '), ''), 1, length(if(parameters.start, ';start=' + formatDate(parameters.start, 'x'), '') + if(parameters.end, ';end=' + formatDate(parameters.end, 'x'), '') + if(get(get(parameters.customFilters, 1), 'name'), ';' + replace(get(get(parameters.customFilters, 1), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 1), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 2), 'name'), ';' + replace(get(get(parameters.customFilters, 2), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 2), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 3), 'name'), ';' + replace(get(get(parameters.customFilters, 3), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 3), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 4), 'name'), ';' + replace(get(get(parameters.customFilters, 4), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 4), 'value'), ''), ';', ' '), '') + if(get(get(parameters.customFilters, 5), 'name'), ';' + replace(get(get(parameters.customFilters, 5), 'name'), ';', ' ') + '=' + replace(ifempty(get(get(parameters.customFilters, 5), 'value'), ''), ';', ' '), ''))), undefined)}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "iterate": {
+      "container": "{{body.items.item[1].list}}",
+      "condition": "{{item.name !== 'Properties'}}"
+    },
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "report": "{{parameters.reportName}}",
+      "series": "{{item.name}}",
+      "data": "{{parseJSON(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'data'))}}",
+      "properties": "{{toCollection(ifempty(get(map(body.items.item[1].list, 'property', 'name', 'Properties'), 1), emptyarray), 'name', 'value')}}"
+    }
+  }
+}

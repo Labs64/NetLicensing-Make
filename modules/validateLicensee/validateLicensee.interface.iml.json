@@ -1,0 +1,158 @@
+[
+  {
+    "name": "licenseeNumber",
+    "type": "text",
+    "label": "Licensee number"
+  },
+  {
+    "name": "allValid",
+    "type": "boolean",
+    "label": "All modules valid"
+  },
+  {
+    "name": "featureValid",
+    "type": "boolean",
+    "label": "Checked feature valid"
+  },
+  {
+    "name": "ttl",
+    "type": "date",
+    "label": "Valid until (TTL)",
+    "help": "Reuse this result until then."
+  },
+  {
+    "name": "modules",
+    "type": "array",
+    "label": "Product modules",
+    "spec": [
+      {
+        "name": "valid",
+        "type": "boolean",
+        "label": "Valid",
+        "help": "For a module with features: at least one feature is valid."
+      },
+      {
+        "name": "featureValid",
+        "type": "boolean",
+        "label": "Checked feature valid"
+      },
+      {
+        "name": "productModuleNumber",
+        "type": "text",
+        "label": "Product module number"
+      },
+      {
+        "name": "productModuleName",
+        "type": "text",
+        "label": "Product module name"
+      },
+      {
+        "name": "licensingModel",
+        "type": "text",
+        "label": "Licensing model"
+      },
+      {
+        "name": "warningLevel",
+        "type": "text",
+        "label": "Warning level"
+      },
+      {
+        "name": "expires",
+        "type": "date",
+        "label": "Expires"
+      },
+      {
+        "name": "evaluation",
+        "type": "boolean",
+        "label": "Evaluation (trial)"
+      },
+      {
+        "name": "evaluationExpires",
+        "type": "date",
+        "label": "Trial expires"
+      },
+      {
+        "name": "expirationTimestamp",
+        "type": "date",
+        "label": "Floating session expires"
+      },
+      {
+        "name": "remainingQuantity",
+        "type": "number",
+        "label": "Remaining quantity"
+      },
+      {
+        "name": "quota",
+        "type": "number",
+        "label": "Quota"
+      },
+      {
+        "name": "pricingPlanId",
+        "type": "text",
+        "label": "Pricing plan ID"
+      },
+      {
+        "name": "pricingPlanName",
+        "type": "text",
+        "label": "Pricing plan name"
+      },
+      {
+        "name": "features",
+        "type": "array",
+        "label": "Features",
+        "help": "Rental, MultiFeature and PricingTable modules: one entry per feature, named by the feature number.",
+        "spec": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Feature number"
+          },
+          {
+            "name": "property",
+            "type": "array",
+            "label": "Properties",
+            "spec": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "properties",
+        "type": "collection",
+        "label": "All properties"
+      }
+    ]
+  },
+  {
+    "name": "infos",
+    "type": "array",
+    "label": "Messages",
+    "spec": [
+      {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "label": "Type"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Message"
+      }
+    ]
+  }
+]

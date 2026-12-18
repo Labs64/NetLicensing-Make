@@ -1,0 +1,23 @@
+{
+  "url": "/paymentmethod/{{encodeURL(parameters.paymentMethodNumber)}}",
+  "method": "GET",
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "paypalSubject": "{{get(map(ifempty(body.items.item[1].property, emptyarray), 'value', 'name', 'paypal.subject'), 1)}}",
+      "stripePublishableKey": "{{get(map(ifempty(body.items.item[1].property, emptyarray), 'value', 'name', 'stripe.publishableKey'), 1)}}",
+      "stripeUserId": "{{get(map(ifempty(body.items.item[1].property, emptyarray), 'value', 'name', 'stripe.userId'), 1)}}"
+    }
+  }
+}
