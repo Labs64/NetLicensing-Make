@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "netlicensing": {
+      "command": "uvx",
+      "args": ["netlicensing-mcp==1.1.5"],
+      "env": {
+        "NETLICENSING_API_KEY": "${NETLICENSING_MCP_API_KEY:-}",
+        "NETLICENSING_ALLOW_DEMO": "true",
+        "MCP_READ_ONLY": "true"
+      }
+    }
+  }
+}

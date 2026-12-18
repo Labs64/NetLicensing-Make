@@ -1,0 +1,131 @@
+[
+  {
+    "name": "productModuleNumber",
+    "type": "select",
+    "label": "Product module number",
+    "options": "rpc://listProductModules",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "licensingModel",
+    "type": "select",
+    "label": "Licensing model",
+    "options": [
+      {
+        "label": "TryAndBuy",
+        "value": "TryAndBuy"
+      },
+      {
+        "label": "Rental",
+        "value": "Rental"
+      },
+      {
+        "label": "Subscription",
+        "value": "Subscription"
+      },
+      {
+        "label": "Floating",
+        "value": "Floating"
+      },
+      {
+        "label": "MultiFeature",
+        "value": "MultiFeature"
+      },
+      {
+        "label": "PayPerUse",
+        "value": "PayPerUse"
+      },
+      {
+        "label": "PricingTable",
+        "value": "PricingTable"
+      },
+      {
+        "label": "Quota",
+        "value": "Quota"
+      },
+      {
+        "label": "NodeLocked",
+        "value": "NodeLocked"
+      },
+      {
+        "label": "Discount",
+        "value": "Discount"
+      }
+    ]
+  },
+  {
+    "name": "maxCheckoutValidity",
+    "type": "uinteger",
+    "label": "Max checkout validity (seconds)",
+    "required": false,
+    "help": "Floating: how long a session stays checked out."
+  },
+  {
+    "name": "nodeSecretMode",
+    "type": "select",
+    "label": "Node secret mode",
+    "options": [
+      {
+        "label": "Client",
+        "value": "CLIENT"
+      },
+      {
+        "label": "Predefined",
+        "value": "PREDEFINED"
+      }
+    ],
+    "required": false,
+    "help": "NodeLocked: who provides the node secret, the validation call or you in advance."
+  },
+  {
+    "name": "yellowThreshold",
+    "type": "uinteger",
+    "label": "Yellow threshold",
+    "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+  },
+  {
+    "name": "redThreshold",
+    "type": "uinteger",
+    "label": "Red threshold",
+    "help": "Rental: remaining days below which the warning level turns red."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

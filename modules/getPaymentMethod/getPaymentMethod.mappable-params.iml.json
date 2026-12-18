@@ -1,0 +1,27 @@
+[
+  {
+    "name": "paymentMethodNumber",
+    "type": "select",
+    "label": "Payment method",
+    "options": [
+      {
+        "label": "PayPal",
+        "value": "PAYPAL"
+      },
+      {
+        "label": "PayPal sandbox",
+        "value": "PAYPAL_SANDBOX"
+      },
+      {
+        "label": "Stripe",
+        "value": "STRIPE"
+      },
+      {
+        "label": "Stripe testing",
+        "value": "STRIPE_TESTING"
+      }
+    ],
+    "required": true,
+    "mode": "edit"
+  }
+]

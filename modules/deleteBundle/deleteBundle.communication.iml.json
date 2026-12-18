@@ -1,0 +1,14 @@
+{
+  "url": "/bundle/{{encodeURL(parameters.bundleNumber)}}",
+  "method": "DELETE",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{parameters.bundleNumber}}",
+      "deleted": true
+    }
+  }
+}

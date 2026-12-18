@@ -1,0 +1,83 @@
+[
+  {
+    "name": "licenseeNumber",
+    "type": "select",
+    "label": "Licensee number",
+    "options": "rpc://listLicensees",
+    "mode": "edit",
+    "help": "Customer who uses the link. Leave empty only if you set a product number."
+  },
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "help": "Required when there is no licensee number."
+  },
+  {
+    "name": "expirationTime",
+    "type": "date",
+    "label": "Valid until",
+    "time": true,
+    "help": "With a licensee, the link expires after 30 minutes unless you set this. Set it if you send the link by email."
+  },
+  {
+    "name": "successURL",
+    "type": "url",
+    "label": "Success URL",
+    "help": "Page the customer returns to after checkout."
+  },
+  {
+    "name": "successURLTitle",
+    "type": "text",
+    "label": "Success link title"
+  },
+  {
+    "name": "cancelURL",
+    "type": "url",
+    "label": "Cancel URL",
+    "help": "Page the customer returns to when checkout is cancelled."
+  },
+  {
+    "name": "cancelURLTitle",
+    "type": "text",
+    "label": "Cancel link title"
+  },
+  {
+    "name": "bundleNumber",
+    "type": "select",
+    "label": "Bundle number",
+    "options": "rpc://listBundles",
+    "help": "Sell this bundle."
+  },
+  {
+    "name": "bundlePrice",
+    "type": "number",
+    "label": "Bundle price"
+  },
+  {
+    "name": "predefinedShoppingItem",
+    "type": "text",
+    "label": "Predefined shopping item",
+    "advanced": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

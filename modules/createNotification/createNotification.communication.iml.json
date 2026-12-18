@@ -1,0 +1,31 @@
+{
+  "url": "/notification",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
+    "protocol": "WEBHOOK",
+    "name": "{{parameters.name}}",
+    "events": "{{if(parameters.events, join(parameters.events, ','), undefined)}}",
+    "endpoint": "{{parameters.endpoint}}",
+    "payload": "{{parameters.payload}}",
+    "active": "{{parameters.active}}",
+    "number": "{{parameters.number}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "events": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'events'), split(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'events'), ','), undefined)}}",
+      "protocol": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'protocol')}}",
+      "endpoint": "{{if(contains(ifempty(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endpoint'), ''), '.make.com/'), substring(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endpoint'), 0, indexOf(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endpoint'), '.make.com/') + 10) + '***', get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endpoint'))}}",
+      "payload": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'payload')}}",
+      "properties": "{{omit(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endpoint')}}"
+    }
+  }
+}

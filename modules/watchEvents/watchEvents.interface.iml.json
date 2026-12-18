@@ -1,0 +1,75 @@
+[
+  {
+    "name": "event",
+    "type": "text",
+    "label": "Event"
+  },
+  {
+    "name": "timestamp",
+    "type": "date",
+    "label": "Timestamp"
+  },
+  {
+    "name": "origin",
+    "type": "text",
+    "label": "Origin"
+  },
+  {
+    "name": "licenseeNumber",
+    "type": "text",
+    "label": "Licensee number"
+  },
+  {
+    "name": "licenseNumber",
+    "type": "text",
+    "label": "License number"
+  },
+  {
+    "name": "licenseTemplateNumber",
+    "type": "text",
+    "label": "License template number"
+  },
+  {
+    "name": "transactionNumber",
+    "type": "text",
+    "label": "Transaction number"
+  },
+  {
+    "name": "transactionStatus",
+    "type": "text",
+    "label": "Transaction status"
+  },
+  {
+    "name": "transactionSource",
+    "type": "text",
+    "label": "Transaction source"
+  },
+  {
+    "name": "productModuleNumber",
+    "type": "text",
+    "label": "Product module number"
+  },
+  {
+    "name": "valid",
+    "type": "boolean",
+    "label": "Valid"
+  },
+  {
+    "name": "warningLevel",
+    "type": "text",
+    "label": "Warning level"
+  },
+  {
+    "name": "productModuleValidations",
+    "type": "array",
+    "label": "Product module validations",
+    "spec": {
+      "type": "any"
+    }
+  },
+  {
+    "name": "payload",
+    "type": "any",
+    "label": "Payload"
+  }
+]

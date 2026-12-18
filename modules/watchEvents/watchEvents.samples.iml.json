@@ -1,0 +1,39 @@
+{
+  "event": "WARNING_LEVEL_CHANGED",
+  "timestamp": "2026-09-19T04:30:00.000Z",
+  "origin": "Notification",
+  "licenseeNumber": "I-001",
+  "productModuleNumber": "PM-001",
+  "valid": false,
+  "warningLevel": "YELLOW",
+  "productModuleValidations": [
+    {
+      "productModuleNumber": "PM-001",
+      "valid": "false",
+      "warningLevel": "YELLOW"
+    }
+  ],
+  "payload": {
+    "timestamp": "2026-09-19T04:30:00.000Z",
+    "origin": "Notification",
+    "entities": {
+      "Event": [
+        {
+          "name": "WARNING_LEVEL_CHANGED"
+        }
+      ],
+      "Licensee": [
+        {
+          "number": "I-001"
+        }
+      ],
+      "ProductModuleValidation": [
+        {
+          "productModuleNumber": "PM-001",
+          "valid": "false",
+          "warningLevel": "YELLOW"
+        }
+      ]
+    }
+  }
+}

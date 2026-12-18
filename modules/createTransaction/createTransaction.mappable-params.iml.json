@@ -1,0 +1,118 @@
+[
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "options": [
+      {
+        "label": "Pending",
+        "value": "PENDING"
+      },
+      {
+        "label": "Closed",
+        "value": "CLOSED"
+      },
+      {
+        "label": "Cancelled",
+        "value": "CANCELLED"
+      }
+    ],
+    "required": true,
+    "default": "PENDING"
+  },
+  {
+    "name": "source",
+    "type": "select",
+    "label": "Source",
+    "options": [
+      {
+        "label": "Shop",
+        "value": "SHOP"
+      },
+      {
+        "label": "Obtain bundle",
+        "value": "OBTAIN_BUNDLE"
+      }
+    ],
+    "required": true,
+    "default": "SHOP"
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "licenseeNumber",
+    "type": "text",
+    "label": "Licensee number"
+  },
+  {
+    "name": "grandTotal",
+    "type": "number",
+    "label": "Grand total"
+  },
+  {
+    "name": "discount",
+    "type": "number",
+    "label": "Discount"
+  },
+  {
+    "name": "currency",
+    "type": "select",
+    "label": "Currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ]
+  },
+  {
+    "name": "paymentMethod",
+    "type": "text",
+    "label": "Payment method"
+  },
+  {
+    "name": "dateCreated",
+    "type": "date",
+    "label": "Date created",
+    "time": true
+  },
+  {
+    "name": "dateClosed",
+    "type": "date",
+    "label": "Date closed",
+    "time": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

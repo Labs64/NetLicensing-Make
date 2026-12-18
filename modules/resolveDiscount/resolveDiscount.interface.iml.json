@@ -1,0 +1,128 @@
+[
+  {
+    "name": "number",
+    "label": "License template number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "licenseType",
+    "label": "License type",
+    "type": "text"
+  },
+  {
+    "name": "price",
+    "label": "Price",
+    "type": "number"
+  },
+  {
+    "name": "currency",
+    "label": "Currency",
+    "type": "text"
+  },
+  {
+    "name": "automatic",
+    "label": "Automatic",
+    "type": "boolean"
+  },
+  {
+    "name": "hidden",
+    "label": "Hidden",
+    "type": "boolean"
+  },
+  {
+    "name": "hideLicenses",
+    "label": "Hide licenses",
+    "type": "boolean"
+  },
+  {
+    "name": "gracePeriod",
+    "label": "Grace period",
+    "type": "boolean"
+  },
+  {
+    "name": "timeVolume",
+    "label": "Time volume",
+    "type": "number"
+  },
+  {
+    "name": "timeVolumePeriod",
+    "label": "Time volume period",
+    "type": "text"
+  },
+  {
+    "name": "maxSessions",
+    "label": "Max sessions",
+    "type": "number"
+  },
+  {
+    "name": "quantity",
+    "label": "Quantity",
+    "type": "number"
+  },
+  {
+    "name": "productModuleNumber",
+    "label": "Product module number",
+    "type": "text"
+  },
+  {
+    "name": "productModuleName",
+    "label": "Product module name",
+    "type": "text"
+  },
+  {
+    "name": "promoCode",
+    "label": "Promo code",
+    "type": "text"
+  },
+  {
+    "name": "discountType",
+    "label": "Discount type",
+    "type": "text"
+  },
+  {
+    "name": "discountAmount",
+    "label": "Discount amount",
+    "type": "number"
+  },
+  {
+    "name": "discountCurrency",
+    "label": "Discount currency",
+    "type": "text"
+  },
+  {
+    "name": "minCartTotal",
+    "label": "Minimum cart total",
+    "type": "number"
+  },
+  {
+    "name": "startDate",
+    "label": "Start date",
+    "type": "date"
+  },
+  {
+    "name": "endDate",
+    "label": "End date",
+    "type": "date"
+  },
+  {
+    "name": "inUse",
+    "label": "In use",
+    "type": "boolean"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  }
+]

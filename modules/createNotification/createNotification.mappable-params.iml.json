@@ -1,0 +1,81 @@
+[
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": true
+  },
+  {
+    "name": "events",
+    "type": "select",
+    "label": "Events",
+    "multiple": true,
+    "options": [
+      {
+        "label": "License created",
+        "value": "LICENSE_CREATED"
+      },
+      {
+        "label": "Licensee created",
+        "value": "LICENSEE_CREATED"
+      },
+      {
+        "label": "Payment transaction processed",
+        "value": "PAYMENT_TRANSACTION_PROCESSED"
+      },
+      {
+        "label": "Warning level changed",
+        "value": "WARNING_LEVEL_CHANGED"
+      }
+    ],
+    "required": true
+  },
+  {
+    "name": "endpoint",
+    "type": "url",
+    "label": "Endpoint",
+    "required": true,
+    "validate": {
+      "pattern": "^(?!.*\\*\\*\\*).*$"
+    },
+    "help": "HTTPS address to notify. A masked address (***) is not accepted."
+  },
+  {
+    "name": "payload",
+    "type": "text",
+    "label": "Payload",
+    "multiline": true,
+    "help": "Template of the body sent with the notification, such as {$} for the standard payload."
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

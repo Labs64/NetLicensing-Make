@@ -1,0 +1,33 @@
+{
+  "url": "/token/{{encodeURL(parameters.tokenNumber)}}",
+  "method": "GET",
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "tokenType": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'tokenType')}}",
+      "expirationTime": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'expirationTime'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'expirationTime')), undefined)}}",
+      "licenseeNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeNumber')}}",
+      "productNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productNumber')}}",
+      "apiKeyRole": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'apiKeyRole')}}",
+      "vendorNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'vendorNumber')}}",
+      "bundleNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'bundleNumber')}}",
+      "licenseTemplateNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseTemplateNumber')}}",
+      "shopURL": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'shopURL')}}",
+      "customerPortalURL": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'customerPortalURL')}}",
+      "successURL": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'successURL')}}",
+      "cancelURL": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'cancelURL')}}",
+      "properties": "{{omit(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'privateKey')}}"
+    }
+  }
+}

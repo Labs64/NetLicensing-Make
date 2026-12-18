@@ -1,0 +1,94 @@
+[
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "required": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "aliases",
+    "type": "text",
+    "label": "Aliases",
+    "help": "Alternative identifiers of the licensee."
+  },
+  {
+    "name": "markedForTransfer",
+    "type": "boolean",
+    "label": "Marked for transfer",
+    "help": "Allows its licenses to be transferred to another licensee."
+  },
+  {
+    "name": "email",
+    "type": "email",
+    "label": "Email"
+  },
+  {
+    "name": "fullName",
+    "type": "text",
+    "label": "Full name"
+  },
+  {
+    "name": "companyName",
+    "type": "text",
+    "label": "Company name"
+  },
+  {
+    "name": "address1",
+    "type": "text",
+    "label": "Address"
+  },
+  {
+    "name": "zip",
+    "type": "text",
+    "label": "ZIP code"
+  },
+  {
+    "name": "city",
+    "type": "text",
+    "label": "City"
+  },
+  {
+    "name": "country",
+    "type": "text",
+    "label": "Country",
+    "help": "Two-letter country code, such as DE."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "paymentMethodNumber",
+    "type": "select",
+    "label": "Payment method",
+    "options": [
+      {
+        "label": "PayPal",
+        "value": "PAYPAL"
+      },
+      {
+        "label": "PayPal sandbox",
+        "value": "PAYPAL_SANDBOX"
+      },
+      {
+        "label": "Stripe",
+        "value": "STRIPE"
+      },
+      {
+        "label": "Stripe testing",
+        "value": "STRIPE_TESTING"
+      }
+    ],
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "paypalSubject",
+    "type": "text",
+    "label": "PayPal subject",
+    "help": "PayPal account that receives the payments."
+  }
+]

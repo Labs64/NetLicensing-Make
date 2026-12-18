@@ -1,0 +1,20 @@
+{
+  "url": "/licensingmodel/PricingTable/render",
+  "method": "GET",
+  "qs": {
+    "productModuleNumber": "{{parameters.productModuleNumber}}"
+  },
+  "headers": {
+    "Accept": "text/html"
+  },
+  "response": {
+    "type": {
+      "*": "json",
+      "200-299": "text"
+    },
+    "output": {
+      "productModuleNumber": "{{parameters.productModuleNumber}}",
+      "html": "{{body}}"
+    }
+  }
+}

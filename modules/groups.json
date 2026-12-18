@@ -1,0 +1,133 @@
+[
+  {
+    "label": "Products",
+    "modules": [
+      "listProducts",
+      "getProduct",
+      "createProduct",
+      "updateProduct",
+      "updateProductDiscounts",
+      "deleteProduct",
+      "resolveDiscount"
+    ]
+  },
+  {
+    "label": "Product modules",
+    "modules": [
+      "listProductModules",
+      "getProductModule",
+      "createProductModule",
+      "updateProductModule",
+      "deleteProductModule",
+      "renderPricingTable"
+    ]
+  },
+  {
+    "label": "License templates",
+    "modules": [
+      "listLicenseTemplates",
+      "getLicenseTemplate",
+      "createLicenseTemplate",
+      "updateLicenseTemplate",
+      "deleteLicenseTemplate"
+    ]
+  },
+  {
+    "label": "Licensees",
+    "modules": [
+      "listLicensees",
+      "getLicensee",
+      "createLicensee",
+      "updateLicensee",
+      "deleteLicensee",
+      "activateLicensee",
+      "deactivateLicensee",
+      "transferLicenses",
+      "validateLicensee",
+      "createShopLink"
+    ]
+  },
+  {
+    "label": "Licenses",
+    "modules": [
+      "listLicenses",
+      "getLicense",
+      "createLicense",
+      "updateLicense",
+      "deleteLicense",
+      "activateLicense",
+      "deactivateLicense"
+    ]
+  },
+  {
+    "label": "Bundles",
+    "modules": [
+      "listBundles",
+      "getBundle",
+      "createBundle",
+      "updateBundle",
+      "deleteBundle",
+      "obtainBundle"
+    ]
+  },
+  {
+    "label": "Tokens",
+    "modules": [
+      "listTokens",
+      "getToken",
+      "createToken",
+      "deleteToken"
+    ]
+  },
+  {
+    "label": "Transactions",
+    "modules": [
+      "listTransactions",
+      "getTransaction",
+      "createTransaction",
+      "updateTransaction",
+      "sendOrderConfirmation"
+    ]
+  },
+  {
+    "label": "Notifications",
+    "modules": [
+      "listNotifications",
+      "getNotification",
+      "createNotification",
+      "updateNotification",
+      "deleteNotification"
+    ]
+  },
+  {
+    "label": "Payment methods",
+    "modules": [
+      "listPaymentMethods",
+      "getPaymentMethod",
+      "updatePaymentMethod"
+    ]
+  },
+  {
+    "label": "Reports and lookups",
+    "modules": [
+      "getReport",
+      "listCountries",
+      "listCurrencies",
+      "listLicenseTypes",
+      "listLicensingModels"
+    ]
+  },
+  {
+    "label": "Triggers",
+    "modules": [
+      "watchEvents",
+      "watchTransactions"
+    ]
+  },
+  {
+    "label": "Other",
+    "modules": [
+      "makeApiCall"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "number": "N-001",
+  "active": true,
+  "name": "Example Product",
+  "version": "1.0",
+  "description": "Example product description.",
+  "licenseeAutoCreate": false,
+  "licensingInfo": "Shown to customers.",
+  "licenseeSecretMode": "PREDEFINED",
+  "vatMode": "GROSS",
+  "inUse": false,
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "name": "Example Product",
+    "version": "1.0",
+    "description": "Example product description.",
+    "licenseeAutoCreate": "false",
+    "licensingInfo": "Shown to customers.",
+    "licenseeSecretMode": "PREDEFINED",
+    "vatMode": "GROSS",
+    "inUse": "false"
+  },
+  "lists": [
+    {
+      "name": "discount",
+      "property": [
+        {
+          "name": "totalPrice",
+          "value": "100.00"
+        },
+        {
+          "name": "currency",
+          "value": "EUR"
+        },
+        {
+          "name": "amountPercent",
+          "value": "10"
+        }
+      ]
+    }
+  ]
+}

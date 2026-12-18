@@ -1,0 +1,13 @@
+{
+  "report": "requests-day",
+  "series": "RequestsPerDay",
+  "data": [
+    [
+      1767225600000,
+      42
+    ]
+  ],
+  "properties": {
+    "unit": "day"
+  }
+}

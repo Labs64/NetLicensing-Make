@@ -1,0 +1,10 @@
+[
+  {
+    "name": "licenseNumber",
+    "type": "select",
+    "label": "License number",
+    "options": "rpc://listLicenses",
+    "required": true,
+    "mode": "edit"
+  }
+]

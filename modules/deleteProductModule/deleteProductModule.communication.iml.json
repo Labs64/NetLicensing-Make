@@ -1,0 +1,17 @@
+{
+  "url": "/productmodule/{{encodeURL(parameters.productModuleNumber)}}",
+  "method": "DELETE",
+  "qs": {
+    "forceCascade": "{{if(parameters.forceCascade, 'true', 'false')}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{parameters.productModuleNumber}}",
+      "deleted": true
+    }
+  }
+}

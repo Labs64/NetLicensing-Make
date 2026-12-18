@@ -1,0 +1,10 @@
+[
+  {
+    "name": "productModuleNumber",
+    "type": "select",
+    "label": "Product module number",
+    "options": "rpc://listProductModules",
+    "required": true,
+    "mode": "edit"
+  }
+]

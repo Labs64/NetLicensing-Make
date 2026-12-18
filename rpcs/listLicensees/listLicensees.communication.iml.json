@@ -1,0 +1,25 @@
+{
+  "url": "/licensee",
+  "method": "GET",
+  "qs": {
+    "filter": "{{'page=0;items=100'}}"
+  },
+  "pagination": {
+    "qs": {
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100'}}"
+    },
+    "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "iterate": "{{body.items.item}}",
+    "limit": 500,
+    "output": {
+      "label": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'name'), get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'name') + ' (' + get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number') + ')', get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number'))}}",
+      "value": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}"
+    }
+  }
+}

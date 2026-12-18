@@ -1,0 +1,123 @@
+[
+  {
+    "name": "transactionNumber",
+    "type": "select",
+    "label": "Transaction number",
+    "options": "rpc://listTransactions",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "options": [
+      {
+        "label": "Pending",
+        "value": "PENDING"
+      },
+      {
+        "label": "Closed",
+        "value": "CLOSED"
+      },
+      {
+        "label": "Cancelled",
+        "value": "CANCELLED"
+      }
+    ]
+  },
+  {
+    "name": "source",
+    "type": "select",
+    "label": "Source",
+    "options": [
+      {
+        "label": "Shop",
+        "value": "SHOP"
+      },
+      {
+        "label": "Obtain bundle",
+        "value": "OBTAIN_BUNDLE"
+      }
+    ]
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "licenseeNumber",
+    "type": "text",
+    "label": "Licensee number"
+  },
+  {
+    "name": "grandTotal",
+    "type": "number",
+    "label": "Grand total"
+  },
+  {
+    "name": "discount",
+    "type": "number",
+    "label": "Discount"
+  },
+  {
+    "name": "currency",
+    "type": "select",
+    "label": "Currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ]
+  },
+  {
+    "name": "paymentMethod",
+    "type": "text",
+    "label": "Payment method"
+  },
+  {
+    "name": "dateCreated",
+    "type": "date",
+    "label": "Date created",
+    "time": true
+  },
+  {
+    "name": "dateClosed",
+    "type": "date",
+    "label": "Date closed",
+    "time": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

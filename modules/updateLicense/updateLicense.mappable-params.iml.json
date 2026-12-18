@@ -1,0 +1,130 @@
+[
+  {
+    "name": "licenseNumber",
+    "type": "select",
+    "label": "License number",
+    "options": "rpc://listLicenses",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "hidden",
+    "type": "boolean",
+    "label": "Hidden",
+    "help": "Hidden from the end customer. Taken from the template if empty."
+  },
+  {
+    "name": "quantity",
+    "type": "uinteger",
+    "label": "Quantity",
+    "required": false,
+    "help": "Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked)."
+  },
+  {
+    "name": "usedQuantity",
+    "type": "uinteger",
+    "label": "Used quantity",
+    "help": "PayPerUse: quantity already used."
+  },
+  {
+    "name": "timeVolume",
+    "type": "uinteger",
+    "label": "Time volume",
+    "required": false,
+    "help": "Length in units of the time volume period."
+  },
+  {
+    "name": "timeVolumePeriod",
+    "type": "select",
+    "label": "Time volume period",
+    "options": [
+      {
+        "label": "Day",
+        "value": "DAY"
+      },
+      {
+        "label": "Week",
+        "value": "WEEK"
+      },
+      {
+        "label": "Month",
+        "value": "MONTH"
+      },
+      {
+        "label": "Year",
+        "value": "YEAR"
+      }
+    ]
+  },
+  {
+    "name": "maxSessions",
+    "type": "uinteger",
+    "label": "Max sessions",
+    "required": false,
+    "help": "Floating: number of concurrent sessions."
+  },
+  {
+    "name": "startDate",
+    "type": "date",
+    "label": "Start date",
+    "time": true,
+    "help": "Time volume licenses: required for Rental and non-automatic Subscription licenses."
+  },
+  {
+    "name": "gracePeriod",
+    "type": "boolean",
+    "label": "Grace period",
+    "help": "Rental and Subscription: a grace period license."
+  },
+  {
+    "name": "parentFeature",
+    "type": "text",
+    "label": "Parent feature",
+    "help": "Rental time volume: number of the feature license it extends."
+  },
+  {
+    "name": "transactionNumber",
+    "type": "text",
+    "label": "Transaction number",
+    "advanced": true,
+    "help": "Existing transaction to link the license to."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

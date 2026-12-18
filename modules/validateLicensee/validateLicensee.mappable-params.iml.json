@@ -1,0 +1,125 @@
+[
+  {
+    "name": "licenseeNumber",
+    "type": "text",
+    "label": "Licensee number",
+    "required": true
+  },
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "help": "Needed only when the licensee is new and the product creates licensees automatically."
+  },
+  {
+    "name": "licenseeName",
+    "type": "text",
+    "label": "Licensee name",
+    "help": "Name of a licensee that is created automatically."
+  },
+  {
+    "name": "dryRun",
+    "type": "boolean",
+    "label": "Dry run",
+    "default": false,
+    "help": "Validate without saving anything: no checkout, node binding or quota use."
+  },
+  {
+    "name": "forOfflineUse",
+    "type": "boolean",
+    "label": "For offline use",
+    "default": false
+  },
+  {
+    "name": "modules",
+    "type": "array",
+    "label": "Module parameters",
+    "validate": {
+      "maxItems": 10
+    },
+    "help": "Input that some licensing models need: Floating (Session ID and Action), NodeLocked (Node secret), PayPerUse (Used or Reserve quantity).",
+    "spec": [
+      {
+        "name": "productModuleNumber",
+        "type": "select",
+        "label": "Product module number",
+        "required": true,
+        "options": "rpc://listProductModules"
+      },
+      {
+        "name": "sessionId",
+        "type": "text",
+        "label": "Session ID"
+      },
+      {
+        "name": "action",
+        "type": "select",
+        "label": "Floating action",
+        "options": [
+          {
+            "label": "Check out",
+            "value": "checkOut"
+          },
+          {
+            "label": "Check in",
+            "value": "checkIn"
+          }
+        ]
+      },
+      {
+        "name": "maxCheckoutValidity",
+        "type": "uinteger",
+        "label": "Max checkout validity (seconds)"
+      },
+      {
+        "name": "nodeSecret",
+        "type": "password",
+        "label": "Node secret"
+      },
+      {
+        "name": "usedQuantity",
+        "type": "uinteger",
+        "label": "Used quantity",
+        "help": "PayPerUse: records uses. Do not send together with Reserve quantity."
+      },
+      {
+        "name": "reserveQuantity",
+        "type": "uinteger",
+        "label": "Reserve quantity",
+        "help": "PayPerUse: reserves uses."
+      }
+    ]
+  },
+  {
+    "name": "featureNumber",
+    "type": "text",
+    "label": "Feature to check",
+    "help": "Number of one feature of a Rental, MultiFeature or PricingTable module. The output then says whether it is licensed."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  },
+  {
+    "name": "licenseeSecret",
+    "type": "password",
+    "label": "Licensee secret (deprecated)",
+    "advanced": true
+  }
+]

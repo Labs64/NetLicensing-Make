@@ -1,0 +1,58 @@
+[
+  {
+    "name": "number",
+    "label": "Product module number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "productNumber",
+    "label": "Product number",
+    "type": "text"
+  },
+  {
+    "name": "licensingModel",
+    "label": "Licensing model",
+    "type": "text"
+  },
+  {
+    "name": "maxCheckoutValidity",
+    "label": "Max checkout validity",
+    "type": "number"
+  },
+  {
+    "name": "yellowThreshold",
+    "label": "Yellow threshold",
+    "type": "number"
+  },
+  {
+    "name": "redThreshold",
+    "label": "Red threshold",
+    "type": "number"
+  },
+  {
+    "name": "nodeSecretMode",
+    "label": "Node secret mode",
+    "type": "text"
+  },
+  {
+    "name": "inUse",
+    "label": "In use",
+    "type": "boolean"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  }
+]

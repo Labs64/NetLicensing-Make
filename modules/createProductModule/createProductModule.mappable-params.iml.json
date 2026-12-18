@@ -1,0 +1,174 @@
+[
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "required": true
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": true
+  },
+  {
+    "name": "licensingModel",
+    "type": "select",
+    "label": "Licensing model",
+    "options": [
+      {
+        "label": "TryAndBuy",
+        "value": "TryAndBuy"
+      },
+      {
+        "label": "Rental",
+        "value": "Rental",
+        "nested": [
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          },
+          {
+            "name": "redThreshold",
+            "type": "uinteger",
+            "label": "Red threshold",
+            "help": "Rental: remaining days below which the warning level turns red."
+          }
+        ]
+      },
+      {
+        "label": "Subscription",
+        "value": "Subscription",
+        "nested": [
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          }
+        ]
+      },
+      {
+        "label": "Floating",
+        "value": "Floating",
+        "nested": [
+          {
+            "name": "maxCheckoutValidity",
+            "type": "uinteger",
+            "label": "Max checkout validity (seconds)",
+            "required": true,
+            "help": "Floating: how long a session stays checked out.",
+            "default": 3600
+          },
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          }
+        ]
+      },
+      {
+        "label": "MultiFeature",
+        "value": "MultiFeature"
+      },
+      {
+        "label": "PayPerUse",
+        "value": "PayPerUse",
+        "nested": [
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          }
+        ]
+      },
+      {
+        "label": "PricingTable",
+        "value": "PricingTable",
+        "nested": [
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          }
+        ]
+      },
+      {
+        "label": "Quota",
+        "value": "Quota"
+      },
+      {
+        "label": "NodeLocked",
+        "value": "NodeLocked",
+        "nested": [
+          {
+            "name": "nodeSecretMode",
+            "type": "select",
+            "label": "Node secret mode",
+            "options": [
+              {
+                "label": "Client",
+                "value": "CLIENT"
+              },
+              {
+                "label": "Predefined",
+                "value": "PREDEFINED"
+              }
+            ],
+            "required": true,
+            "help": "NodeLocked: who provides the node secret, the validation call or you in advance.",
+            "default": "CLIENT"
+          },
+          {
+            "name": "yellowThreshold",
+            "type": "uinteger",
+            "label": "Yellow threshold",
+            "help": "Warning level turns yellow below this: days (Rental) or percent (other models)."
+          }
+        ]
+      },
+      {
+        "label": "Discount",
+        "value": "Discount"
+      }
+    ],
+    "required": true
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

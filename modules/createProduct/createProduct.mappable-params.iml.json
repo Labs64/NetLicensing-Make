@@ -1,0 +1,95 @@
+[
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": true
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "version",
+    "type": "text",
+    "label": "Version"
+  },
+  {
+    "name": "description",
+    "type": "text",
+    "label": "Description",
+    "multiline": true
+  },
+  {
+    "name": "licenseeAutoCreate",
+    "type": "boolean",
+    "label": "Auto-create licensees",
+    "help": "Creates an unknown licensee at its first validation."
+  },
+  {
+    "name": "licensingInfo",
+    "type": "text",
+    "label": "Licensing information",
+    "multiline": true,
+    "help": "Shown to the end customer."
+  },
+  {
+    "name": "licenseeSecretMode",
+    "type": "select",
+    "label": "Licensee secret mode",
+    "options": [
+      {
+        "label": "Client",
+        "value": "CLIENT"
+      },
+      {
+        "label": "Predefined",
+        "value": "PREDEFINED"
+      }
+    ],
+    "advanced": true
+  },
+  {
+    "name": "vatMode",
+    "type": "select",
+    "label": "VAT mode",
+    "options": [
+      {
+        "label": "Gross",
+        "value": "GROSS"
+      },
+      {
+        "label": "Net",
+        "value": "NET"
+      }
+    ],
+    "help": "Whether prices include VAT. Net is for company accounts only."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]
