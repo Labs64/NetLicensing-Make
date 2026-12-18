@@ -1,0 +1,20 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API Key",
+    "required": true,
+    "help": "Create an API key in the [NetLicensing Console](https://ui.netlicensing.io/#/settings). Its role decides which modules work; use the lowest one that is enough."
+  },
+  {
+    "name": "baseUrl",
+    "type": "text",
+    "label": "Base URL",
+    "advanced": true,
+    "default": "https://go.netlicensing.io/core/v2/rest",
+    "validate": {
+      "pattern": "^https://[^\\s?#]*[^\\s?#/]$"
+    },
+    "help": "Change only for a dedicated or Enterprise endpoint, or a NetLicensing Agent reachable over https. Your API key is sent to this address."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "licenseeNumber",
+    "type": "select",
+    "label": "Licensee number",
+    "options": "rpc://listLicensees",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "forceCascade",
+    "type": "boolean",
+    "label": "Force cascade",
+    "default": false,
+    "help": "Also delete what depends on it, for example the licenses of a licensee. This cannot be undone."
+  }
+]

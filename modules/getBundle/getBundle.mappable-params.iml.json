@@ -1,0 +1,10 @@
+[
+  {
+    "name": "bundleNumber",
+    "type": "select",
+    "label": "Bundle number",
+    "options": "rpc://listBundles",
+    "required": true,
+    "mode": "edit"
+  }
+]

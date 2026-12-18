@@ -1,0 +1,23 @@
+[
+  {
+    "name": "bundleNumber",
+    "type": "select",
+    "label": "Bundle number",
+    "options": "rpc://listBundles",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "licenseeNumber",
+    "type": "select",
+    "label": "Licensee number",
+    "options": "rpc://listLicensees",
+    "required": true
+  },
+  {
+    "name": "transactionNumber",
+    "type": "text",
+    "label": "Transaction number",
+    "help": "Existing transaction to link the licenses to."
+  }
+]

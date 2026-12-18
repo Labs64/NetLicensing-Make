@@ -1,0 +1,64 @@
+[
+  {
+    "name": "matchProperties",
+    "type": "array",
+    "label": "Match properties",
+    "validate": {
+      "maxItems": 5
+    },
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Property",
+        "required": true,
+        "validate": {
+          "pattern": "^[^;=]*$"
+        }
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value",
+        "required": true
+      }
+    ],
+    "help": "Returns only entries whose properties have exactly these values, such as eMail or your own order ID. Up to 5. The app compares them after reading, so a search can take several requests."
+  },
+  {
+    "name": "sortBy",
+    "type": "text",
+    "label": "Sort by",
+    "advanced": true,
+    "validate": {
+      "pattern": "^[^;=]*$"
+    },
+    "help": "Property to sort by, such as number. NetLicensing rejects properties it cannot sort by."
+  },
+  {
+    "name": "sortDirection",
+    "type": "select",
+    "label": "Sort direction",
+    "advanced": true,
+    "options": [
+      {
+        "label": "Ascending",
+        "value": "ASC"
+      },
+      {
+        "label": "Descending",
+        "value": "DESC"
+      }
+    ]
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "validate": {
+      "min": 1
+    },
+    "help": "Maximum number of results in one run. Leave empty for all; Make stops after 5,000."
+  }
+]

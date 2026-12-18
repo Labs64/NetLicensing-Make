@@ -1,0 +1,19 @@
+{
+  "number": "N-001",
+  "active": true,
+  "name": "Sync CRM",
+  "events": [
+    "LICENSE_CREATED"
+  ],
+  "protocol": "WEBHOOK",
+  "endpoint": "https://example.com/hook",
+  "payload": "{$}",
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "name": "Sync CRM",
+    "events": "LICENSE_CREATED",
+    "protocol": "WEBHOOK",
+    "payload": "{$}"
+  }
+}

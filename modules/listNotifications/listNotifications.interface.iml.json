@@ -1,0 +1,46 @@
+[
+  {
+    "name": "number",
+    "label": "Notification number",
+    "type": "text"
+  },
+  {
+    "name": "active",
+    "label": "Active",
+    "type": "boolean"
+  },
+  {
+    "name": "name",
+    "label": "Name",
+    "type": "text"
+  },
+  {
+    "name": "events",
+    "label": "Events",
+    "type": "array",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "protocol",
+    "label": "Protocol",
+    "type": "text"
+  },
+  {
+    "name": "endpoint",
+    "label": "Endpoint",
+    "type": "text"
+  },
+  {
+    "name": "payload",
+    "label": "Payload",
+    "type": "text"
+  },
+  {
+    "name": "properties",
+    "type": "collection",
+    "label": "Properties",
+    "help": "All NetLicensing properties as text, including your custom properties."
+  }
+]

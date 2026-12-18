@@ -1,0 +1,34 @@
+{
+  "url": "/paymentmethod",
+  "method": "GET",
+  "qs": {
+    "filter": "{{'page=0;items=100'}}"
+  },
+  "pagination": {
+    "qs": {
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100'}}"
+    },
+    "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "iterate": "{{body.items.item}}",
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "number": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "paypalSubject": "{{get(map(ifempty(item.property, emptyarray), 'value', 'name', 'paypal.subject'), 1)}}",
+      "stripePublishableKey": "{{get(map(ifempty(item.property, emptyarray), 'value', 'name', 'stripe.publishableKey'), 1)}}",
+      "stripeUserId": "{{get(map(ifempty(item.property, emptyarray), 'value', 'name', 'stripe.userId'), 1)}}"
+    }
+  }
+}

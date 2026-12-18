@@ -1,0 +1,12 @@
+[
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "validate": {
+      "min": 1
+    },
+    "help": "Maximum number of results in one run. Leave empty for all; Make stops after 5,000."
+  }
+]

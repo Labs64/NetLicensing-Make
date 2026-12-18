@@ -1,0 +1,229 @@
+[
+  {
+    "name": "licenseTemplateNumber",
+    "type": "select",
+    "label": "License template number",
+    "options": "rpc://listLicenseTemplates",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "licenseType",
+    "type": "select",
+    "label": "License type",
+    "options": [
+      {
+        "label": "Feature",
+        "value": "FEATURE"
+      },
+      {
+        "label": "Floating",
+        "value": "FLOATING"
+      },
+      {
+        "label": "Quantity",
+        "value": "QUANTITY"
+      },
+      {
+        "label": "Time volume",
+        "value": "TIMEVOLUME"
+      }
+    ]
+  },
+  {
+    "name": "maxSessions",
+    "type": "uinteger",
+    "label": "Max sessions",
+    "required": false,
+    "help": "Floating: number of concurrent sessions."
+  },
+  {
+    "name": "quantity",
+    "type": "uinteger",
+    "label": "Quantity",
+    "required": false,
+    "help": "Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked)."
+  },
+  {
+    "name": "timeVolume",
+    "type": "uinteger",
+    "label": "Time volume",
+    "required": false,
+    "help": "Length in units of the time volume period."
+  },
+  {
+    "name": "timeVolumePeriod",
+    "type": "select",
+    "label": "Time volume period",
+    "options": [
+      {
+        "label": "Day",
+        "value": "DAY"
+      },
+      {
+        "label": "Week",
+        "value": "WEEK"
+      },
+      {
+        "label": "Month",
+        "value": "MONTH"
+      },
+      {
+        "label": "Year",
+        "value": "YEAR"
+      }
+    ]
+  },
+  {
+    "name": "price",
+    "type": "number",
+    "label": "Price",
+    "help": "A price above 0 needs a currency."
+  },
+  {
+    "name": "currency",
+    "type": "select",
+    "label": "Currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ]
+  },
+  {
+    "name": "automatic",
+    "type": "boolean",
+    "label": "Automatic",
+    "help": "Every new licensee gets a license from this template."
+  },
+  {
+    "name": "hidden",
+    "type": "boolean",
+    "label": "Hidden",
+    "help": "Not offered in the NetLicensing Shop."
+  },
+  {
+    "name": "hideLicenses",
+    "type": "boolean",
+    "label": "Hide licenses",
+    "help": "The end customer does not see licenses from this template."
+  },
+  {
+    "name": "gracePeriod",
+    "type": "boolean",
+    "label": "Grace period",
+    "help": "Rental and Subscription: the grace period template."
+  },
+  {
+    "name": "promoCode",
+    "type": "text",
+    "label": "Promo code",
+    "advanced": true,
+    "help": "Discount model: required. Letters, digits and - _ . @ + & $ :"
+  },
+  {
+    "name": "discountType",
+    "type": "select",
+    "label": "Discount type",
+    "options": [
+      {
+        "label": "Percent",
+        "value": "PERCENT"
+      },
+      {
+        "label": "Fixed",
+        "value": "FIX"
+      }
+    ],
+    "advanced": true,
+    "help": "Discount model: required."
+  },
+  {
+    "name": "discountAmount",
+    "type": "number",
+    "label": "Discount amount",
+    "advanced": true,
+    "help": "Discount model: required. Percentage (0-100) or fixed amount."
+  },
+  {
+    "name": "discountCurrency",
+    "type": "select",
+    "label": "Discount currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ],
+    "advanced": true,
+    "help": "Discount model: required for a fixed amount."
+  },
+  {
+    "name": "minCartTotal",
+    "type": "number",
+    "label": "Minimum cart total",
+    "advanced": true,
+    "help": "Discount model: smallest cart the promo code applies to."
+  },
+  {
+    "name": "startDate",
+    "type": "date",
+    "label": "Discount start date",
+    "time": true,
+    "advanced": true
+  },
+  {
+    "name": "endDate",
+    "type": "date",
+    "label": "Discount end date",
+    "time": true,
+    "advanced": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

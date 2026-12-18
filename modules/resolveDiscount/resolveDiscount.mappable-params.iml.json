@@ -1,0 +1,22 @@
+[
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "promoCode",
+    "type": "text",
+    "label": "Promo code",
+    "required": true
+  },
+  {
+    "name": "cartTotal",
+    "type": "number",
+    "label": "Cart total",
+    "help": "Some discounts apply only from a minimum cart total."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "productNumber",
+    "type": "select",
+    "label": "Product number",
+    "options": "rpc://listProducts",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "forceCascade",
+    "type": "boolean",
+    "label": "Force cascade",
+    "default": false,
+    "help": "Also delete what depends on it, for example the licenses of a licensee. This cannot be undone."
+  }
+]

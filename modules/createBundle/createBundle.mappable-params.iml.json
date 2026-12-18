@@ -1,0 +1,74 @@
+[
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": true
+  },
+  {
+    "name": "licenseTemplateNumbers",
+    "type": "select",
+    "label": "License template numbers",
+    "multiple": true,
+    "options": "rpc://listLicenseTemplates",
+    "required": true
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
+    "name": "price",
+    "type": "number",
+    "label": "Price",
+    "help": "A price above 0 needs a currency."
+  },
+  {
+    "name": "currency",
+    "type": "select",
+    "label": "Currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ]
+  },
+  {
+    "name": "description",
+    "type": "text",
+    "label": "Description",
+    "multiline": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

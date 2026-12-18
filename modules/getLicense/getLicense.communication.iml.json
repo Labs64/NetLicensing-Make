@@ -1,0 +1,31 @@
+{
+  "url": "/license/{{encodeURL(parameters.licenseNumber)}}",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "price": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price')), undefined)}}",
+      "currency": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'currency')}}",
+      "hidden": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hidden') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hidden') === 'false', false, undefined))}}",
+      "licenseeNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseeNumber')}}",
+      "licenseTemplateNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseTemplateNumber')}}",
+      "productModuleNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productModuleNumber')}}",
+      "quantity": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'quantity'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'quantity')), undefined)}}",
+      "usedQuantity": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'usedQuantity'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'usedQuantity')), undefined)}}",
+      "timeVolume": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolume'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolume')), undefined)}}",
+      "timeVolumePeriod": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolumePeriod')}}",
+      "maxSessions": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxSessions'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxSessions')), undefined)}}",
+      "startDate": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'startDate'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'startDate')), undefined)}}",
+      "gracePeriod": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'gracePeriod') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'gracePeriod') === 'false', false, undefined))}}",
+      "parentFeature": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'parentFeature')}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}"
+    }
+  }
+}

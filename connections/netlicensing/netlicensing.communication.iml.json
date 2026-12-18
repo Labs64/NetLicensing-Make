@@ -1,0 +1,53 @@
+{
+  "url": "{{ifempty(parameters.baseUrl, 'https://go.netlicensing.io/core/v2/rest')}}/product",
+  "method": "GET",
+  "qs": {
+    "filter": "page=0;items=1"
+  },
+  "headers": {
+    "Accept": "application/json",
+    "Authorization": "Basic {{base64('apiKey:' + parameters.apiKey)}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "error": {
+      "400": {
+        "type": "DataError",
+        "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}} (HTTP 400). Check that the numbers you entered exist."
+      },
+      "401": {
+        "type": "InvalidAccessTokenError",
+        "message": "NetLicensing rejected the API key (HTTP 401). Check the API key in the connection."
+      },
+      "402": {
+        "type": "InvalidConfigurationError",
+        "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'Your NetLicensing plan does not include this operation.')}} (HTTP 402)"
+      },
+      "403": {
+        "type": "InvalidConfigurationError",
+        "message": "NetLicensing refused the request (HTTP 403). The API key role may not allow this operation, or the NetLicensing firewall blocked the request."
+      },
+      "404": {
+        "type": "DataError",
+        "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing found nothing at this address.')}} (HTTP 404)."
+      },
+      "429": {
+        "type": "RateLimitError",
+        "message": "NetLicensing rate limit reached (HTTP 429). Retry later."
+      },
+      "message": "NetLicensing request failed with HTTP {{statusCode}}."
+    },
+    "metadata": {
+      "type": "text",
+      "value": "NetLicensing API key"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "response": {
+    "limit": 300,
+    "output": {
+      "label": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}",
+      "date": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'datecreated'), parseDate(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'datecreated')), undefined)}}"
+    }
+  }
+}

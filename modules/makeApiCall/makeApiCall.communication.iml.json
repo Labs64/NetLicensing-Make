@@ -1,0 +1,19 @@
+{
+  "url": "{{replace(ifempty(connection.baseUrl, 'https://go.netlicensing.io/core/v2/rest'), '/v2/rest', '')}}/{{if(substring(parameters.url, 0, 1) === '/', substring(parameters.url, 1, length(parameters.url)), parameters.url)}}",
+  "method": "{{parameters.method}}",
+  "headers": {
+    "{{...}}": "{{toCollection(ifempty(parameters.headers, emptyarray), 'key', 'value')}}"
+  },
+  "qs": {
+    "{{...}}": "{{toCollection(ifempty(parameters.qs, emptyarray), 'key', 'value')}}"
+  },
+  "body": "{{parameters.body}}",
+  "type": "text",
+  "response": {
+    "output": {
+      "body": "{{body}}",
+      "headers": "{{headers}}",
+      "statusCode": "{{statusCode}}"
+    }
+  }
+}

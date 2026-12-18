@@ -1,0 +1,14 @@
+{
+  "url": "/transaction/{{encodeURL(parameters.transactionNumber)}}/sendorderconfirmation",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{parameters.transactionNumber}}",
+      "success": true
+    }
+  }
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "bundleNumber",
+    "type": "select",
+    "label": "Bundle number",
+    "options": "rpc://listBundles",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "required": false
+  },
+  {
+    "name": "licenseTemplateNumbers",
+    "type": "select",
+    "label": "License template numbers",
+    "multiple": true,
+    "options": "rpc://listLicenseTemplates",
+    "required": false
+  },
+  {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "help": "Leave empty to keep the current state."
+  },
+  {
+    "name": "newNumber",
+    "type": "text",
+    "label": "New number",
+    "advanced": true,
+    "help": "Renames the entry. Scenarios and systems that use the old number stop finding it."
+  },
+  {
+    "name": "price",
+    "type": "number",
+    "label": "Price",
+    "help": "A price above 0 needs a currency."
+  },
+  {
+    "name": "currency",
+    "type": "select",
+    "label": "Currency",
+    "options": [
+      {
+        "label": "EUR",
+        "value": "EUR"
+      },
+      {
+        "label": "USD",
+        "value": "USD"
+      }
+    ]
+  },
+  {
+    "name": "description",
+    "type": "text",
+    "label": "Description",
+    "multiline": true
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

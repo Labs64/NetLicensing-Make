@@ -1,0 +1,19 @@
+[
+  {
+    "name": "licenseeNumber",
+    "type": "select",
+    "label": "Licensee number (receives)",
+    "options": "rpc://listLicensees",
+    "required": true,
+    "mode": "edit"
+  },
+  {
+    "name": "sourceLicenseeNumber",
+    "type": "select",
+    "label": "Source licensee number (gives)",
+    "options": "rpc://listLicensees",
+    "required": true,
+    "mode": "edit",
+    "help": "Must be marked for transfer and belong to the same product."
+  }
+]

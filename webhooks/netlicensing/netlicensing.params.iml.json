@@ -1,0 +1,31 @@
+[
+  {
+    "name": "events",
+    "type": "select",
+    "label": "Events",
+    "multiple": true,
+    "options": [
+      {
+        "label": "License created",
+        "value": "LICENSE_CREATED"
+      },
+      {
+        "label": "Licensee created",
+        "value": "LICENSEE_CREATED"
+      },
+      {
+        "label": "Payment transaction processed",
+        "value": "PAYMENT_TRANSACTION_PROCESSED"
+      },
+      {
+        "label": "Warning level changed",
+        "value": "WARNING_LEVEL_CHANGED"
+      }
+    ],
+    "required": true,
+    "default": [
+      "LICENSE_CREATED"
+    ],
+    "help": "NetLicensing may not send Licensee created for licensees created through the API. Registering needs an ADMIN API key."
+  }
+]

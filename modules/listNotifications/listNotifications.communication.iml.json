@@ -1,0 +1,34 @@
+{
+  "url": "/notification",
+  "method": "GET",
+  "qs": {
+    "filter": "{{'page=0;items=100' + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+  },
+  "pagination": {
+    "qs": {
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+    },
+    "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "limit": "{{parameters.limit}}",
+    "output": {
+      "number": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'name')}}",
+      "events": "{{if(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'events'), split(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'events'), ','), undefined)}}",
+      "protocol": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'protocol')}}",
+      "endpoint": "{{if(contains(ifempty(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), ''), '.make.com/'), substring(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), 0, indexOf(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), '.make.com/') + 10) + '***', if(contains(ifempty(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), ''), '.make.celonis.com/'), substring(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), 0, indexOf(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint'), '.make.celonis.com/') + 18) + '***', get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint')))}}",
+      "payload": "{{get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'payload')}}",
+      "properties": "{{omit(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'endpoint')}}"
+    },
+    "iterate": {
+      "container": "{{body.items.item}}",
+      "condition": "{{(!get(get(parameters.matchProperties, 1), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 1), 'name')), 1) === get(get(parameters.matchProperties, 1), 'value')) && (!get(get(parameters.matchProperties, 2), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 2), 'name')), 1) === get(get(parameters.matchProperties, 2), 'value')) && (!get(get(parameters.matchProperties, 3), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 3), 'name')), 1) === get(get(parameters.matchProperties, 3), 'value')) && (!get(get(parameters.matchProperties, 4), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 4), 'name')), 1) === get(get(parameters.matchProperties, 4), 'value')) && (!get(get(parameters.matchProperties, 5), 'name') || get(map(ifempty(item.property, emptyarray), 'value', 'name', get(get(parameters.matchProperties, 5), 'name')), 1) === get(get(parameters.matchProperties, 5), 'value'))}}"
+    }
+  }
+}

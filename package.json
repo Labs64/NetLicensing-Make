@@ -1,0 +1,67 @@
+{
+  "name": "netlicensing-make",
+  "version": "1.0.0",
+  "description": "Official Make integration for Labs64 NetLicensing: validate licenses and manage products, licensees and licenses in your Make scenarios, without code.",
+  "keywords": [
+    "make",
+    "make-com",
+    "make-app",
+    "make-integration",
+    "integromat",
+    "netlicensing",
+    "labs64",
+    "software-licensing",
+    "license-management",
+    "licensing-as-a-service",
+    "entitlement",
+    "software-monetization",
+    "subscription",
+    "floating-licenses",
+    "node-locked",
+    "pay-per-use",
+    "workflow-automation",
+    "no-code"
+  ],
+  "author": {
+    "name": "Labs64 GmbH",
+    "email": "netlicensing@labs64.com",
+    "url": "https://www.labs64.com"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://netlicensing.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Labs64/NetLicensing-Make.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Labs64/NetLicensing-Make/issues"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "lint": "eslint .",
+    "check": "npm run lint && npm audit && npm run test:coverage",
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/**/*.mjs' --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 test/*.test.mjs",
+    "test:live": "node test/live.mjs",
+    "spec": "curl -fsSL https://netlicensing.io/NetLicensing-API/v2.x/netlicensing.yaml -o test/fixtures/netlicensing.yaml",
+    "schemas": "node scripts/schemas.mjs",
+    "diff": "node --env-file-if-exists=.env scripts/upload.mjs",
+    "upload": "node --env-file-if-exists=.env scripts/upload.mjs --apply"
+  },
+  "dependencies": {
+    "@makehq/sdk": "1.23.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "ajv": "^8.20.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "netlicensing-client": "^2.0.7",
+    "yaml": "^2.9.1"
+  }
+}

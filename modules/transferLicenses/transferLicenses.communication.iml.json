@@ -1,0 +1,18 @@
+{
+  "url": "/licensee/{{encodeURL(parameters.licenseeNumber)}}/transfer",
+  "method": "POST",
+  "type": "urlencoded",
+  "body": {
+    "sourceLicenseeNumber": "{{parameters.sourceLicenseeNumber}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{parameters.licenseeNumber}}",
+      "success": true
+    }
+  }
+}

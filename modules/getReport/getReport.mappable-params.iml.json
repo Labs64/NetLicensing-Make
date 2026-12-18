@@ -1,0 +1,74 @@
+[
+  {
+    "name": "reportName",
+    "type": "select",
+    "label": "Report",
+    "options": [
+      {
+        "label": "Requests per day",
+        "value": "requests-day"
+      },
+      {
+        "label": "Licenses and revenue per day",
+        "value": "licenses-revenue-day"
+      },
+      {
+        "label": "Revenue per license type",
+        "value": "revenue-license-type"
+      }
+    ],
+    "required": true,
+    "default": "requests-day"
+  },
+  {
+    "name": "start",
+    "type": "date",
+    "label": "Start",
+    "time": true
+  },
+  {
+    "name": "end",
+    "type": "date",
+    "label": "End",
+    "time": true
+  },
+  {
+    "name": "customFilters",
+    "type": "array",
+    "label": "Other filters",
+    "advanced": true,
+    "validate": {
+      "maxItems": 5
+    },
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Filter",
+        "required": true,
+        "validate": {
+          "pattern": "^[^;=]*$"
+        }
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value",
+        "validate": {
+          "pattern": "^[^;]*$"
+        }
+      }
+    ],
+    "help": "Further report filters, such as unit."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "validate": {
+      "min": 1
+    },
+    "help": "Maximum number of results in one run. Leave empty for all; Make stops after 5,000."
+  }
+]

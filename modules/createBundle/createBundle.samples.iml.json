@@ -1,0 +1,23 @@
+{
+  "number": "N-001",
+  "active": true,
+  "name": "Starter Bundle",
+  "price": 9.99,
+  "currency": "EUR",
+  "description": "Two licenses in one.",
+  "licenseTemplateNumbers": [
+    "LT-001",
+    "LT-002"
+  ],
+  "productNumber": "P-001",
+  "properties": {
+    "number": "N-001",
+    "active": "true",
+    "name": "Starter Bundle",
+    "price": "9.99",
+    "currency": "EUR",
+    "description": "Two licenses in one.",
+    "licenseTemplateNumbers": "LT-001,LT-002",
+    "productNumber": "P-001"
+  }
+}

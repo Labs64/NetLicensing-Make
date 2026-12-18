@@ -1,0 +1,37 @@
+{
+  "url": "/licensetemplate/{{encodeURL(parameters.licenseTemplateNumber)}}",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "licenseType": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseType')}}",
+      "price": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price')), undefined)}}",
+      "currency": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'currency')}}",
+      "automatic": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'automatic') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'automatic') === 'false', false, undefined))}}",
+      "hidden": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hidden') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hidden') === 'false', false, undefined))}}",
+      "hideLicenses": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hideLicenses') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'hideLicenses') === 'false', false, undefined))}}",
+      "gracePeriod": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'gracePeriod') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'gracePeriod') === 'false', false, undefined))}}",
+      "timeVolume": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolume'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolume')), undefined)}}",
+      "timeVolumePeriod": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'timeVolumePeriod')}}",
+      "maxSessions": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxSessions'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'maxSessions')), undefined)}}",
+      "quantity": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'quantity'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'quantity')), undefined)}}",
+      "productModuleNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productModuleNumber')}}",
+      "productModuleName": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productModuleName')}}",
+      "promoCode": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'promoCode')}}",
+      "discountType": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discountType')}}",
+      "discountAmount": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discountAmount'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discountAmount')), undefined)}}",
+      "discountCurrency": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'discountCurrency')}}",
+      "minCartTotal": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'minCartTotal'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'minCartTotal')), undefined)}}",
+      "startDate": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'startDate'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'startDate')), undefined)}}",
+      "endDate": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endDate'), parseDate(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'endDate')), undefined)}}",
+      "inUse": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'inUse') === 'false', false, undefined))}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}"
+    }
+  }
+}

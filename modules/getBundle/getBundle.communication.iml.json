@@ -1,0 +1,21 @@
+{
+  "url": "/bundle/{{encodeURL(parameters.bundleNumber)}}",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'number')}}",
+      "active": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'true', true, if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'active') === 'false', false, undefined))}}",
+      "name": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'name')}}",
+      "price": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price'), parseNumber(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'price')), undefined)}}",
+      "currency": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'currency')}}",
+      "description": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'description')}}",
+      "licenseTemplateNumbers": "{{if(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseTemplateNumbers'), split(get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'licenseTemplateNumbers'), ','), undefined)}}",
+      "productNumber": "{{get(toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value'), 'productNumber')}}",
+      "properties": "{{toCollection(ifempty(body.items.item[1].property, emptyarray), 'name', 'value')}}"
+    }
+  }
+}

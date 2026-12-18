@@ -1,0 +1,116 @@
+[
+  {
+    "name": "tokenType",
+    "type": "select",
+    "label": "Token type",
+    "options": [
+      {
+        "label": "API key",
+        "value": "APIKEY",
+        "nested": [
+          {
+            "name": "apiKeyRole",
+            "type": "select",
+            "label": "API key role",
+            "options": [
+              {
+                "label": "Licensee",
+                "value": "ROLE_APIKEY_LICENSEE"
+              },
+              {
+                "label": "Analytics",
+                "value": "ROLE_APIKEY_ANALYTICS"
+              },
+              {
+                "label": "Operation",
+                "value": "ROLE_APIKEY_OPERATION"
+              },
+              {
+                "label": "Maintenance",
+                "value": "ROLE_APIKEY_MAINTENANCE"
+              },
+              {
+                "label": "Admin",
+                "value": "ROLE_APIKEY_ADMIN"
+              }
+            ],
+            "required": true,
+            "default": "ROLE_APIKEY_LICENSEE"
+          },
+          {
+            "name": "licenseeNumber",
+            "type": "select",
+            "label": "Licensee number",
+            "options": "rpc://listLicensees",
+            "required": false,
+            "mode": "edit"
+          },
+          {
+            "name": "privateKey",
+            "type": "password",
+            "label": "Private key",
+            "help": "RSA key that signs validation responses, on one line without spaces."
+          }
+        ]
+      },
+      {
+        "label": "Action (customer portal)",
+        "value": "ACTION",
+        "nested": [
+          {
+            "name": "licenseeNumber",
+            "type": "select",
+            "label": "Licensee number",
+            "options": "rpc://listLicensees",
+            "required": true,
+            "mode": "edit"
+          },
+          {
+            "name": "action",
+            "type": "select",
+            "label": "Action",
+            "options": [
+              {
+                "label": "Licensee login",
+                "value": "licenseeLogin"
+              }
+            ],
+            "required": true,
+            "default": "licenseeLogin"
+          }
+        ]
+      },
+      {
+        "label": "Default",
+        "value": "DEFAULT"
+      }
+    ],
+    "required": true
+  },
+  {
+    "name": "expirationTime",
+    "type": "date",
+    "label": "Valid until",
+    "time": true,
+    "help": "If empty, the default lifetime of the token type applies. API keys do not expire."
+  },
+  {
+    "name": "customProperties",
+    "type": "array",
+    "label": "Custom properties",
+    "spec": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "help": "Your own properties, such as a CRM or order ID, or settings of a licensing model that have no field."
+  }
+]

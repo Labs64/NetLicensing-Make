@@ -1,0 +1,20 @@
+{
+  "url": "/token/{{encodeURL(parameters.tokenNumber)}}",
+  "method": "DELETE",
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.url"
+    ]
+  },
+  "response": {
+    "valid": {
+      "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",
+      "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}}"
+    },
+    "output": {
+      "number": "{{parameters.tokenNumber}}",
+      "deleted": true
+    }
+  }
+}
