@@ -5,3 +5,4 @@ node_modules/
 .superpowers/
 .secrets/
 .claude/settings.local.json
+.claude/
