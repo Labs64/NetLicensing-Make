@@ -143,6 +143,20 @@ test('requests that carry the API key are sanitized and handle errors', () => {
   }
 });
 
+test('a Make webhook address stays out of the request logs', () => {
+  const sanitized = (api, name) => api.log?.sanitize ?? assert.fail(`${name}: no log entry`);
+  const read = ['listNotifications', 'getNotification', 'createNotification', 'updateNotification'].map((name) => [name, moduleByName[name].api]);
+  const [[, webhook]] = Object.entries(app.webhooks);
+  const attach = json(webhook, 'attach');
+  for (const [name, api] of [...read, ['rpc listNotifications', json(app.rpcs.listNotifications, 'api')], ['attach', attach]]) {
+    assert.ok(sanitized(api, name).includes('response.body.items'), name);
+    assert.ok(sanitized(api, name).includes('request.headers.authorization'), name);
+  }
+  for (const [name, api] of [...read.slice(2), ['attach', attach]]) {
+    assert.ok(sanitized(api, name).includes('request.body.endpoint'), name);
+  }
+});
+
 test('every IML expression is closed', () => {
   const all = [join(ROOT, 'makecomapp.json'), ...[...GENERATED, 'general'].flatMap((d) => files(join(ROOT, d)))];
   for (const file of all.filter((f) => f.endsWith('.json'))) {

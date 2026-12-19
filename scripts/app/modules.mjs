@@ -3,7 +3,8 @@
 import * as F from './fields.mjs';
 import { entities } from './entities.mjs';
 import {
-  customClauses, DEFAULT_BASE_URL, customProperties, equalsClause, matchesEmail, matchesProperties, pagedList, prop, props, SANITIZE, segment, typed, valid
+  chosenClause, customClauses, DEFAULT_BASE_URL, customProperties, equalsClause, matchesEmail, matchesProperties,
+  NOTIFICATION_READ, NOTIFICATION_WRITE, pagedList, prop, props, SANITIZE, segment, typed, valid
 } from './iml.mjs';
 
 export const groups = [];
@@ -46,7 +47,8 @@ function search(name, { entity, path, label, description, apiRole, filters = [],
   // What NetLicensing cannot filter on, the app compares after reading.
   const matches = filters.map((filter) => filter.match).filter(Boolean);
   if (sort) clauses.push(equalsClause('sortorder', 'parameters.sortBy'), equalsClause('sortdirection', 'parameters.sortDirection'));
-  const log = entity === 'token' ? { log: { sanitize: [...SANITIZE, 'response.body.items'] } } : {};
+  const secrets = { token: ['response.body.items'], notification: NOTIFICATION_READ }[entity];
+  const log = secrets ? { log: { sanitize: [...SANITIZE, ...secrets] } } : {};
   define(name, {
     type: 'search', label, description: `${description}${role(apiRole)}`,
     expect: [...fields, F.matchProperties, ...(sort ? F.sortFields : []), F.limit],
@@ -63,10 +65,13 @@ function search(name, { entity, path, label, description, apiRole, filters = [],
   });
 }
 
-const parentFilter = (name_, label, rpc) => ({
-  field: F.pick(name_, label, rpc),
-  clause: equalsClause(name_, `parameters.${name_}`)
-});
+const parentFilter = (selector, label, key, rpc) => {
+  const entry = label.toLowerCase();
+  return {
+    field: F.narrowing(selector, label, [`Any ${entry}`, `One ${entry}`], F.pick(key, `${label} number`, rpc)),
+    clause: chosenClause(selector, key)
+  };
+};
 const activeFilter = {
   field: F.select('active', 'Active', [['Any', 'any'], ['Active', 'true'], ['Inactive', 'false']], { default: 'any' }),
   clause: "if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '')"
@@ -232,7 +237,7 @@ const MODULE = { entity: 'productModule', path: '/productmodule', idName: 'produ
 group('Product modules');
 search('listProductModules', {
   ...MODULE, label: 'Search product modules', description: 'Searches product modules.', apiRole: 'Analytics',
-  filters: [activeFilter, parentFilter('productNumber', 'Product number', 'listProducts')]
+  filters: [activeFilter, parentFilter('byProduct', 'Product', 'productNumber', 'listProducts')]
 });
 get('getProductModule', 'productModule', '/productmodule', 'productModuleNumber', 'Product module number', 'listProductModules', 'Get a product module', 'Gets one product module.', 'Analytics');
 create('createProductModule', {
@@ -276,7 +281,7 @@ group('License templates');
 search('listLicenseTemplates', {
   ...TEMPLATE, label: 'Search license templates', description: 'Searches license templates.', apiRole: 'Analytics',
   // No `active` filter: NetLicensing silently ignores it for license templates.
-  filters: [parentFilter('productModuleNumber', 'Product module number', 'listProductModules')]
+  filters: [parentFilter('byModule', 'Product module', 'productModuleNumber', 'listProductModules')]
 });
 get('getLicenseTemplate', 'licenseTemplate', '/licensetemplate', 'licenseTemplateNumber', 'License template number', 'listLicenseTemplates', 'Get a license template', 'Gets one license template.', 'Analytics');
 create('createLicenseTemplate', {
@@ -302,8 +307,12 @@ search('listLicensees', {
   ...LICENSEE, label: 'Search licensees', description: 'Searches your customers.', apiRole: 'Analytics',
   filters: [
     activeFilter,
-    parentFilter('productNumber', 'Product number', 'listProducts'),
-    { field: { name: 'email', type: 'email', label: 'Email', help: 'Finds the customers with this email address, in any letter case.' }, match: matchesEmail() }
+    parentFilter('byProduct', 'Product', 'productNumber', 'listProducts'),
+    {
+      field: F.narrowing('byEmail', 'Email', ['Any email', 'This email'],
+        { name: 'email', type: 'email', label: 'Email address', help: 'Finds the customers with this email address, in any letter case.' }),
+      match: matchesEmail()
+    }
   ]
 });
 get('getLicensee', 'licensee', '/licensee', 'licenseeNumber', 'Licensee number', 'listLicensees', 'Get a licensee', 'Gets one customer.', 'Licensee');
@@ -324,11 +333,11 @@ setActive('activateLicensee', { ...LICENSEE, label: 'Activate a licensee', descr
 setActive('deactivateLicensee', { ...LICENSEE, label: 'Deactivate a licensee', description: 'Blocks a customer: no validation and no new licenses.', value: 'false' });
 
 action('transferLicenses', {
-  label: 'Transfer licenses', description: 'Moves the licenses of another licensee to this one.', apiRole: 'Licensee', crud: 'update', method: 'POST',
+  label: 'Transfer licenses', description: 'Moves the licenses of another licensee to this one. NetLicensing then deletes that source licensee.', apiRole: 'Licensee', crud: 'update', method: 'POST',
   expect: [
     target('licenseeNumber', 'Licensee number (receives)', 'listLicensees'),
     F.pick('sourceLicenseeNumber', 'Source licensee number (gives)', 'listLicensees', {
-      required: true, mode: 'edit', help: 'Must be marked for transfer and belong to the same product.'
+      required: true, mode: 'edit', help: 'Must be marked for transfer and belong to the same product. It is deleted after the transfer.'
     })
   ],
   path: `/licensee/${segment('licenseeNumber')}/transfer`,
@@ -489,7 +498,7 @@ const shopFields = [
   F.url('cancelURL', 'Cancel URL', { help: 'Page the customer returns to when checkout is cancelled.' }),
   F.text('cancelURLTitle', 'Cancel link title'),
   F.pick('bundleNumber', 'Bundle number', 'listBundles', { help: 'Sell this bundle.' }),
-  F.num('bundlePrice', 'Bundle price', { value: "{{if(parameters.bundlePrice, formatNumber(parameters.bundlePrice, 2, '.', ''), undefined)}}" }),
+  F.num('bundlePrice', 'Bundle price', { value: "{{if(parameters.bundlePrice || parameters.bundlePrice === 0, formatNumber(parameters.bundlePrice, 2, '.', ''), undefined)}}" }),
   F.text('predefinedShoppingItem', 'Predefined shopping item', { advanced: true }),
   F.custom
 ];
@@ -507,7 +516,7 @@ const LICENSE = { entity: 'license', path: '/license', idName: 'licenseNumber', 
 group('Licenses');
 search('listLicenses', {
   ...LICENSE, label: 'Search licenses', description: 'Searches licenses.', apiRole: 'Licensee',
-  filters: [activeFilter, parentFilter('licenseeNumber', 'Licensee number', 'listLicensees')]
+  filters: [activeFilter, parentFilter('byLicensee', 'Licensee', 'licenseeNumber', 'listLicensees')]
 });
 get('getLicense', 'license', '/license', 'licenseNumber', 'License number', 'listLicenses', 'Get a license', 'Gets one license.', 'Licensee');
 create('createLicense', {
@@ -643,7 +652,7 @@ group('Transactions');
 search('listTransactions', {
   ...TRANSACTION, label: 'Search transactions', description: 'Searches transactions, newest first.', apiRole: 'Analytics', sort: false,
   filters: [
-    parentFilter('licenseeNumber', 'Licensee number', 'listLicensees'),
+    parentFilter('byLicensee', 'Licensee', 'licenseeNumber', 'listLicensees'),
     {
       field: F.bool('shopOnly', 'Shop only', { default: false, help: 'Only transactions made in the NetLicensing Shop.' }),
       clause: "if(parameters.shopOnly, ';shopOnly=true', '')"
@@ -680,16 +689,16 @@ const payload = F.text('payload', 'Payload', { multiline: true, help: 'Template 
 
 group('Notifications');
 search('listNotifications', { ...NOTIFICATION, label: 'Search notifications', description: 'Searches webhook notifications.', apiRole: 'Admin' });
-get('getNotification', 'notification', '/notification', 'notificationNumber', 'Notification number', 'listNotifications', 'Get a notification', 'Gets one webhook notification.', 'Admin');
+get('getNotification', 'notification', '/notification', 'notificationNumber', 'Notification number', 'listNotifications', 'Get a notification', 'Gets one webhook notification.', 'Admin', { log: NOTIFICATION_READ });
 const notificationFields = [F.named(true), eventsField(true), endpoint(true), payload, F.activeCreate, F.newNumber, F.custom];
 action('createNotification', {
-  entity: 'notification', label: 'Create a notification', crud: 'create', method: 'POST', path: '/notification', apiRole: 'Admin',
+  entity: 'notification', label: 'Create a notification', crud: 'create', method: 'POST', path: '/notification', apiRole: 'Admin', log: NOTIFICATION_WRITE,
   description: 'Creates a webhook notification for another system. To start a Make scenario, use Watch events instead.',
   expect: notificationFields,
   body: { '{{...}}': customProperties, protocol: 'WEBHOOK', ...F.sends(notificationFields) }
 });
 update('updateNotification', {
-  ...NOTIFICATION, label: 'Update a notification', description: 'Changes fields of a webhook notification.', apiRole: 'Admin',
+  ...NOTIFICATION, label: 'Update a notification', description: 'Changes fields of a webhook notification.', apiRole: 'Admin', log: NOTIFICATION_WRITE,
   expect: [F.named(false), eventsField(false), endpoint(false), payload, F.active, F.rename]
 });
 remove('deleteNotification', { ...NOTIFICATION, label: 'Delete a notification', description: 'Deletes a webhook notification permanently.', apiRole: 'Admin' });
@@ -867,10 +876,16 @@ const transactionCreated = typed(prop('item', 'datecreated'), 'date');
 define('watchTransactions', {
   type: 'trigger', crud: 'read',
   label: 'Watch new transactions',
-  description: `Starts when there is a new transaction.${role('Analytics')}`,
-  parameters: [{ ...F.limit, required: true, default: 50, validate: { min: 1, max: 1000 }, help: 'Maximum number of transactions in one run.' }],
+  description: `Starts when there is a new transaction. A transaction starts one run, with the status it has at that moment.${role('Analytics')}`,
+  parameters: [
+    {
+      name: 'shopOnly', type: 'boolean', label: 'Shop only', default: true,
+      help: 'Only transactions made in the NetLicensing Shop. Turn off to include those NetLicensing records itself, such as for automatic licenses and transfers.'
+    },
+    { ...F.limit, required: true, default: 50, validate: { min: 1, max: 1000 }, help: 'Maximum number of transactions in one run.' }
+  ],
   communication: {
-    ...pagedList('/transaction'),
+    ...pagedList('/transaction', ["if(parameters.shopOnly, ';shopOnly=true', '')"]),
     response: {
       valid,
       iterate: '{{body.items.item}}',

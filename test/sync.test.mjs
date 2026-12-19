@@ -43,7 +43,7 @@ function fakeMake() {
       setSection: async (n, v, s, body) => setSection(body, 'app', s),
       getDocs: () => getSection('app', 'docs')(),
       setDocs: async (n, v, body) => setSection(body, 'app', 'docs'),
-      setIcon: async () => {}
+      setIcon: async (n, v, body) => setSection(body, 'app', 'icon')
     },
     connections: {
       list: async () => items.connections,
@@ -82,7 +82,9 @@ test('creates a private app, links its parts, and a second run writes nothing', 
   const state = {};
   const first = await syncApp(make, app, state, { apply: true });
   assert.deepEqual(first.failed, []);
-  assert.deepEqual(state, { name: 'netlicensing-x1', version: 1, connection: 'netlicensing-x11', webhook: 'netlicensing-x1-hook' });
+  const { icon, ...names } = state;
+  assert.match(icon, /^[0-9a-f]{64}$/);
+  assert.deepEqual(names, { name: 'netlicensing-x1', version: 1, connection: 'netlicensing-x11', webhook: 'netlicensing-x1-hook' });
   assert.equal(make.items.apps[0].private, true);
   assert.equal(make.items.modules.length, Object.keys(app.modules).length);
   assert.ok(make.items.modules.filter((m) => m.name !== 'watchEvents').every((m) => m.connection === state.connection));
@@ -104,6 +106,20 @@ test('diff mode reports an edited section without writing it', async () => {
   const result = await syncApp(make, app, state);
   assert.deepEqual(result.changed, ['module getProduct/api']);
   assert.deepEqual(make.writes, []);
+});
+
+test('the icon is compared with the one uploaded last, and written only when it changed', async () => {
+  const make = fakeMake();
+  const state = {};
+  await syncApp(make, app, state, { apply: true });
+  assert.equal(make.writes.filter((w) => w === 'set app/icon').length, 1);
+  const changed = { ...app, icon: Buffer.concat([app.icon, Buffer.from('x')]) };
+  make.writes.length = 0;
+  assert.deepEqual((await syncApp(make, changed, state)).changed, ['app/icon']);
+  assert.deepEqual(make.writes, []);
+  assert.deepEqual((await syncApp(make, changed, state, { apply: true })).changed, ['app/icon']);
+  assert.deepEqual(make.writes, ['set app/icon']);
+  assert.deepEqual((await syncApp(make, changed, state, { apply: true })).changed, []);
 });
 
 test('refuses to adopt an existing app or to change a public one unasked', async () => {

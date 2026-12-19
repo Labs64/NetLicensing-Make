@@ -53,12 +53,13 @@ function fill(field) {
  * so the result is a list of variants.
  */
 export function variants(fields) {
-  const plain = Object.fromEntries(fields.map((field) => [field.name, fill(field)]));
-  const nesting = fields.find((field) => Array.isArray(field.options) && field.options.some((o) => o.nested));
-  if (!nesting) return [plain];
-  return nesting.options.map((option) => ({
-    ...plain,
-    ...Object.fromEntries((option.nested ?? []).map((field) => [field.name, fill(field)])),
-    [nesting.name]: option.value
-  }));
+  const nesting = fields.filter((field) => Array.isArray(field.options) && field.options.some((o) => o.nested));
+  return nesting.reduce(
+    (filled, select) => filled.flatMap((values) => select.options.map((option) => ({
+      ...values,
+      ...Object.fromEntries((option.nested ?? []).map((field) => [field.name, fill(field)])),
+      [select.name]: option.value
+    }))),
+    [Object.fromEntries(fields.map((field) => [field.name, fill(field)]))]
+  );
 }

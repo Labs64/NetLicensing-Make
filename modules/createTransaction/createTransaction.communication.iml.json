@@ -12,9 +12,7 @@
     "grandTotal": "{{parameters.grandTotal}}",
     "discount": "{{parameters.discount}}",
     "currency": "{{parameters.currency}}",
-    "paymentMethod": "{{parameters.paymentMethod}}",
-    "datecreated": "{{if(parameters.dateCreated, formatDate(parameters.dateCreated, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}",
-    "dateclosed": "{{if(parameters.dateClosed, formatDate(parameters.dateClosed, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}"
+    "paymentMethod": "{{parameters.paymentMethod}}"
   },
   "response": {
     "valid": {

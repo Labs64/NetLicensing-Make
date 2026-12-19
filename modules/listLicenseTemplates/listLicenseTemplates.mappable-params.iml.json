@@ -1,9 +1,28 @@
 [
   {
-    "name": "productModuleNumber",
+    "name": "byModule",
     "type": "select",
-    "label": "Product module number",
-    "options": "rpc://listProductModules"
+    "label": "Product module",
+    "options": [
+      {
+        "label": "Any product module",
+        "value": "any"
+      },
+      {
+        "label": "One product module",
+        "value": "one",
+        "nested": [
+          {
+            "name": "productModuleNumber",
+            "type": "select",
+            "label": "Product module number",
+            "options": "rpc://listProductModules",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "default": "any"
   },
   {
     "name": "matchProperties",
@@ -65,6 +84,6 @@
     "validate": {
       "min": 1
     },
-    "help": "Maximum number of results in one run. Leave empty for all; Make stops after 5,000."
+    "help": "Maximum number of results in one run. Leave empty for all. Make reads at most 3,200 records in one run, and Match properties and Email compare only those."
   }
 ]

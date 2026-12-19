@@ -1,6 +1,12 @@
 {
   "url": "/notification/{{encodeURL(parameters.notificationNumber)}}",
   "method": "GET",
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
   "response": {
     "valid": {
       "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",

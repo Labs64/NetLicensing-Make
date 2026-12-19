@@ -1,5 +1,12 @@
 [
   {
+    "name": "shopOnly",
+    "type": "boolean",
+    "label": "Shop only",
+    "default": true,
+    "help": "Only transactions made in the NetLicensing Shop. Turn off to include those NetLicensing records itself, such as for automatic licenses and transfers."
+  },
+  {
     "name": "limit",
     "type": "uinteger",
     "label": "Limit",

@@ -90,18 +90,6 @@
     "label": "Payment method"
   },
   {
-    "name": "dateCreated",
-    "type": "date",
-    "label": "Date created",
-    "time": true
-  },
-  {
-    "name": "dateClosed",
-    "type": "date",
-    "label": "Date closed",
-    "time": true
-  },
-  {
     "name": "customProperties",
     "type": "array",
     "label": "Custom properties",

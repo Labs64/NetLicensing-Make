@@ -31,6 +31,15 @@ export const select = (name, label, values, options) =>
 export const pick = (name, label, rpc, options) =>
   field('select', name, label, { options: `rpc://${rpc}`, ...options });
 
+/**
+ * A search filter that is chosen before its value is given. Make leaves an empty value out, so an
+ * optional field could not tell an empty mapped value from a filter nobody set.
+ */
+export const narrowing = (name, label, [any, one], value) => select(name, label, [
+  { label: any, value: 'any' },
+  { label: one, value: 'one', nested: [{ ...value, required: true }] }
+], { default: 'any', wire: false });
+
 /** A multiple select, sent as one comma-separated value. */
 export const multi = (name, label, values, options = {}) =>
   field('select', name, label, {
@@ -196,7 +205,11 @@ export const contactFields = () => [
 ];
 
 export const licenseeFields = () => [
-  text('aliases', 'Aliases', { help: 'Alternative identifiers of the licensee.' }),
+  text('aliases', 'Aliases', {
+    // NetLicensing drops any other text, and the stored aliases with it.
+    validate: { pattern: '^\\[\\s*("[^"\\\\]*"(\\s*,\\s*"[^"\\\\]*")*\\s*)?\\]$' },
+    help: 'Alternative identifiers of the licensee, as a JSON list such as ["customer-42", "jane@example.com"]. [] removes them all.'
+  }),
   bool('markedForTransfer', 'Marked for transfer', { help: 'Allows its licenses to be transferred to another licensee.' }),
   ...contactFields()
 ];
@@ -232,9 +245,8 @@ export const transactionFields = () => [
   num('grandTotal', 'Grand total'),
   num('discount', 'Discount'),
   select('currency', 'Currency', CURRENCIES),
-  text('paymentMethod', 'Payment method'),
-  date('dateCreated', 'Date created', { wire: 'datecreated' }),
-  date('dateClosed', 'Date closed', { wire: 'dateclosed' })
+  text('paymentMethod', 'Payment method')
+  // No dates: NetLicensing sets the created and closed dates and ignores them in requests.
 ];
 
 export const limit = {
@@ -243,7 +255,7 @@ export const limit = {
   label: 'Limit',
   default: 10,
   validate: { min: 1 },
-  help: 'Maximum number of results in one run. Leave empty for all; Make stops after 5,000.'
+  help: 'Maximum number of results in one run. Leave empty for all. Make reads at most 3,200 records in one run, and Match properties and Email compare only those.'
 };
 
 const NO_SEPARATOR = '^[^;=]*$';
@@ -269,7 +281,7 @@ export const customFilters = {
   validate: { maxItems: CUSTOM_SLOTS },
   spec: [
     { name: 'name', type: 'text', label: 'Filter', required: true, validate: { pattern: NO_SEPARATOR } },
-    { name: 'value', type: 'text', label: 'Value', validate: { pattern: '^[^;]*$' } }
+    { name: 'value', type: 'text', label: 'Value', required: true, validate: { pattern: '^[^;]*$' } }
   ],
   help: 'Further report filters, such as unit.'
 };

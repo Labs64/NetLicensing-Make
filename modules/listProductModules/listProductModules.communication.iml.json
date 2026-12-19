@@ -2,11 +2,11 @@
   "url": "/productmodule",
   "method": "GET",
   "qs": {
-    "filter": "{{'page=0;items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.productNumber, ';productNumber=' + replace(parameters.productNumber, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+    "filter": "{{'page=0;items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.byProduct === 'one', ';productNumber=' + replace(ifempty(parameters.productNumber, '-'), ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
   },
   "pagination": {
     "qs": {
-      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.productNumber, ';productNumber=' + replace(parameters.productNumber, ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.active && parameters.active !== 'any', ';active=' + parameters.active, '') + if(parameters.byProduct === 'one', ';productNumber=' + replace(ifempty(parameters.productNumber, '-'), ';', ' '), '') + if(parameters.sortBy, ';sortorder=' + replace(parameters.sortBy, ';', ' '), '') + if(parameters.sortDirection, ';sortdirection=' + replace(parameters.sortDirection, ';', ' '), '')}}"
     },
     "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
   },

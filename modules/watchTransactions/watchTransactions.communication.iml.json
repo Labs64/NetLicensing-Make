@@ -2,11 +2,11 @@
   "url": "/transaction",
   "method": "GET",
   "qs": {
-    "filter": "{{'page=0;items=100'}}"
+    "filter": "{{'page=0;items=100' + if(parameters.shopOnly, ';shopOnly=true', '')}}"
   },
   "pagination": {
     "qs": {
-      "filter": "{{'page=' + (pagination.page - 1) + ';items=100'}}"
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.shopOnly, ';shopOnly=true', '')}}"
     },
     "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
   },

@@ -1,5 +1,6 @@
 // Brings the app in a Make account in line with the files in this folder.
 // Management code that runs on your machine; it is not part of the Make app.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP } from './app/components.mjs';
@@ -64,7 +65,7 @@ export function canonical(value) {
 /**
  * @param make   `new Make(token, zone)` from @makehq/sdk
  * @param app    result of loadApp()
- * @param state  remote identifiers ({ name, version, connection, webhook }); updated in place
+ * @param state  remote identifiers ({ name, version, connection, webhook }) and the icon's hash; updated in place
  * @param apply  false: report differences only. true: write them, then read them back.
  * Nothing is ever deleted or published.
  */
@@ -212,6 +213,17 @@ export async function syncApp(make, app, state, { apply = false, allowPublic = f
   await section('app/docs', () => sdk.apps.getDocs(name, version),
     (v) => sdk.apps.setDocs(name, version, v), app.docs);
 
-  if (app.icon && apply) await sdk.apps.setIcon(name, version, app.icon);
+  // Make may convert the image, so it cannot be compared with the local file. The hash of the last
+  // upload is kept instead: an icon changed in Make itself is not noticed.
+  const hash = app.icon && createHash('sha256').update(app.icon).digest('hex');
+  if (hash && hash !== state.icon) {
+    result.changed.push('app/icon');
+    log(`${apply ? 'write' : 'differs'}  app/icon`);
+    if (apply) {
+      await sdk.apps.setIcon(name, version, app.icon);
+      state.icon = hash;
+      save(state);
+    }
+  }
   return result;
 }

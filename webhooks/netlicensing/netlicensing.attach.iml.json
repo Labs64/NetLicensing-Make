@@ -9,6 +9,13 @@
     "endpoint": "{{webhook.url}}",
     "payload": "{$}"
   },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items",
+      "request.body.endpoint"
+    ]
+  },
   "response": {
     "valid": {
       "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",

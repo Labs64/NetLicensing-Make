@@ -21,7 +21,7 @@
   },
   {
     "name": "aliases",
-    "label": "Aliases",
+    "label": "Aliases (JSON list)",
     "type": "text"
   },
   {

@@ -7,6 +7,6 @@
     "validate": {
       "min": 1
     },
-    "help": "Maximum number of results in one run. Leave empty for all; Make stops after 5,000."
+    "help": "Maximum number of results in one run. Leave empty for all. Make reads at most 3,200 records in one run, and Match properties and Email compare only those."
   }
 ]

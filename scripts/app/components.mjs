@@ -1,7 +1,7 @@
 // Base, connection, webhook, RPCs and the general app files.
 import { EVENTS, multi, strip } from './fields.mjs';
 import {
-  authorization, baseUrl, DEFAULT_BASE_URL, errors, pagedList, prop, SANITIZE, valid
+  authorization, baseUrl, DEFAULT_BASE_URL, errors, NOTIFICATION_READ, NOTIFICATION_WRITE, pagedList, prop, SANITIZE, valid
 } from './iml.mjs';
 import { webhookOutput } from './modules.mjs';
 
@@ -69,6 +69,7 @@ export const webhook = {
       endpoint: '{{webhook.url}}',
       payload: '{$}'
     },
+    log: { sanitize: [...SANITIZE, ...NOTIFICATION_WRITE] },
     response: { valid, data: { externalHookId: `{{${prop('body.items.item[1]', 'number')}}}` } }
   },
   detach: { url: '/notification/{{encodeURL(webhook.externalHookId)}}', method: 'DELETE', response: { valid } }
@@ -81,10 +82,11 @@ const named = (extra = []) => {
   return `{{if(${name}, ${name} + ' (' + ${details} + ')', ${prop('item', 'number')})}}`;
 };
 
-const rpc = (label, path, output) => ({
+const rpc = (label, path, output, secrets) => ({
   label,
   communication: {
     ...pagedList(path),
+    ...(secrets && { log: { sanitize: [...SANITIZE, ...secrets] } }),
     response: {
       valid,
       iterate: '{{body.items.item}}',
@@ -103,7 +105,7 @@ export const rpcs = {
   // Licenses often share a name, so their licensee helps to tell them apart.
   listLicenses: rpc('List licenses', '/license', named(['licenseeNumber'])),
   listBundles: rpc('List bundles', '/bundle', named()),
-  listNotifications: rpc('List notifications', '/notification', named()),
+  listNotifications: rpc('List notifications', '/notification', named(), NOTIFICATION_READ),
   listTransactions: rpc('List transactions', '/transaction',
     `{{${prop('item', 'number')} + ' (' + ifempty(${prop('item', 'source')}, '-') + ', ' + ifempty(${prop('item', 'datecreated')}, '-') + ')'}}`)
 };

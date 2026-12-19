@@ -8,6 +8,10 @@ export const authorization = (store) => `Basic {{base64('apiKey:' + ${store}.api
 
 export const SANITIZE = ['request.headers.authorization'];
 
+// The address of a Make webhook is a secret: it is in every notification read, and in the request that stores it.
+export const NOTIFICATION_READ = ['response.body.items'];
+export const NOTIFICATION_WRITE = [...NOTIFICATION_READ, 'request.body.endpoint'];
+
 const infoMessage = (fallback) =>
   `{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), '${fallback}')}}`;
 
@@ -79,6 +83,13 @@ const clean = (value) => `replace(${value}, ';', ' ')`;
 
 export const equalsClause = (key, value) => `if(${value}, ';${key}=' + ${clean(value)}, '')`;
 
+/**
+ * The clause of a filter the user chose. An empty value is replaced by '-': NetLicensing answers it
+ * with an error and no records, while an empty one would return everything.
+ */
+export const chosenClause = (selector, key) =>
+  `if(parameters.${selector} === 'one', ';${key}=' + ${clean(`ifempty(parameters.${key}, '-')`)}, '')`;
+
 export const CUSTOM_SLOTS = 5;
 
 /**
@@ -95,8 +106,8 @@ export const matchesProperties = (more = []) => `{{${[...Array.from({ length: CU
  * True when the item has the email address the user asked for, whatever the case. The Shop writes
  * `eMail`, the integrations write `email`.
  */
-export const matchesEmail = () => `(!parameters.email || ${['email', 'eMail'].map((name) =>
-  `lower(ifempty(get(map(ifempty(item.property, emptyarray), 'value', 'name', '${name}'), 1), '')) === lower(parameters.email)`).join(' || ')})`;
+export const matchesEmail = () => `(parameters.byEmail !== 'one' || (parameters.email && (${['email', 'eMail'].map((name) =>
+  `lower(ifempty(get(map(ifempty(item.property, emptyarray), 'value', 'name', '${name}'), 1), '')) === lower(parameters.email)`).join(' || ')})))`;
 
 export const customClauses = () => Array.from({ length: CUSTOM_SLOTS }, (_, i) => {
   const entry = `get(parameters.customFilters, ${i + 1})`;

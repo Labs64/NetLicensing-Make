@@ -10,6 +10,12 @@
     },
     "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
   },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "response.body.items"
+    ]
+  },
   "response": {
     "valid": {
       "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",

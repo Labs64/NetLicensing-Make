@@ -13,7 +13,7 @@
     "cancelURL": "{{parameters.cancelURL}}",
     "cancelURLTitle": "{{parameters.cancelURLTitle}}",
     "bundleNumber": "{{parameters.bundleNumber}}",
-    "bundlePrice": "{{if(parameters.bundlePrice, formatNumber(parameters.bundlePrice, 2, '.', ''), undefined)}}",
+    "bundlePrice": "{{if(parameters.bundlePrice || parameters.bundlePrice === 0, formatNumber(parameters.bundlePrice, 2, '.', ''), undefined)}}",
     "predefinedShoppingItem": "{{parameters.predefinedShoppingItem}}"
   },
   "log": {

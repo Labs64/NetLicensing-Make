@@ -14,6 +14,6 @@
     "options": "rpc://listLicensees",
     "required": true,
     "mode": "edit",
-    "help": "Must be marked for transfer and belong to the same product."
+    "help": "Must be marked for transfer and belong to the same product. It is deleted after the transfer."
   }
 ]

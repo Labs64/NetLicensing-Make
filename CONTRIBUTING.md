@@ -66,6 +66,7 @@ npm run upload
 ```
 
 The first upload creates a **private** app and records its name in `make-app.json`. Later runs write only the sections that differ and read each one back.
+The icon is the exception: it is written when `assets/icon.png` differs from the one uploaded last, by the hash in `make-app.json`, and is not read back.
 The upload never deletes and never publishes. A module removed here stays in Make until you delete it there.
 If the app has been made public, the upload stops unless you pass `--allow-public` (`npm run upload -- --allow-public`).
 Changes to a public app take effect immediately, for every user.

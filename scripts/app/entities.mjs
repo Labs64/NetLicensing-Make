@@ -143,7 +143,7 @@ export const entities = {
     number('Licensee number'), active,
     ref('productNumber', 'Product number', 'P-001'),
     name('Example Customer'),
-    f('aliases', 'Aliases', 'text', 'customer-42'),
+    f('aliases', 'Aliases (JSON list)', 'text', '["customer-42"]'),
     f('markedForTransfer', 'Marked for transfer', 'boolean', false),
     f('warningLevelSummary', 'Warning level summary', 'text', 'GREEN'),
     f('email', 'Email', 'email', 'customer@example.com'),

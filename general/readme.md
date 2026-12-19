@@ -32,7 +32,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 | Your app needs a license check | **Validate a licensee**, with **Module to check** or **Feature to check** |
 | A payment is refunded | **Deactivate a license** |
 | A license is running out | **Watch events** with *Warning level changed* |
-| You report sales | **Watch new transactions**, or **List report series** |
+| You report sales | **Watch new transactions** (check **Status**), or **List report series** |
 
 ## Good to know
 
@@ -53,7 +53,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 
 **Triggers**
 * **Watch events** registers one notification in NetLicensing for each webhook. NetLicensing may not send *Licensee created* for licensees created through the API.
-* **Watch new transactions** checks on a schedule. There is no such trigger for new products, licensees or licenses, because NetLicensing records no creation date for them.
+* **Watch new transactions** checks on a schedule. A transaction starts one run, with the status it has at that moment, so check **Status** before you count a sale. **Shop only** is on by default; turned off, the trigger also starts on transactions NetLicensing records itself, such as for automatic licenses and transfers. There is no such trigger for new products, licensees or licenses, because NetLicensing records no creation date for them.
 
 **Secrets**
 * A shop link expires after 30 minutes unless you set **Valid until**.
@@ -62,7 +62,10 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 
 **Lists**
 * NetLicensing filters only by parent record and by active state. **Match properties** filters on anything else: the app reads the entries and keeps the matching ones. **Search licensees** also has an **Email** filter.
-* **Limit** sets how many results you get. Leave it empty for all.
+* To search within one product, product module or licensee, or by email, choose that first. Its value is then required, so an empty mapped value does not list everything.
+* **Limit** sets how many results you get. Leave it empty for all. Make reads at most 3,200 records in one run, and **Match properties** and **Email** compare only those: on a larger account, narrow the search first.
+* **Aliases** of a licensee are a JSON list, such as `["customer-42"]`. NetLicensing drops any other text.
+* **Transfer licenses** deletes the source licensee after moving its licenses.
 * Dropdowns show up to 500 entries. Map the number if the entry you need is not listed.
 * NetLicensing cannot sort every property. It answers with an error for those.
 

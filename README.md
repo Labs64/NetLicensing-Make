@@ -117,7 +117,7 @@ The module list starts with what you do most; the records follow.
 | Trigger | Starts when | How |
 |---|---|---|
 | **Watch events** | a license or licensee is created, a warning level changes, or a payment is processed | NetLicensing calls Make |
-| **Watch new transactions** | there is a new transaction | Make checks on a schedule |
+| **Watch new transactions** | there is a new transaction | Make checks on a schedule; Shop transactions unless **Shop only** is off |
 
 **Watch events** registers a [notification](https://netlicensing.io/wiki/notifications) in your NetLicensing account, and removes it when you delete the webhook. The API key needs `ROLE_APIKEY_ADMIN`.
 NetLicensing may not send *Licensee created* for licensees created through its API. It does not guarantee delivery, so make steps that create or charge something safe to repeat.
@@ -135,6 +135,9 @@ Some [licensing models](https://netlicensing.io/wiki/licensing-models) need inpu
 ## Good to know
 
 * NetLicensing filters lists only by parent record and by active state, and silently ignores other filters. To find a record by any other property, such as an email address or your order ID, use **Match properties**: the app reads the entries and keeps the matching ones. **Search licensees** has an **Email** filter for both spellings NetLicensing data uses, `email` and `eMail`.
+* A search by product, product module, licensee or email is chosen first and its value is then required. Make leaves an empty value out, so an optional field would list everything when the mapped value is empty.
+* Make reads at most 3,200 records in one run; **Match properties** and **Email** compare only those.
+* Transactions have no inputs for the created and closed dates: NetLicensing sets them and ignores them in requests.
 * In update modules, a field you leave empty stays unchanged.
 * To make **Create a license** safe to repeat, set **Number** to an ID from your source, such as a payment ID: a second run fails instead of creating another license.
 * **Force cascade** on a delete module also deletes everything that depends on the record. This cannot be undone.

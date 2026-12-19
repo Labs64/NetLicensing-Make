@@ -87,7 +87,7 @@ test('a list that ignores paging is read once', async () => {
 
 test('filters and sorting are sent, and a value cannot add a filter', async () => {
   const { requests } = await call('listLicensees', {
-    active: 'false', productNumber: 'P1;active=true', sortBy: 'number', sortDirection: 'DESC'
+    active: 'false', byProduct: 'one', productNumber: 'P1;active=true', sortBy: 'number', sortDirection: 'DESC'
   });
   assert.equal(requests[0].qs.filter,
     'page=0;items=100;active=false;productNumber=P1 active=true;sortorder=number;sortdirection=DESC');
@@ -308,10 +308,10 @@ test('a customer is found by email in either spelling, whatever the case', async
     item('Licensee', { number: 'OTHER', email: 'john@example.com' }),
     item('Licensee', { number: 'NONE' })
   ]);
-  const found = await call('listLicensees', { email: 'JANE@example.com' }, [licensees]);
+  const found = await call('listLicensees', { byEmail: 'one', email: 'JANE@example.com' }, [licensees]);
   assert.deepEqual(found.output.map((l) => l.number), ['APP', 'SHOP']);
   assert.equal(found.requests[0].qs.filter, 'page=0;items=100', 'no filter is sent for it');
-  const both = await call('listLicensees', { email: 'jane@example.com', matchProperties: [{ name: 'number', value: 'SHOP' }] }, [licensees]);
+  const both = await call('listLicensees', { byEmail: 'one', email: 'jane@example.com', matchProperties: [{ name: 'number', value: 'SHOP' }] }, [licensees]);
   assert.deepEqual(both.output.map((l) => l.number), ['SHOP']);
   assert.equal((await call('listLicensees', {}, [licensees])).output.length, 4);
 });
@@ -384,4 +384,85 @@ test('a warning level event summarises every module, not the first one', () => {
   const fine = event(module_('A', 'true', 'GREEN'), module_('B', true, 'GREEN'));
   assert.deepEqual([fine.valid, fine.warningLevel, fine.productModuleNumber], [true, 'GREEN', 'A']);
   assert.equal(event(module_('A', 'true', 'GREEN'), module_('B', undefined, 'GREEN')).valid, undefined, 'unknown is not valid');
+});
+
+// Make leaves an empty value out, so a filter is chosen first and its value is then required.
+const NARROWING = [
+  ['listProductModules', 'byProduct', 'productNumber'],
+  ['listLicenseTemplates', 'byModule', 'productModuleNumber'],
+  ['listLicensees', 'byProduct', 'productNumber'],
+  ['listLicenses', 'byLicensee', 'licenseeNumber'],
+  ['listTransactions', 'byLicensee', 'licenseeNumber']
+];
+
+test('a chosen filter requires its value, and an empty one never widens the search', async () => {
+  for (const [name, selector, key] of [...NARROWING, ['listLicensees', 'byEmail', 'email']]) {
+    const field = moduleByName[name].fields.find((f) => f.name === selector);
+    assert.equal(field.default, 'any', `${name}.${selector}`);
+    assert.equal(field.options[1].nested[0].name, key);
+    assert.equal(field.options[1].nested[0].required, true, `${name}.${key}`);
+  }
+  for (const [name, selector, key] of NARROWING) {
+    for (const value of [undefined, '']) {
+      const { requests } = await call(name, { [selector]: 'one', [key]: value });
+      assert.ok(requests[0].qs.filter.includes(`;${key}=-`), `${name}: ${requests[0].qs.filter}`);
+    }
+    const set = await call(name, { [selector]: 'one', [key]: 'N1;active=true' });
+    assert.ok(set.requests[0].qs.filter.includes(`;${key}=N1 active=true`), name);
+    const any = await call(name, { [selector]: 'any' });
+    assert.ok(!any.requests[0].qs.filter.includes(key), name);
+  }
+  const licensees = envelope([item('Licensee', { number: 'NONE' }), item('Licensee', { number: 'A', email: 'a@b.de' })]);
+  for (const email of [undefined, '']) {
+    assert.deepEqual((await call('listLicensees', { byEmail: 'one', email }, [licensees])).output, []);
+  }
+});
+
+test('a report filter needs a value', () => {
+  const filters = moduleByName.getReport.fields.find((f) => f.name === 'customFilters');
+  assert.equal(filters.spec.find((f) => f.name === 'value').required, true);
+});
+
+test('a bundle price of 0 reaches the shop link', async () => {
+  const link = (bundlePrice) => call('createShopLink', { licenseeNumber: 'I', bundleNumber: 'B', bundlePrice }, [envelope([item('Token', { number: 'K' })])]);
+  assert.equal((await link(0)).requests[0].body.bundlePrice, '0.00');
+  assert.equal((await link(12.5)).requests[0].body.bundlePrice, '12.50');
+  for (const empty of [undefined, '']) assert.equal((await link(empty)).requests[0].body.bundlePrice, undefined);
+});
+
+test('the transaction trigger starts on Shop transactions unless asked for all', async () => {
+  const field = moduleByName.watchTransactions.fields.find((f) => f.name === 'shopOnly');
+  assert.equal(field.default, true);
+  assert.ok((await call('watchTransactions', { shopOnly: true })).requests[0].qs.filter.includes(';shopOnly=true'));
+  assert.ok(!(await call('watchTransactions', { shopOnly: false })).requests[0].qs.filter.includes('shopOnly'));
+});
+
+test('transactions offer no date that NetLicensing would ignore', () => {
+  for (const name of ['createTransaction', 'updateTransaction']) {
+    const names = moduleByName[name].fields.map((f) => f.name);
+    assert.ok(names.includes('licenseeNumber') && names.includes('paymentMethod'), name);
+    assert.ok(!names.includes('dateCreated') && !names.includes('dateClosed'), name);
+  }
+});
+
+test('aliases are a JSON list, in the sample and in the input', () => {
+  assert.ok(Array.isArray(JSON.parse(moduleByName.getLicensee.samples.aliases)));
+  for (const name of ['createLicensee', 'updateLicensee']) {
+    const field = moduleByName[name].fields.find((f) => f.name === 'aliases');
+    const accepts = new RegExp(field.validate.pattern);
+    for (const value of ['[]', '["a"]', '["a@b.de", "customer 42"]']) assert.ok(accepts.test(value), value);
+    // NetLicensing drops any other text, and the stored aliases with it.
+    for (const value of ['customer-42', 'a,b', '[a,b]', '["a",]']) assert.ok(!accepts.test(value), value);
+  }
+});
+
+test('transferring licenses says that the source licensee is deleted', () => {
+  assert.match(moduleByName.transferLicenses.description, /deletes that source licensee/);
+});
+
+test('the help of Limit states what Make reads at most', () => {
+  for (const { name, fields } of modules.filter((m) => m.typeId === 9)) {
+    const field = fields.find((f) => f.name === 'limit');
+    if (field) assert.match(field.help, /3,200/, name);
+  }
 });

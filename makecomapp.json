@@ -382,7 +382,7 @@
       },
       "transferLicenses": {
         "label": "Transfer licenses",
-        "description": "Moves the licenses of another licensee to this one. API key role: Licensee or higher.",
+        "description": "Moves the licenses of another licensee to this one. NetLicensing then deletes that source licensee. API key role: Licensee or higher.",
         "moduleType": "action",
         "actionCrud": "update",
         "connection": "netlicensing",
@@ -917,7 +917,7 @@
       },
       "watchTransactions": {
         "label": "Watch new transactions",
-        "description": "Starts when there is a new transaction. API key role: Analytics or higher.",
+        "description": "Starts when there is a new transaction. A transaction starts one run, with the status it has at that moment. API key role: Analytics or higher.",
         "moduleType": "trigger",
         "actionCrud": "read",
         "connection": "netlicensing",

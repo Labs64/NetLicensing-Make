@@ -2,11 +2,11 @@
   "url": "/transaction",
   "method": "GET",
   "qs": {
-    "filter": "{{'page=0;items=100' + if(parameters.licenseeNumber, ';licenseeNumber=' + replace(parameters.licenseeNumber, ';', ' '), '') + if(parameters.shopOnly, ';shopOnly=true', '')}}"
+    "filter": "{{'page=0;items=100' + if(parameters.byLicensee === 'one', ';licenseeNumber=' + replace(ifempty(parameters.licenseeNumber, '-'), ';', ' '), '') + if(parameters.shopOnly, ';shopOnly=true', '')}}"
   },
   "pagination": {
     "qs": {
-      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.licenseeNumber, ';licenseeNumber=' + replace(parameters.licenseeNumber, ';', ' '), '') + if(parameters.shopOnly, ';shopOnly=true', '')}}"
+      "filter": "{{'page=' + (pagination.page - 1) + ';items=100' + if(parameters.byLicensee === 'one', ';licenseeNumber=' + replace(ifempty(parameters.licenseeNumber, '-'), ';', ' '), '') + if(parameters.shopOnly, ';shopOnly=true', '')}}"
     },
     "condition": "{{parseNumber(ifempty(body.items.totalpages, '1')) >= pagination.page}}"
   },

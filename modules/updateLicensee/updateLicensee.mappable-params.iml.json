@@ -30,7 +30,10 @@
     "name": "aliases",
     "type": "text",
     "label": "Aliases",
-    "help": "Alternative identifiers of the licensee."
+    "validate": {
+      "pattern": "^\\[\\s*(\"[^\"\\\\]*\"(\\s*,\\s*\"[^\"\\\\]*\")*\\s*)?\\]$"
+    },
+    "help": "Alternative identifiers of the licensee, as a JSON list such as [\"customer-42\", \"jane@example.com\"]. [] removes them all."
   },
   {
     "name": "markedForTransfer",

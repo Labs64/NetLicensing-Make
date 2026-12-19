@@ -109,7 +109,7 @@ for (const [list, get, id] of PAIRS) {
 
 await check('searches filtered and sorted', async () => {
   const [product] = await module('listProducts', { limit: 1 });
-  const licensees = await module('listLicensees', { productNumber: product.number, active: 'true', limit: 3 });
+  const licensees = await module('listLicensees', { byProduct: 'one', productNumber: product.number, active: 'true', limit: 3 });
   assert.ok(licensees.every((l) => l.productNumber === product.number && l.active));
   await module('listProducts', { sortBy: 'number', sortDirection: 'DESC', limit: 3 });
   return `${licensees.length} active licensees of one product`;
@@ -119,10 +119,14 @@ await check('searches filtered and sorted', async () => {
 // sends is tried with a value nothing has.
 await check('the filters the app sends are honoured', async () => {
   const none = 'no-such-number';
+  // The last one is what an empty mapped value becomes: the filter is chosen and has no value.
   for (const [name, filter] of [
-    ['listProductModules', { productNumber: none }], ['listLicenseTemplates', { productModuleNumber: none }],
-    ['listLicensees', { productNumber: none }], ['listLicenses', { licenseeNumber: none }],
-    ['listTransactions', { licenseeNumber: none }]
+    ['listProductModules', { byProduct: 'one', productNumber: none }],
+    ['listLicenseTemplates', { byModule: 'one', productModuleNumber: none }],
+    ['listLicensees', { byProduct: 'one', productNumber: none }],
+    ['listLicenses', { byLicensee: 'one', licenseeNumber: none }],
+    ['listTransactions', { byLicensee: 'one', licenseeNumber: none }],
+    ['listLicenses', { byLicensee: 'one' }]
   ]) {
     // an empty list and a rejection both show that the filter was read
     const found = await module(name, { ...filter, limit: 1 }).catch((error) => {
@@ -133,6 +137,8 @@ await check('the filters the app sends are honoured', async () => {
   }
   const shop = await module('listTransactions', { shopOnly: true, limit: 20 });
   assert.ok(shop.every((t) => t.source === 'SHOP'), 'shopOnly');
+  const started = await module('watchTransactions', { shopOnly: true, limit: 20 });
+  assert.ok(started.every((t) => t.source === 'SHOP'), 'the trigger');
   const keys = await module('listTokens', { tokenType: 'APIKEY', limit: 20 });
   assert.ok(keys.every((t) => t.tokenType === 'APIKEY'), 'tokenType');
   for (const name of ['listProducts', 'listProductModules', 'listLicensees', 'listLicenses']) {
@@ -156,7 +162,7 @@ await check('property matching', async () => {
 await check('licensee search by email', async () => {
   const known = (await module('listLicensees', { limit: 200 })).find((licensee) => licensee.email);
   if (!known) return 'no licensee with an email on this account: not checked';
-  const found = await module('listLicensees', { email: known.email.toUpperCase() });
+  const found = await module('listLicensees', { byEmail: 'one', email: known.email.toUpperCase() });
   assert.ok(found.some((licensee) => licensee.number === known.number), 'search by email');
   return `found in any letter case, ${found.length} match(es)`;
 });
@@ -168,6 +174,7 @@ for (const name of ['listCountries', 'listCurrencies', 'listLicenseTypes', 'list
 for (const reportName of ['requests-day', 'licenses-revenue-day', 'revenue-license-type']) {
   await check(`getReport ${reportName}`, async () => {
     const series = await module('getReport', { reportName, start: new Date(Date.now() - 90 * 86_400_000) });
+    assert.ok(series.length > 0, 'no series came back');
     assert.ok(series.every((s) => Array.isArray(s.data)));
     return `${series.length} series`;
   });
