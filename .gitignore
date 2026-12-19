@@ -5,4 +5,5 @@ node_modules/
 .superpowers/
 .secrets/
 test/fixtures/make-schemas/
-.claude/
+claude/
+.impeccable/
