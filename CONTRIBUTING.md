@@ -25,7 +25,7 @@ npm run generate   # after editing scripts/app/
 npm run check      # lint, audit, tests and coverage, as in CI
 ```
 
-A new module is one definition in `scripts/app/modules.mjs`, inside the group it belongs to. Add it to a scenario in [SUBMISSION.md](SUBMISSION.md) too.
+A new module is one definition in `scripts/app/modules.mjs`, under its entity. The order of the module picker is set at the end of that file. Add the module to a scenario in [SUBMISSION.md](SUBMISSION.md) too.
 Once people use the app, keep module and field names: their scenarios refer to them.
 
 ## Test

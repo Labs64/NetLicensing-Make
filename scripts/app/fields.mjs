@@ -204,8 +204,8 @@ export const licenseeFields = () => [
 const FROM_TEMPLATE = ' A new license takes it from the template if empty.';
 
 export const licenseFields = () => [
-  date('startDate', 'Start date', { help: 'Required for Rental and for non-automatic Subscription licenses of type Time volume.' }),
-  text('parentFeature', 'Parent feature', { help: 'Required for Rental licenses of type Time volume: number of the Feature license this one extends.' }),
+  date('startDate', 'Start date', { help: 'Required when you create a Rental license, or a non-automatic Subscription license, of type Time volume.' }),
+  text('parentFeature', 'Parent feature', { help: 'Required when you create a Rental license of type Time volume: number of the Feature license this one extends.' }),
   quantityField(false, FROM_TEMPLATE),
   volume(false, FROM_TEMPLATE),
   period(),

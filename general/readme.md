@@ -49,7 +49,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 * **Custom properties** stores your own data, such as an order ID, on a record.
 * Set **Number** to your payment or order ID when you create a license: a repeated run then fails instead of creating a second one.
 * **Delete** modules with **Force cascade** also delete what depends on the record. This cannot be undone.
-* **Update the volume discounts of a product** replaces the whole list. To remove every discount, choose **Remove all discounts**; an empty list changes nothing.
+* **Update the volume discounts of a product** replaces the whole list. To remove every discount, choose **Remove all discounts**; an empty list changes nothing, and the module returns only the product number.
 
 **Triggers**
 * **Watch events** registers one notification in NetLicensing for each webhook. NetLicensing may not send *Licensee created* for licensees created through the API.

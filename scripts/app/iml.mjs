@@ -21,7 +21,7 @@ export const valid = {
 const detail = "{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}";
 
 export const errors = {
-  message: 'NetLicensing request failed with HTTP {{statusCode}}.',
+  message: `NetLicensing request failed with HTTP {{statusCode}}.${detail}`,
   400: { type: 'DataError', message: `NetLicensing rejected the request (HTTP 400): ${infoMessage('no reason was given.')}` },
   401: { type: 'InvalidAccessTokenError', message: `NetLicensing rejected the API key (HTTP 401). Check the API key in the connection.${detail}` },
   402: { type: 'InvalidConfigurationError', message: `${infoMessage('Your NetLicensing plan does not include this operation.')} (HTTP 402)` },

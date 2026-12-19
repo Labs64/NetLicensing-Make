@@ -198,7 +198,11 @@ define('updateProductDiscounts', {
     type: 'text',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     // Nothing is sent for an empty list: a value mapped from an earlier module must not wipe the discounts.
-    condition: `{{${removeDiscounts} || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}`,
+    // The default output keeps the route going; a skipped request alone would return nothing.
+    condition: {
+      condition: `{{${removeDiscounts} || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}`,
+      default: { number: '{{parameters.productNumber}}' }
+    },
     body: `{{if(${removeDiscounts}, 'discount=', 'discount=' + ${discounts})}}`,
     response: { valid, output: entities.product.output(FIRST) }
   },
@@ -399,7 +403,7 @@ define('validateLicensee', {
   description: `Checks what a customer is allowed to use. Can start a trial or use up quota, unless Dry run is on.${role('Licensee')}`,
   expect: [
     F.text('licenseeNumber', 'Licensee number', { required: true }),
-    F.pick('checkedModuleNumber', 'Module to check', 'listProductModules', { help: 'The output Checked module valid then says whether the customer may use this product module.' }),
+    F.pick('checkedModuleNumber', 'Module to check', 'listProductModules', { help: 'The output Checked module valid then says whether the customer may use this product module. A Licensee key cannot load this list: map the module number instead.' }),
     F.pick('productNumber', 'Product number', 'listProducts', { help: 'Needed only when the licensee is new and the product creates licensees automatically.' }),
     F.text('licenseeName', 'Licensee name', { help: 'Name of a licensee that is created automatically.' }),
     F.bool('dryRun', 'Dry run', { default: false, help: 'Validate without saving anything: no checkout, node binding or quota use.' }),

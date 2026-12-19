@@ -37,13 +37,13 @@
     "type": "date",
     "label": "Start date",
     "time": true,
-    "help": "Required for Rental and for non-automatic Subscription licenses of type Time volume."
+    "help": "Required when you create a Rental license, or a non-automatic Subscription license, of type Time volume."
   },
   {
     "name": "parentFeature",
     "type": "text",
     "label": "Parent feature",
-    "help": "Required for Rental licenses of type Time volume: number of the Feature license this one extends."
+    "help": "Required when you create a Rental license of type Time volume: number of the Feature license this one extends."
   },
   {
     "name": "quantity",

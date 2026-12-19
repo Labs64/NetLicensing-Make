@@ -134,8 +134,10 @@ test('discounts are removed only on request, never by an empty list', async () =
   const removed = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'remove' });
   assert.equal(removed.requests[0].body, 'discount=');
   for (const discounts of [undefined, [], ['']]) {
-    const { requests } = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'replace', discounts });
+    const { requests, output } = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'replace', discounts });
     assert.equal(requests.length, 0, JSON.stringify(discounts));
+    // The route goes on: a module without output would silently end the scenario here.
+    assert.deepEqual(output, { number: 'P' }, JSON.stringify(discounts));
   }
   const action = moduleByName.updateProductDiscounts.fields.find((f) => f.name === 'discountAction');
   const list = action.options.find((o) => o.value === 'replace').nested[0];
@@ -291,8 +293,8 @@ test('errors carry the message of NetLicensing', async () => {
   await assert.rejects(get(rejected(400, 'Licensing model does not accept this license type.')),
     { message: 'NetLicensing rejected the request (HTTP 400): Licensing model does not accept this license type.' });
   await assert.rejects(get(rejected(200)), /does not exist/);
-  await assert.rejects(get([{ statusCode: 500 }]), /HTTP 500/);
-  for (const status of [401, 403, 429]) {
+  await assert.rejects(get([{ statusCode: 500 }]), { message: 'NetLicensing request failed with HTTP 500.' });
+  for (const status of [401, 403, 429, 500]) {
     await assert.rejects(get(rejected(status, 'Detail from the API')), new RegExp(`HTTP ${status}.*NetLicensing says: Detail from the API`));
     await assert.rejects(get([{ statusCode: status }]), (error) => error.message.includes(`HTTP ${status}`) && !error.message.includes('says'));
   }

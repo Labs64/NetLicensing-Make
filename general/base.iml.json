@@ -30,7 +30,7 @@
         "type": "RateLimitError",
         "message": "NetLicensing rate limit reached (HTTP 429). Retry later.{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}"
       },
-      "message": "NetLicensing request failed with HTTP {{statusCode}}."
+      "message": "NetLicensing request failed with HTTP {{statusCode}}.{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}"
     }
   },
   "log": {

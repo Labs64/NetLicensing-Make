@@ -5,7 +5,12 @@
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded"
   },
-  "condition": "{{parameters.discountAction === 'remove' || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}",
+  "condition": {
+    "condition": "{{parameters.discountAction === 'remove' || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}",
+    "default": {
+      "number": "{{parameters.productNumber}}"
+    }
+  },
   "body": "{{if(parameters.discountAction === 'remove', 'discount=', 'discount=' + replace(replace(replace(replace(replace(join(ifempty(parameters.discounts, emptyarray), '|'), '%', '%25'), '&', '%26'), '+', '%2B'), ';', '%3B'), '|', '&discount='))}}",
   "response": {
     "valid": {

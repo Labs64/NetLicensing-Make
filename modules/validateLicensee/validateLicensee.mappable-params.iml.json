@@ -10,7 +10,7 @@
     "type": "select",
     "label": "Module to check",
     "options": "rpc://listProductModules",
-    "help": "The output Checked module valid then says whether the customer may use this product module."
+    "help": "The output Checked module valid then says whether the customer may use this product module. A Licensee key cannot load this list: map the module number instead."
   },
   {
     "name": "productNumber",
