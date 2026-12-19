@@ -5,7 +5,8 @@
   "headers": {
     "Content-Type": "application/x-www-form-urlencoded"
   },
-  "body": "discount={{replace(replace(replace(replace(replace(join(ifempty(parameters.discounts, emptyarray), '|'), '%', '%25'), '&', '%26'), '+', '%2B'), ';', '%3B'), '|', '&discount=')}}",
+  "condition": "{{parameters.discountAction === 'remove' || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}",
+  "body": "{{if(parameters.discountAction === 'remove', 'discount=', 'discount=' + replace(replace(replace(replace(replace(join(ifempty(parameters.discounts, emptyarray), '|'), '%', '%25'), '&', '%26'), '+', '%2B'), ';', '%3B'), '|', '&discount='))}}",
   "response": {
     "valid": {
       "condition": "{{!contains(map(ifempty(body.infos.info, emptyarray), 'type'), 'ERROR')}}",

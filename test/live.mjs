@@ -153,6 +153,14 @@ await check('property matching', async () => {
   return 'by number';
 });
 
+await check('licensee search by email', async () => {
+  const known = (await module('listLicensees', { limit: 200 })).find((licensee) => licensee.email);
+  if (!known) return 'no licensee with an email on this account: not checked';
+  const found = await module('listLicensees', { email: known.email.toUpperCase() });
+  assert.ok(found.some((licensee) => licensee.number === known.number), 'search by email');
+  return `found in any letter case, ${found.length} match(es)`;
+});
+
 for (const name of ['listCountries', 'listCurrencies', 'listLicenseTypes', 'listLicensingModels']) {
   await check(name, async () => `${(await module(name)).length} entries`);
 }
@@ -195,6 +203,11 @@ await check('validateLicensee (dry run)', async () => {
     licenseeNumber: licensee.number, dryRun: true,
     modules: modules.map((m) => ({ productModuleNumber: m.number, sessionId: 'live-test' }))
   });
+  if (all.modules.length) {
+    const { productModuleNumber, valid } = all.modules[0];
+    const one = await module('validateLicensee', { licenseeNumber: licensee.number, dryRun: true, checkedModuleNumber: productModuleNumber });
+    assert.equal(one.checkedModuleValid, valid, 'checked module');
+  }
   return `${all.modules.length} modules, ${withInput.modules.length} with module input, valid until ${all.ttl ? 'set' : 'not set'}`;
 });
 
@@ -233,7 +246,7 @@ await check('makeApiCall', async () => {
 });
 
 await check('a missing entry', async () => {
-  await assert.rejects(module('getProduct', { productNumber: 'does-not-exist-123' }), /does not exist.*HTTP 400/s);
+  await assert.rejects(module('getProduct', { productNumber: 'does-not-exist-123' }), /HTTP 400.*does not exist/s);
   return 'error message of NetLicensing is shown';
 });
 

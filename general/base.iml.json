@@ -8,11 +8,11 @@
     "error": {
       "400": {
         "type": "DataError",
-        "message": "{{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'NetLicensing rejected the request.')}} (HTTP 400). Check that the numbers you entered exist."
+        "message": "NetLicensing rejected the request (HTTP 400): {{ifempty(join(map(ifempty(body.infos.info, emptyarray), 'value'), '; '), 'no reason was given.')}}"
       },
       "401": {
         "type": "InvalidAccessTokenError",
-        "message": "NetLicensing rejected the API key (HTTP 401). Check the API key in the connection."
+        "message": "NetLicensing rejected the API key (HTTP 401). Check the API key in the connection.{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}"
       },
       "402": {
         "type": "InvalidConfigurationError",
@@ -20,7 +20,7 @@
       },
       "403": {
         "type": "InvalidConfigurationError",
-        "message": "NetLicensing refused the request (HTTP 403). The API key role may not allow this operation, or the NetLicensing firewall blocked the request."
+        "message": "NetLicensing refused the request (HTTP 403). Use an API key with the role named in the module description. The NetLicensing firewall can also block a request.{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}"
       },
       "404": {
         "type": "DataError",
@@ -28,7 +28,7 @@
       },
       "429": {
         "type": "RateLimitError",
-        "message": "NetLicensing rate limit reached (HTTP 429). Retry later."
+        "message": "NetLicensing rate limit reached (HTTP 429). Retry later.{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}"
       },
       "message": "NetLicensing request failed with HTTP {{statusCode}}."
     }

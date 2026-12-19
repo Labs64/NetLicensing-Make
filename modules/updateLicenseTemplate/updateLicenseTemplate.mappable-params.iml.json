@@ -47,7 +47,8 @@
         "label": "Time volume",
         "value": "TIMEVOLUME"
       }
-    ]
+    ],
+    "help": "Must fit the licensing model of the product module. Subscription: Time volume. TryAndBuy, Rental, PricingTable: Feature or Time volume. Floating: Floating. MultiFeature, Discount: Feature. PayPerUse, Quota, NodeLocked: Quantity."
   },
   {
     "name": "maxSessions",

@@ -122,14 +122,24 @@ test('custom properties and dates are sent in the API form', async () => {
   assert.deepEqual(requests[0].body, { orderId: '42', licenseeNumber: 'I', licenseTemplateNumber: 'T', active: true, startDate: '2026-09-01T12:30:00Z' });
 });
 
-test('volume discounts are repeated and encoded, and an empty list removes them', async () => {
-  const set = await call('updateProductDiscounts', { productNumber: 'P', discounts: ['100.00;EUR;10%', '50.00;USD;5.00'] });
+test('volume discounts are repeated and encoded', async () => {
+  const set = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'replace', discounts: ['100.00;EUR;10%', '50.00;USD;5.00'] });
   assert.equal(set.requests[0].body, 'discount=100.00%3BEUR%3B10%25&discount=50.00%3BUSD%3B5.00');
   assert.deepEqual(new URLSearchParams(set.requests[0].body).getAll('discount'), ['100.00;EUR;10%', '50.00;USD;5.00']);
-  const injected = await call('updateProductDiscounts', { productNumber: 'P', discounts: ['1&active=false'] });
+  const injected = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'replace', discounts: ['1&active=false'] });
   assert.deepEqual([...new URLSearchParams(injected.requests[0].body).keys()], ['discount']);
-  const cleared = await call('updateProductDiscounts', { productNumber: 'P' });
-  assert.equal(cleared.requests[0].body, 'discount=');
+});
+
+test('discounts are removed only on request, never by an empty list', async () => {
+  const removed = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'remove' });
+  assert.equal(removed.requests[0].body, 'discount=');
+  for (const discounts of [undefined, [], ['']]) {
+    const { requests } = await call('updateProductDiscounts', { productNumber: 'P', discountAction: 'replace', discounts });
+    assert.equal(requests.length, 0, JSON.stringify(discounts));
+  }
+  const action = moduleByName.updateProductDiscounts.fields.find((f) => f.name === 'discountAction');
+  const list = action.options.find((o) => o.value === 'replace').nested[0];
+  assert.deepEqual([list.required, list.validate.minItems, list.spec.required], [true, 1, true]);
 });
 
 // Shapes of the answers as the wiki's licensing model pages document them.
@@ -276,10 +286,64 @@ test('the connection can point to another https endpoint', async () => {
 });
 
 test('errors carry the message of NetLicensing', async () => {
-  const rejected = (statusCode) => [{ statusCode, body: { infos: { info: [{ type: 'ERROR', value: 'Requested product does not exist.' }] } } }];
-  await assert.rejects(call('getProduct', { productNumber: 'X' }, rejected(400)), /Requested product does not exist\. \(HTTP 400\)/);
-  await assert.rejects(call('getProduct', { productNumber: 'X' }, rejected(200)), /does not exist/);
-  await assert.rejects(call('getProduct', { productNumber: 'X' }, [{ statusCode: 500 }]), /HTTP 500/);
+  const rejected = (statusCode, value = 'Requested product does not exist.') => [{ statusCode, body: { infos: { info: [{ type: 'ERROR', value }] } } }];
+  const get = (answers) => call('getProduct', { productNumber: 'X' }, answers);
+  await assert.rejects(get(rejected(400, 'Licensing model does not accept this license type.')),
+    { message: 'NetLicensing rejected the request (HTTP 400): Licensing model does not accept this license type.' });
+  await assert.rejects(get(rejected(200)), /does not exist/);
+  await assert.rejects(get([{ statusCode: 500 }]), /HTTP 500/);
+  for (const status of [401, 403, 429]) {
+    await assert.rejects(get(rejected(status, 'Detail from the API')), new RegExp(`HTTP ${status}.*NetLicensing says: Detail from the API`));
+    await assert.rejects(get([{ statusCode: status }]), (error) => error.message.includes(`HTTP ${status}`) && !error.message.includes('says'));
+  }
+  await assert.rejects(get([{ statusCode: 403 }]), /role named in the module description/);
+});
+
+test('a customer is found by email in either spelling, whatever the case', async () => {
+  const licensees = envelope([
+    item('Licensee', { number: 'APP', email: 'Jane@Example.com' }),
+    item('Licensee', { number: 'SHOP', eMail: 'jane@example.com' }),
+    item('Licensee', { number: 'OTHER', email: 'john@example.com' }),
+    item('Licensee', { number: 'NONE' })
+  ]);
+  const found = await call('listLicensees', { email: 'JANE@example.com' }, [licensees]);
+  assert.deepEqual(found.output.map((l) => l.number), ['APP', 'SHOP']);
+  assert.equal(found.requests[0].qs.filter, 'page=0;items=100', 'no filter is sent for it');
+  const both = await call('listLicensees', { email: 'jane@example.com', matchProperties: [{ name: 'number', value: 'SHOP' }] }, [licensees]);
+  assert.deepEqual(both.output.map((l) => l.number), ['SHOP']);
+  assert.equal((await call('listLicensees', {}, [licensees])).output.length, 4);
+});
+
+test('one product module can be checked by its number', async () => {
+  const modules = [moduleResult('A', 'Subscription', 'true'), moduleResult('B', 'Subscription', 'false')];
+  assert.equal((await validate(modules, { checkedModuleNumber: 'A' })).checkedModuleValid, true);
+  assert.equal((await validate(modules, { checkedModuleNumber: 'B' })).checkedModuleValid, false);
+  assert.equal((await validate(modules, { checkedModuleNumber: 'ABSENT' })).checkedModuleValid, false);
+  assert.equal((await validate([], { checkedModuleNumber: 'A' })).checkedModuleValid, false);
+  assert.equal((await validate(modules)).checkedModuleValid, undefined);
+});
+
+test('license forms say which type fits which model and when a field is required', () => {
+  const field = (module, name) => moduleByName[module].fields.find((f) => f.name === name);
+  for (const module of ['createLicenseTemplate', 'updateLicenseTemplate']) {
+    for (const model of ['TryAndBuy', 'Rental', 'Subscription', 'Floating', 'MultiFeature', 'PayPerUse', 'PricingTable', 'Quota', 'NodeLocked', 'Discount']) {
+      assert.ok(field(module, 'licenseType').help.includes(model), `${module}: ${model}`);
+    }
+  }
+  for (const name of ['startDate', 'parentFeature']) {
+    assert.match(field('createLicense', name).help, /^Required /, name);
+    assert.ok(!field('createLicense', name).advanced, name);
+  }
+  for (const name of ['usedQuantity', 'maxSessions', 'hidden', 'gracePeriod']) assert.ok(field('createLicense', name).advanced, name);
+});
+
+test('each delete says what else it removes and how to keep the record', () => {
+  const help = (module) => moduleByName[module].fields.find((f) => f.name === 'forceCascade').help;
+  const cascading = ['deleteProduct', 'deleteProductModule', 'deleteLicenseTemplate', 'deleteLicensee', 'deleteLicense'];
+  assert.equal(new Set(cascading.map(help)).size, cascading.length);
+  for (const module of cascading) assert.match(help(module), /cannot be undone/, module);
+  assert.match(moduleByName.deleteLicensee.description, /Deactivate a licensee/);
+  assert.match(moduleByName.deleteLicense.description, /Deactivate a license/);
 });
 
 test('dropdown labels tell entries apart', () => {

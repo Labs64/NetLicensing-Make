@@ -138,14 +138,15 @@ export const moduleUpdateFields = () => [
   checkout(false), nodeMode(false), yellow, red
 ];
 
-const sessions = (required) => uint('maxSessions', 'Max sessions', {
-  required, help: 'Floating: number of concurrent sessions.', ...(required && { default: 1, validate: { min: 1 } })
+// A license takes these from its template when they are empty; a template has nothing to take them from.
+const sessions = (required, more = '') => uint('maxSessions', 'Max sessions', {
+  required, help: `Floating: number of concurrent sessions.${more}`, ...(required && { default: 1, validate: { min: 1 } })
 });
-const quantityField = (required) => uint('quantity', 'Quantity', {
-  required, help: 'Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked).', ...(required && { default: 1, validate: { min: 1 } })
+const quantityField = (required, more = '') => uint('quantity', 'Quantity', {
+  required, help: `Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked).${more}`, ...(required && { default: 1, validate: { min: 1 } })
 });
-const volume = (required) => uint('timeVolume', 'Time volume', {
-  required, help: 'Length in units of the time volume period.', ...(required && { default: 30, validate: { min: 1 } })
+const volume = (required, more = '') => uint('timeVolume', 'Time volume', {
+  required, help: `Length in units of the time volume period.${more}`, ...(required && { default: 30, validate: { min: 1 } })
 });
 const period = () => select('timeVolumePeriod', 'Time volume period', PERIODS);
 
@@ -156,12 +157,15 @@ const TYPE_FIELDS = {
   TIMEVOLUME: [volume(true), period()]
 };
 
+// Which types each licensing model accepts, as the API description lists them.
+const LICENSE_TYPE_HELP = 'Must fit the licensing model of the product module. Subscription: Time volume. TryAndBuy, Rental, PricingTable: Feature or Time volume. Floating: Floating. MultiFeature, Discount: Feature. PayPerUse, Quota, NodeLocked: Quantity.';
+
 export const licenseTypeCreate = select('licenseType', 'License type',
   LICENSE_TYPES.map(([label, value]) => ({ label, value, ...(TYPE_FIELDS[value] && { nested: TYPE_FIELDS[value] }) })),
-  { required: true, help: 'Each licensing model accepts only certain types.' });
+  { required: true, help: LICENSE_TYPE_HELP });
 
 export const licenseTypeUpdate = () => [
-  select('licenseType', 'License type', LICENSE_TYPES),
+  select('licenseType', 'License type', LICENSE_TYPES, { help: LICENSE_TYPE_HELP }),
   sessions(false), quantityField(false), volume(false), period()
 ];
 
@@ -197,16 +201,18 @@ export const licenseeFields = () => [
   ...contactFields()
 ];
 
+const FROM_TEMPLATE = ' A new license takes it from the template if empty.';
+
 export const licenseFields = () => [
-  bool('hidden', 'Hidden', { help: 'Hidden from the end customer. Taken from the template if empty.' }),
-  quantityField(false),
-  uint('usedQuantity', 'Used quantity', { help: 'PayPerUse: quantity already used.' }),
-  volume(false),
+  date('startDate', 'Start date', { help: 'Required for Rental and for non-automatic Subscription licenses of type Time volume.' }),
+  text('parentFeature', 'Parent feature', { help: 'Required for Rental licenses of type Time volume: number of the Feature license this one extends.' }),
+  quantityField(false, FROM_TEMPLATE),
+  volume(false, FROM_TEMPLATE),
   period(),
-  sessions(false),
-  date('startDate', 'Start date', { help: 'Time volume licenses: required for Rental and non-automatic Subscription licenses.' }),
-  bool('gracePeriod', 'Grace period', { help: 'Rental and Subscription: a grace period license.' }),
-  text('parentFeature', 'Parent feature', { help: 'Rental time volume: number of the feature license it extends.' }),
+  uint('usedQuantity', 'Used quantity', { advanced: true, help: 'PayPerUse: quantity already used.' }),
+  { ...sessions(false, FROM_TEMPLATE), advanced: true },
+  bool('hidden', 'Hidden', { advanced: true, help: `Hidden from the end customer.${FROM_TEMPLATE}` }),
+  bool('gracePeriod', 'Grace period', { advanced: true, help: 'Rental and Subscription: a grace period license.' }),
   text('transactionNumber', 'Transaction number', { advanced: true, help: 'Existing transaction to link the license to.' })
 ];
 
@@ -251,7 +257,7 @@ export const matchProperties = {
     { name: 'name', type: 'text', label: 'Property', required: true, validate: { pattern: NO_SEPARATOR } },
     { name: 'value', type: 'text', label: 'Value', required: true }
   ],
-  help: `Returns only entries whose properties have exactly these values, such as eMail or your own order ID. Up to ${CUSTOM_SLOTS}. The app compares them after reading, so a search can take several requests.`
+  help: `Returns only entries whose properties have exactly these values, such as your own order ID. Property names are case-sensitive. Up to ${CUSTOM_SLOTS}. The app compares them after reading, so a search can take several requests.`
 };
 
 /** Report filters are passed to NetLicensing as they are. */

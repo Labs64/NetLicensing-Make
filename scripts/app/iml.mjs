@@ -17,14 +17,17 @@ export const valid = {
   message: infoMessage('NetLicensing rejected the request.')
 };
 
+// NetLicensing's own words, added when it sends any: a refused key or a blocked request may come without.
+const detail = "{{if(length(ifempty(body.infos.info, emptyarray)) > 0, ' NetLicensing says: ' + join(map(body.infos.info, 'value'), '; '), '')}}";
+
 export const errors = {
   message: 'NetLicensing request failed with HTTP {{statusCode}}.',
-  400: { type: 'DataError', message: `${infoMessage('NetLicensing rejected the request.')} (HTTP 400). Check that the numbers you entered exist.` },
-  401: { type: 'InvalidAccessTokenError', message: 'NetLicensing rejected the API key (HTTP 401). Check the API key in the connection.' },
+  400: { type: 'DataError', message: `NetLicensing rejected the request (HTTP 400): ${infoMessage('no reason was given.')}` },
+  401: { type: 'InvalidAccessTokenError', message: `NetLicensing rejected the API key (HTTP 401). Check the API key in the connection.${detail}` },
   402: { type: 'InvalidConfigurationError', message: `${infoMessage('Your NetLicensing plan does not include this operation.')} (HTTP 402)` },
-  403: { type: 'InvalidConfigurationError', message: 'NetLicensing refused the request (HTTP 403). The API key role may not allow this operation, or the NetLicensing firewall blocked the request.' },
+  403: { type: 'InvalidConfigurationError', message: `NetLicensing refused the request (HTTP 403). Use an API key with the role named in the module description. The NetLicensing firewall can also block a request.${detail}` },
   404: { type: 'DataError', message: `${infoMessage('NetLicensing found nothing at this address.')} (HTTP 404).` },
-  429: { type: 'RateLimitError', message: 'NetLicensing rate limit reached (HTTP 429). Retry later.' }
+  429: { type: 'RateLimitError', message: `NetLicensing rate limit reached (HTTP 429). Retry later.${detail}` }
 };
 
 // A NetLicensing item is { type, property: [{ name, value }], list: [{ name, property }] }.
@@ -82,11 +85,18 @@ export const CUSTOM_SLOTS = 5;
  * True for an item that has all the properties the user asked for. The app checks this itself:
  * NetLicensing silently ignores filters on most properties and would return every record.
  */
-export const matchesProperties = () => `{{${Array.from({ length: CUSTOM_SLOTS }, (_, i) => {
+export const matchesProperties = (more = []) => `{{${[...Array.from({ length: CUSTOM_SLOTS }, (_, i) => {
   const entry = `get(parameters.matchProperties, ${i + 1})`;
   const actual = `get(map(ifempty(item.property, emptyarray), 'value', 'name', get(${entry}, 'name')), 1)`;
   return `(!get(${entry}, 'name') || ${actual} === get(${entry}, 'value'))`;
-}).join(' && ')}}}`;
+}), ...more].join(' && ')}}}`;
+
+/**
+ * True when the item has the email address the user asked for, whatever the case. The Shop writes
+ * `eMail`, the integrations write `email`.
+ */
+export const matchesEmail = () => `(!parameters.email || ${['email', 'eMail'].map((name) =>
+  `lower(ifempty(get(map(ifempty(item.property, emptyarray), 'value', 'name', '${name}'), 1), '')) === lower(parameters.email)`).join(' || ')})`;
 
 export const customClauses = () => Array.from({ length: CUSTOM_SLOTS }, (_, i) => {
   const entry = `get(parameters.customFilters, ${i + 1})`;

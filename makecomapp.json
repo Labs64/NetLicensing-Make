@@ -91,7 +91,7 @@
       },
       "updateProductDiscounts": {
         "label": "Update the volume discounts of a product",
-        "description": "Replaces all volume discounts of a product. API key role: Maintenance or higher.",
+        "description": "Replaces or removes all volume discounts of a product. API key role: Maintenance or higher.",
         "moduleType": "action",
         "actionCrud": "update",
         "connection": "netlicensing",
@@ -105,7 +105,7 @@
       },
       "deleteProduct": {
         "label": "Delete a product",
-        "description": "Deletes a product permanently. API key role: Maintenance or higher.",
+        "description": "Deletes a product permanently. To keep its records, turn off Active with Update a product instead. API key role: Maintenance or higher.",
         "moduleType": "action",
         "actionCrud": "delete",
         "connection": "netlicensing",
@@ -188,7 +188,7 @@
       },
       "deleteProductModule": {
         "label": "Delete a product module",
-        "description": "Deletes a product module permanently. API key role: Maintenance or higher.",
+        "description": "Deletes a product module permanently. To keep its records, turn off Active with Update a product module instead. API key role: Maintenance or higher.",
         "moduleType": "action",
         "actionCrud": "delete",
         "connection": "netlicensing",
@@ -271,7 +271,7 @@
       },
       "deleteLicenseTemplate": {
         "label": "Delete a license template",
-        "description": "Deletes a license template permanently. API key role: Maintenance or higher.",
+        "description": "Deletes a license template permanently. To keep the record, turn off Active with Update a license template instead. API key role: Maintenance or higher.",
         "moduleType": "action",
         "actionCrud": "delete",
         "connection": "netlicensing",
@@ -340,7 +340,7 @@
       },
       "deleteLicensee": {
         "label": "Delete a licensee",
-        "description": "Deletes a customer permanently. API key role: Operation or higher.",
+        "description": "Deletes a customer permanently. To block the customer and keep the records, use Deactivate a licensee instead. API key role: Operation or higher.",
         "moduleType": "action",
         "actionCrud": "delete",
         "connection": "netlicensing",
@@ -479,7 +479,7 @@
       },
       "deleteLicense": {
         "label": "Delete a license",
-        "description": "Deletes a license permanently. API key role: Operation or higher.",
+        "description": "Deletes a license permanently. To revoke it and keep the record, use Deactivate a license instead. API key role: Operation or higher.",
         "moduleType": "action",
         "actionCrud": "delete",
         "connection": "netlicensing",

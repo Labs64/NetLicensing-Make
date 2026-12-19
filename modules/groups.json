@@ -1,5 +1,50 @@
 [
   {
+    "label": "Licensing checks",
+    "modules": [
+      "validateLicensee"
+    ]
+  },
+  {
+    "label": "Sell, grant and revoke",
+    "modules": [
+      "createShopLink",
+      "createLicense",
+      "obtainBundle",
+      "deactivateLicense",
+      "activateLicense"
+    ]
+  },
+  {
+    "label": "Triggers",
+    "modules": [
+      "watchEvents",
+      "watchTransactions"
+    ]
+  },
+  {
+    "label": "Licensees",
+    "modules": [
+      "listLicensees",
+      "getLicensee",
+      "createLicensee",
+      "updateLicensee",
+      "deleteLicensee",
+      "activateLicensee",
+      "deactivateLicensee",
+      "transferLicenses"
+    ]
+  },
+  {
+    "label": "Licenses",
+    "modules": [
+      "listLicenses",
+      "getLicense",
+      "updateLicense",
+      "deleteLicense"
+    ]
+  },
+  {
     "label": "Products",
     "modules": [
       "listProducts",
@@ -33,41 +78,13 @@
     ]
   },
   {
-    "label": "Licensees",
-    "modules": [
-      "listLicensees",
-      "getLicensee",
-      "createLicensee",
-      "updateLicensee",
-      "deleteLicensee",
-      "activateLicensee",
-      "deactivateLicensee",
-      "transferLicenses",
-      "validateLicensee",
-      "createShopLink"
-    ]
-  },
-  {
-    "label": "Licenses",
-    "modules": [
-      "listLicenses",
-      "getLicense",
-      "createLicense",
-      "updateLicense",
-      "deleteLicense",
-      "activateLicense",
-      "deactivateLicense"
-    ]
-  },
-  {
     "label": "Bundles",
     "modules": [
       "listBundles",
       "getBundle",
       "createBundle",
       "updateBundle",
-      "deleteBundle",
-      "obtainBundle"
+      "deleteBundle"
     ]
   },
   {
@@ -115,13 +132,6 @@
       "listCurrencies",
       "listLicenseTypes",
       "listLicensingModels"
-    ]
-  },
-  {
-    "label": "Triggers",
-    "modules": [
-      "watchEvents",
-      "watchTransactions"
     ]
   },
   {

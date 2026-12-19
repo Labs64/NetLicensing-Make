@@ -26,6 +26,12 @@
     "options": "rpc://listProducts"
   },
   {
+    "name": "email",
+    "type": "email",
+    "label": "Email",
+    "help": "Finds the customers with this email address, in any letter case."
+  },
+  {
     "name": "matchProperties",
     "type": "array",
     "label": "Match properties",
@@ -49,7 +55,7 @@
         "required": true
       }
     ],
-    "help": "Returns only entries whose properties have exactly these values, such as eMail or your own order ID. Up to 5. The app compares them after reading, so a search can take several requests."
+    "help": "Returns only entries whose properties have exactly these values, such as your own order ID. Property names are case-sensitive. Up to 5. The app compares them after reading, so a search can take several requests."
   },
   {
     "name": "sortBy",

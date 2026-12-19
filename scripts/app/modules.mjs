@@ -1,9 +1,9 @@
-// Every module of the app. `groups` is the order in the module picker; each module is listed
-// once, in the group of its entity.
+// Every module of the app. Each is defined under its entity; `groups`, the order of the module
+// picker, is arranged at the end.
 import * as F from './fields.mjs';
 import { entities } from './entities.mjs';
 import {
-  customClauses, DEFAULT_BASE_URL, customProperties, equalsClause, matchesProperties, pagedList, prop, props, SANITIZE, segment, typed, valid
+  customClauses, DEFAULT_BASE_URL, customProperties, equalsClause, matchesEmail, matchesProperties, pagedList, prop, props, SANITIZE, segment, typed, valid
 } from './iml.mjs';
 
 export const groups = [];
@@ -42,7 +42,9 @@ function define(name, { type, label, description, crud, expect = [], parameters 
 function search(name, { entity, path, label, description, apiRole, filters = [], sort = true }) {
   const fields = filters.map((filter) => filter.field);
   // Only filters NetLicensing honours are sent: parent records, `active`, `tokenType` and `shopOnly`.
-  const clauses = filters.map((filter) => filter.clause);
+  const clauses = filters.map((filter) => filter.clause).filter(Boolean);
+  // What NetLicensing cannot filter on, the app compares after reading.
+  const matches = filters.map((filter) => filter.match).filter(Boolean);
   if (sort) clauses.push(equalsClause('sortorder', 'parameters.sortBy'), equalsClause('sortdirection', 'parameters.sortDirection'));
   const log = entity === 'token' ? { log: { sanitize: [...SANITIZE, 'response.body.items'] } } : {};
   define(name, {
@@ -53,7 +55,7 @@ function search(name, { entity, path, label, description, apiRole, filters = [],
       ...log,
       response: {
         valid, limit: '{{parameters.limit}}', output: entities[entity].output('item'),
-        iterate: { container: '{{body.items.item}}', condition: matchesProperties() }
+        iterate: { container: '{{body.items.item}}', condition: matchesProperties(matches) }
       }
     },
     iface: entities[entity].interface,
@@ -128,7 +130,7 @@ const DELETED_INTERFACE = [
   { name: 'deleted', type: 'boolean', label: 'Deleted' }
 ];
 
-/** `cascade`: deleting can also delete what depends on the entry. */
+/** `cascade`: what else the deletion can take with it, when the user asks for that. */
 function remove(name, { path, idName, idLabel, rpc, label, description, apiRole, cascade, log }) {
   action(name, {
     label, description, apiRole, crud: 'delete', method: 'DELETE', log,
@@ -136,7 +138,7 @@ function remove(name, { path, idName, idLabel, rpc, label, description, apiRole,
       target(idName, idLabel, rpc),
       ...(cascade ? [F.bool('forceCascade', 'Force cascade', {
         default: false, wire: false,
-        help: 'Also delete what depends on it, for example the licenses of a licensee. This cannot be undone.'
+        help: `${cascade} This cannot be undone.`
       })] : [])
     ],
     path: `${path}/${segment(idName)}`,
@@ -172,31 +174,40 @@ update('updateProduct', {
 // The API takes one `discount` parameter per volume discount. A JSON body cannot repeat a key,
 // so the form body is written here, with the characters of the values encoded.
 const discounts = "replace(replace(replace(replace(replace(join(ifempty(parameters.discounts, emptyarray), '|'), '%', '%25'), '&', '%26'), '+', '%2B'), ';', '%3B'), '|', '&discount=')";
+const removeDiscounts = "parameters.discountAction === 'remove'";
 define('updateProductDiscounts', {
   type: 'action', crud: 'update',
   label: 'Update the volume discounts of a product',
-  description: `Replaces all volume discounts of a product.${role('Maintenance')}`,
+  description: `Replaces or removes all volume discounts of a product.${role('Maintenance')}`,
   expect: [
     target('productNumber', 'Product number', 'listProducts'),
-    {
-      name: 'discounts', type: 'array', label: 'Volume discounts',
-      spec: { type: 'text', label: 'Discount', validate: { pattern: '^\\d+(\\.\\d+)?;(EUR|USD);\\d+(\\.\\d+)?%?$' } },
-      help: 'totalPrice;currency;amount, such as 100.00;EUR;10% (percent) or 50.00;USD;5.00 (fixed). Leave empty to remove all.'
-    }
+    F.select('discountAction', 'What to do', [
+      {
+        label: 'Replace with the discounts below', value: 'replace', nested: [{
+          name: 'discounts', type: 'array', label: 'Volume discounts', required: true, validate: { minItems: 1 },
+          spec: { type: 'text', label: 'Discount', required: true, validate: { pattern: '^\\d+(\\.\\d+)?;(EUR|USD);\\d+(\\.\\d+)?%?$' } },
+          help: 'totalPrice;currency;amount, such as 100.00;EUR;10% (percent) or 50.00;USD;5.00 (fixed). These replace every existing discount.'
+        }]
+      },
+      { label: 'Remove all discounts', value: 'remove' }
+    ], { required: true, default: 'replace' })
   ],
   communication: {
     url: `/product/${segment('productNumber')}`,
     method: 'POST',
     type: 'text',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `discount={{${discounts}}}`,
+    // Nothing is sent for an empty list: a value mapped from an earlier module must not wipe the discounts.
+    condition: `{{${removeDiscounts} || length(join(ifempty(parameters.discounts, emptyarray), '')) > 0}}`,
+    body: `{{if(${removeDiscounts}, 'discount=', 'discount=' + ${discounts})}}`,
     response: { valid, output: entities.product.output(FIRST) }
   },
   iface: entities.product.interface,
   sample: entities.product.sample
 });
 
-remove('deleteProduct', { ...PRODUCT, label: 'Delete a product', description: 'Deletes a product permanently.', apiRole: 'Maintenance', cascade: true });
+remove('deleteProduct', { ...PRODUCT, label: 'Delete a product', description: 'Deletes a product permanently. To keep its records, turn off Active with Update a product instead.', apiRole: 'Maintenance',
+  cascade: 'Also deletes everything that depends on this product, which can include its product modules, license templates, customers and their licenses.' });
 
 action('resolveDiscount', {
   entity: 'licenseTemplate', label: 'Get the discount of a promo code', description: 'Gets the discount license template that matches a promo code of a product.', apiRole: 'Licensee',
@@ -231,7 +242,8 @@ update('updateProductModule', {
   ...MODULE, label: 'Update a product module', description: 'Changes fields of a product module.', apiRole: 'Maintenance',
   expect: [F.named(false), F.active, F.rename, ...F.moduleUpdateFields()]
 });
-remove('deleteProductModule', { ...MODULE, label: 'Delete a product module', description: 'Deletes a product module permanently.', apiRole: 'Maintenance', cascade: true });
+remove('deleteProductModule', { ...MODULE, label: 'Delete a product module', description: 'Deletes a product module permanently. To keep its records, turn off Active with Update a product module instead.', apiRole: 'Maintenance',
+  cascade: 'Also deletes what depends on this product module, which can include its license templates and the licenses created from them.' });
 
 define('renderPricingTable', {
   type: 'action', crud: 'read',
@@ -274,7 +286,8 @@ update('updateLicenseTemplate', {
   ...TEMPLATE, label: 'Update a license template', description: 'Changes fields of a license template.', apiRole: 'Maintenance',
   expect: [F.named(false), F.active, F.rename, ...F.licenseTypeUpdate(), ...F.templateFields()]
 });
-remove('deleteLicenseTemplate', { ...TEMPLATE, label: 'Delete a license template', description: 'Deletes a license template permanently.', apiRole: 'Maintenance', cascade: true });
+remove('deleteLicenseTemplate', { ...TEMPLATE, label: 'Delete a license template', description: 'Deletes a license template permanently. To keep the record, turn off Active with Update a license template instead.', apiRole: 'Maintenance',
+  cascade: 'Also deletes what depends on this license template, which can include the licenses created from it.' });
 
 // --- Licensees --------------------------------------------------------------------------------
 
@@ -283,7 +296,11 @@ const LICENSEE = { entity: 'licensee', path: '/licensee', idName: 'licenseeNumbe
 group('Licensees');
 search('listLicensees', {
   ...LICENSEE, label: 'Search licensees', description: 'Searches your customers.', apiRole: 'Analytics',
-  filters: [activeFilter, parentFilter('productNumber', 'Product number', 'listProducts')]
+  filters: [
+    activeFilter,
+    parentFilter('productNumber', 'Product number', 'listProducts'),
+    { field: { name: 'email', type: 'email', label: 'Email', help: 'Finds the customers with this email address, in any letter case.' }, match: matchesEmail() }
+  ]
 });
 get('getLicensee', 'licensee', '/licensee', 'licenseeNumber', 'Licensee number', 'listLicensees', 'Get a licensee', 'Gets one customer.', 'Licensee');
 create('createLicensee', {
@@ -297,7 +314,8 @@ update('updateLicensee', {
   ...LICENSEE, label: 'Update a licensee', description: 'Changes the name, contact details or properties of a customer.', apiRole: 'Operation',
   expect: [F.named(false), F.active, F.rename, ...F.licenseeFields()]
 });
-remove('deleteLicensee', { ...LICENSEE, label: 'Delete a licensee', description: 'Deletes a customer permanently.', apiRole: 'Operation', cascade: true });
+remove('deleteLicensee', { ...LICENSEE, label: 'Delete a licensee', description: 'Deletes a customer permanently. To block the customer and keep the records, use Deactivate a licensee instead.', apiRole: 'Operation',
+  cascade: 'Also deletes what depends on this customer, which can include all of their licenses.' });
 setActive('activateLicensee', { ...LICENSEE, label: 'Activate a licensee', description: 'Unblocks a customer.', value: 'true' });
 setActive('deactivateLicensee', { ...LICENSEE, label: 'Deactivate a licensee', description: 'Blocks a customer: no validation and no new licenses.', value: 'false' });
 
@@ -381,6 +399,7 @@ define('validateLicensee', {
   description: `Checks what a customer is allowed to use. Can start a trial or use up quota, unless Dry run is on.${role('Licensee')}`,
   expect: [
     F.text('licenseeNumber', 'Licensee number', { required: true }),
+    F.pick('checkedModuleNumber', 'Module to check', 'listProductModules', { help: 'The output Checked module valid then says whether the customer may use this product module.' }),
     F.pick('productNumber', 'Product number', 'listProducts', { help: 'Needed only when the licensee is new and the product creates licensees automatically.' }),
     F.text('licenseeName', 'Licensee name', { help: 'Name of a licensee that is created automatically.' }),
     F.bool('dryRun', 'Dry run', { default: false, help: 'Validate without saving anything: no checkout, node binding or quota use.' }),
@@ -426,6 +445,8 @@ define('validateLicensee', {
       wrapper: {
         licenseeNumber: '{{parameters.licenseeNumber}}',
         allValid: `{{length(${modulesResult}) > 0 && !contains(map(${modulesResult}, 'valid'), false)}}`,
+        // False when the answer does not list the module.
+        checkedModuleValid: `{{if(parameters.checkedModuleNumber, contains(map(${modulesResult}, 'valid', 'productModuleNumber', parameters.checkedModuleNumber), true) && !contains(map(${modulesResult}, 'valid', 'productModuleNumber', parameters.checkedModuleNumber), false), undefined)}}`,
         // Several modules may use one number: then all of them must license it.
         featureValid: `{{if(parameters.featureNumber, contains(map(${modulesResult}, 'featureValid'), true) && !contains(map(${modulesResult}, 'featureValid'), false), undefined)}}`,
         ttl: '{{if(body.ttl, parseDate(body.ttl), undefined)}}',
@@ -437,6 +458,7 @@ define('validateLicensee', {
   iface: [
     { name: 'licenseeNumber', type: 'text', label: 'Licensee number' },
     { name: 'allValid', type: 'boolean', label: 'All modules valid' },
+    { name: 'checkedModuleValid', type: 'boolean', label: 'Checked module valid' },
     { name: 'featureValid', type: 'boolean', label: 'Checked feature valid' },
     { name: 'ttl', type: 'date', label: 'Valid until (TTL)', help: 'Reuse this result until then.' },
     { name: 'modules', type: 'array', label: 'Product modules', spec: MODULE_RESULT },
@@ -499,7 +521,8 @@ update('updateLicense', {
   ...LICENSE, label: 'Update a license', description: 'Changes fields of a license.', apiRole: 'Operation',
   expect: [F.named(false), F.active, F.rename, ...F.licenseFields()]
 });
-remove('deleteLicense', { ...LICENSE, label: 'Delete a license', description: 'Deletes a license permanently.', apiRole: 'Operation', cascade: true });
+remove('deleteLicense', { ...LICENSE, label: 'Delete a license', description: 'Deletes a license permanently. To revoke it and keep the record, use Deactivate a license instead.', apiRole: 'Operation',
+  cascade: 'Also deletes what depends on this license.' });
 setActive('activateLicense', { ...LICENSE, label: 'Activate a license', description: 'Counts a deactivated license in validation again.', value: 'true' });
 setActive('deactivateLicense', { ...LICENSE, label: 'Deactivate a license', description: 'Revokes a license without deleting it.', value: 'false' });
 
@@ -902,3 +925,21 @@ define('makeApiCall', {
     statusCode: 200
   }
 });
+
+// --- Order of the module picker ---------------------------------------------------------------
+
+/** What people come for, taken out of the entity groups and listed first. */
+const JOBS = [
+  { label: 'Licensing checks', modules: ['validateLicensee'] },
+  { label: 'Sell, grant and revoke', modules: ['createShopLink', 'createLicense', 'obtainBundle', 'deactivateLicense', 'activateLicense'] },
+  { label: 'Triggers', modules: ['watchEvents', 'watchTransactions'] }
+];
+const RECORDS = [
+  'Licensees', 'Licenses', 'Products', 'Product modules', 'License templates', 'Bundles', 'Tokens', 'Transactions',
+  'Notifications', 'Payment methods', 'Reports and lookups', 'Other'
+];
+const listedFirst = new Set(JOBS.flatMap((job) => job.modules));
+const records = RECORDS.map((label) => ({
+  label, modules: groups.find((entry) => entry.label === label).modules.filter((name) => !listedFirst.has(name))
+}));
+groups.splice(0, groups.length, ...JOBS, ...records);

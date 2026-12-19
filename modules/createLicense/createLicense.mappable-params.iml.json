@@ -33,30 +33,31 @@
     "help": "Taken from the license template if empty."
   },
   {
-    "name": "hidden",
-    "type": "boolean",
-    "label": "Hidden",
-    "help": "Hidden from the end customer. Taken from the template if empty."
+    "name": "startDate",
+    "type": "date",
+    "label": "Start date",
+    "time": true,
+    "help": "Required for Rental and for non-automatic Subscription licenses of type Time volume."
+  },
+  {
+    "name": "parentFeature",
+    "type": "text",
+    "label": "Parent feature",
+    "help": "Required for Rental licenses of type Time volume: number of the Feature license this one extends."
   },
   {
     "name": "quantity",
     "type": "uinteger",
     "label": "Quantity",
     "required": false,
-    "help": "Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked)."
-  },
-  {
-    "name": "usedQuantity",
-    "type": "uinteger",
-    "label": "Used quantity",
-    "help": "PayPerUse: quantity already used."
+    "help": "Number of uses (PayPerUse), quota (Quota) or nodes (NodeLocked). A new license takes it from the template if empty."
   },
   {
     "name": "timeVolume",
     "type": "uinteger",
     "label": "Time volume",
     "required": false,
-    "help": "Length in units of the time volume period."
+    "help": "Length in units of the time volume period. A new license takes it from the template if empty."
   },
   {
     "name": "timeVolumePeriod",
@@ -82,30 +83,33 @@
     ]
   },
   {
+    "name": "usedQuantity",
+    "type": "uinteger",
+    "label": "Used quantity",
+    "advanced": true,
+    "help": "PayPerUse: quantity already used."
+  },
+  {
     "name": "maxSessions",
     "type": "uinteger",
     "label": "Max sessions",
     "required": false,
-    "help": "Floating: number of concurrent sessions."
+    "help": "Floating: number of concurrent sessions. A new license takes it from the template if empty.",
+    "advanced": true
   },
   {
-    "name": "startDate",
-    "type": "date",
-    "label": "Start date",
-    "time": true,
-    "help": "Time volume licenses: required for Rental and non-automatic Subscription licenses."
+    "name": "hidden",
+    "type": "boolean",
+    "label": "Hidden",
+    "advanced": true,
+    "help": "Hidden from the end customer. A new license takes it from the template if empty."
   },
   {
     "name": "gracePeriod",
     "type": "boolean",
     "label": "Grace period",
+    "advanced": true,
     "help": "Rental and Subscription: a grace period license."
-  },
-  {
-    "name": "parentFeature",
-    "type": "text",
-    "label": "Parent feature",
-    "help": "Rental time volume: number of the feature license it extends."
   },
   {
     "name": "transactionNumber",

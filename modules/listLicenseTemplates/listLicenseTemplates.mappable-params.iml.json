@@ -29,7 +29,7 @@
         "required": true
       }
     ],
-    "help": "Returns only entries whose properties have exactly these values, such as eMail or your own order ID. Up to 5. The app compares them after reading, so a search can take several requests."
+    "help": "Returns only entries whose properties have exactly these values, such as your own order ID. Property names are case-sensitive. Up to 5. The app compares them after reading, so a search can take several requests."
   },
   {
     "name": "sortBy",

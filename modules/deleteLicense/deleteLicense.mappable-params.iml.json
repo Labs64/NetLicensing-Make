@@ -12,6 +12,6 @@
     "type": "boolean",
     "label": "Force cascade",
     "default": false,
-    "help": "Also delete what depends on it, for example the licenses of a licensee. This cannot be undone."
+    "help": "Also deletes what depends on this license. This cannot be undone."
   }
 ]

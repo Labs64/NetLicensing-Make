@@ -10,6 +10,11 @@
     "label": "All modules valid"
   },
   {
+    "name": "checkedModuleValid",
+    "type": "boolean",
+    "label": "Checked module valid"
+  },
+  {
     "name": "featureValid",
     "type": "boolean",
     "label": "Checked feature valid"

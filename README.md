@@ -61,7 +61,8 @@ The result has one entry per product module in **Product modules**, and **Valid 
 | Output | Use it to |
 | --- | --- |
 | **All modules valid** | check that the customer may use every module of the product |
-| **Product modules → Valid** | branch on one module. A module with features (Rental, MultiFeature, PricingTable) is valid when at least one feature is |
+| **Checked module valid** | gate one product module: choose it in **Module to check**. It is false if the answer does not list the module |
+| **Product modules → Valid** | read every module. A module with features (Rental, MultiFeature, PricingTable) is valid when at least one feature is |
 | **Checked feature valid** | gate one feature: enter its number in **Feature to check**. If several modules use the number, all must license it |
 
 A missing answer is never treated as valid. **Product modules** also carries what the licensing model reports, such as **Expires**, **Remaining quantity**, **Quota** or **Pricing plan name**. Floating modules are valid only for a checked-out session: set **Session ID** and **Action** under **Module parameters**.
@@ -89,15 +90,20 @@ A Licensee key sees only the records of its own licensee.
 
 ## Modules
 
+The module list starts with what you do most; the records follow.
+
 | Group | Modules |
 |---|---|
+| Licensing checks | validate a licensee |
+| Sell, grant and revoke | create a shop link, create a license, obtain a bundle, deactivate a license, activate a license |
+| Triggers | watch events, watch new transactions |
+| Licensees (your customers) | search, get, create, update, delete, activate, deactivate, transfer licenses |
+| Licenses | search, get, update, delete |
 | Products | search, get, create, update, update volume discounts, delete, get the discount of a promo code |
 | Product modules | search, get, create, update, delete, get a pricing table |
 | License templates | search, get, create, update, delete |
-| Licensees (your customers) | search, get, create, update, delete, activate, deactivate, transfer licenses, validate, create a shop link |
-| Licenses | search, get, create, update, delete, activate, deactivate |
-| Bundles | search, get, create, update, delete, obtain |
-| Tokens (shop, API key, action) | search, get, create, delete |
+| Bundles | search, get, create, update, delete |
+| Tokens (API key, customer portal, default) | search, get, create, delete |
 | Transactions | search, get, create, update, send an order confirmation |
 | Notifications (webhooks) | search, get, create, update, delete |
 | Payment methods | list, get, update |
@@ -128,7 +134,7 @@ Some [licensing models](https://netlicensing.io/wiki/licensing-models) need inpu
 
 ## Good to know
 
-* NetLicensing filters lists only by parent record and by active state, and silently ignores other filters. To find a record by any other property, such as an email address or your order ID, use **Match properties**: the app reads the entries and keeps the matching ones.
+* NetLicensing filters lists only by parent record and by active state, and silently ignores other filters. To find a record by any other property, such as an email address or your order ID, use **Match properties**: the app reads the entries and keeps the matching ones. **Search licensees** has an **Email** filter for both spellings NetLicensing data uses, `email` and `eMail`.
 * In update modules, a field you leave empty stays unchanged.
 * To make **Create a license** safe to repeat, set **Number** to an ID from your source, such as a payment ID: a second run fails instead of creating another license.
 * **Force cascade** on a delete module also deletes everything that depends on the record. This cannot be undone.
@@ -138,11 +144,11 @@ Some [licensing models](https://netlicensing.io/wiki/licensing-models) need inpu
 
 ## Errors
 
-The app shows NetLicensing's own message and the HTTP status.
+The error shows the HTTP status and, when NetLicensing sends one, its message.
 
 | Status | Meaning |
 |---|---|
-| 400 | invalid request, or the entry does not exist |
+| 400 | invalid request, a broken licensing rule, or the entry does not exist |
 | 401 | wrong or missing API key |
 | 402 | your plan does not include the operation |
 | 403 | the role of your API key does not allow the operation |

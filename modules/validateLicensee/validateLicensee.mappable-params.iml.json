@@ -6,6 +6,13 @@
     "required": true
   },
   {
+    "name": "checkedModuleNumber",
+    "type": "select",
+    "label": "Module to check",
+    "options": "rpc://listProductModules",
+    "help": "The output Checked module valid then says whether the customer may use this product module."
+  },
+  {
     "name": "productNumber",
     "type": "select",
     "label": "Product number",

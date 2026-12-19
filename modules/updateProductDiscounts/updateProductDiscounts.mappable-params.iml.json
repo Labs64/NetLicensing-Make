@@ -8,16 +8,40 @@
     "mode": "edit"
   },
   {
-    "name": "discounts",
-    "type": "array",
-    "label": "Volume discounts",
-    "spec": {
-      "type": "text",
-      "label": "Discount",
-      "validate": {
-        "pattern": "^\\d+(\\.\\d+)?;(EUR|USD);\\d+(\\.\\d+)?%?$"
+    "name": "discountAction",
+    "type": "select",
+    "label": "What to do",
+    "options": [
+      {
+        "label": "Replace with the discounts below",
+        "value": "replace",
+        "nested": [
+          {
+            "name": "discounts",
+            "type": "array",
+            "label": "Volume discounts",
+            "required": true,
+            "validate": {
+              "minItems": 1
+            },
+            "spec": {
+              "type": "text",
+              "label": "Discount",
+              "required": true,
+              "validate": {
+                "pattern": "^\\d+(\\.\\d+)?;(EUR|USD);\\d+(\\.\\d+)?%?$"
+              }
+            },
+            "help": "totalPrice;currency;amount, such as 100.00;EUR;10% (percent) or 50.00;USD;5.00 (fixed). These replace every existing discount."
+          }
+        ]
+      },
+      {
+        "label": "Remove all discounts",
+        "value": "remove"
       }
-    },
-    "help": "totalPrice;currency;amount, such as 100.00;EUR;10% (percent) or 50.00;USD;5.00 (fixed). Leave empty to remove all."
+    ],
+    "required": true,
+    "default": "replace"
   }
 ]
