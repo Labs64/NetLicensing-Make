@@ -167,6 +167,7 @@ const functions = {
   length: (value) => value?.length ?? 0,
   omit: (object, ...keys) => Object.fromEntries(Object.entries(object ?? {}).filter(([key]) => !keys.includes(key))),
   encodeURL: (value) => encodeURIComponent(value),
+  lower: (value) => String(value ?? '').toLowerCase(),
   base64: (value) => Buffer.from(value).toString('base64'),
   parseDate: (value) => (isEmpty(value) ? undefined : new Date(value)),
   parseNumber: (value) => (isEmpty(value) ? undefined : Number(value)),

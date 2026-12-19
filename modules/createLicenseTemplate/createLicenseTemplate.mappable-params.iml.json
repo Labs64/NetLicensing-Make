@@ -97,7 +97,7 @@
       }
     ],
     "required": true,
-    "help": "Each licensing model accepts only certain types."
+    "help": "Must fit the licensing model of the product module. Subscription: Time volume. TryAndBuy, Rental, PricingTable: Feature or Time volume. Floating: Floating. MultiFeature, Discount: Feature. PayPerUse, Quota, NodeLocked: Quantity."
   },
   {
     "name": "active",

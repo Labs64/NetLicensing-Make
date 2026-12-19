@@ -29,7 +29,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 | --- | --- |
 | A customer pays in your shop or CRM | **Create a licensee**, then **Create a license** or **Obtain a bundle** |
 | You want a customer to buy or renew | **Create a shop link**, then send the link by email |
-| Your app needs a license check | **Validate a licensee** |
+| Your app needs a license check | **Validate a licensee**, with **Module to check** or **Feature to check** |
 | A payment is refunded | **Deactivate a license** |
 | A license is running out | **Watch events** with *Warning level changed* |
 | You report sales | **Watch new transactions**, or **List report series** |
@@ -40,6 +40,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 * **Validate a licensee** can start a trial or use up quota. Turn on **Dry run** while testing.
 * **Product modules** holds one result per module, with what its licensing model reports, such as expiry, remaining quantity or quota.
 * A module with features (Rental, MultiFeature, PricingTable) is valid when at least one feature is. To gate one feature, enter its number in **Feature to check** and use **Checked feature valid**.
+* To gate one product module, choose it in **Module to check** and use **Checked module valid**.
 * **All modules valid** is true only if every module is valid. A missing answer never counts as valid.
 * Floating, NodeLocked and PayPerUse modules need input: add it under **Module parameters** (up to 10 modules). A Floating module is valid only for a checked-out session.
 
@@ -48,7 +49,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 * **Custom properties** stores your own data, such as an order ID, on a record.
 * Set **Number** to your payment or order ID when you create a license: a repeated run then fails instead of creating a second one.
 * **Delete** modules with **Force cascade** also delete what depends on the record. This cannot be undone.
-* **Update the volume discounts of a product** replaces the whole list. An empty list removes all discounts.
+* **Update the volume discounts of a product** replaces the whole list. To remove every discount, choose **Remove all discounts**; an empty list changes nothing.
 
 **Triggers**
 * **Watch events** registers one notification in NetLicensing for each webhook. NetLicensing may not send *Licensee created* for licensees created through the API.
@@ -60,7 +61,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 * Payment method modules leave out the credentials of the payment providers.
 
 **Lists**
-* NetLicensing filters only by parent record and by active state. **Match properties** filters on anything else: the app reads the entries and keeps the matching ones.
+* NetLicensing filters only by parent record and by active state. **Match properties** filters on anything else: the app reads the entries and keeps the matching ones. **Search licensees** also has an **Email** filter.
 * **Limit** sets how many results you get. Leave it empty for all.
 * Dropdowns show up to 500 entries. Map the number if the entry you need is not listed.
 * NetLicensing cannot sort every property. It answers with an error for those.

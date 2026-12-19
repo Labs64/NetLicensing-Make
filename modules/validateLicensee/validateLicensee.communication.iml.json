@@ -126,6 +126,7 @@
     "wrapper": {
       "licenseeNumber": "{{parameters.licenseeNumber}}",
       "allValid": "{{length(ifempty(output, emptyarray)) > 0 && !contains(map(ifempty(output, emptyarray), 'valid'), false)}}",
+      "checkedModuleValid": "{{if(parameters.checkedModuleNumber, contains(map(ifempty(output, emptyarray), 'valid', 'productModuleNumber', parameters.checkedModuleNumber), true) && !contains(map(ifempty(output, emptyarray), 'valid', 'productModuleNumber', parameters.checkedModuleNumber), false), undefined)}}",
       "featureValid": "{{if(parameters.featureNumber, contains(map(ifempty(output, emptyarray), 'featureValid'), true) && !contains(map(ifempty(output, emptyarray), 'featureValid'), false), undefined)}}",
       "ttl": "{{if(body.ttl, parseDate(body.ttl), undefined)}}",
       "modules": "{{ifempty(output, emptyarray)}}",

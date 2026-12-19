@@ -37,7 +37,8 @@ Finish a change only when `npm run check` passes. If it touches requests or outp
 
 1. Look the operation up in `test/fixtures/netlicensing.yaml` (path, parameters, `x-netlicensing-roles`) and in the
    [wiki](https://netlicensing.io/wiki/restful-api). Do not infer parameters or response fields from names.
-2. Add one definition in `scripts/app/modules.mjs`, inside its group, with `interface` and `sample`.
+2. Add one definition in `scripts/app/modules.mjs`, under its entity, with `interface` and `sample`. The order of the
+   module picker is set at the end of that file.
    The description ends with the API key role NetLicensing requires.
 3. `npm run generate`, then add a behaviour test if the module does more than pass a response through.
 4. Add it to a scenario in [SUBMISSION.md](SUBMISSION.md) and to the module list in [README.md](README.md).

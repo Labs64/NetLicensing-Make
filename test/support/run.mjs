@@ -30,6 +30,8 @@ export async function run({ base, communication, parameters = {}, connection = {
   const response = communication.response ?? {};
   const limit = render(response.limit, context) || Infinity;
   for (let page = 1; page <= MAX_PAGES; page++) {
+    // A request whose condition is false is not made.
+    if (communication.condition && !render(communication.condition, context)) return undefined;
     const call = request(base, communication, { ...context, pagination: { page } }, page);
     const { statusCode, body, headers = {} } = await send(call);
     const scope = { ...context, body, statusCode, headers, pagination: { page: page + 1 } };

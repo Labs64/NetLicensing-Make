@@ -74,6 +74,15 @@ test('every module is in exactly one group', () => {
   assert.deepEqual(grouped, modules.map((m) => m.name).sort());
 });
 
+test('the picker starts with the jobs people come for', () => {
+  const [checks, grants, triggers, ...records] = JSON.parse(app.groups);
+  assert.deepEqual(checks.modules, ['validateLicensee']);
+  assert.deepEqual(grants.modules, ['createShopLink', 'createLicense', 'obtainBundle', 'deactivateLicense', 'activateLicense']);
+  assert.deepEqual(triggers.modules, ['watchEvents', 'watchTransactions']);
+  assert.deepEqual(records.slice(0, 2).map((g) => g.label), ['Licensees', 'Licenses']);
+  assert.equal(records.at(-1).label, 'Other');
+});
+
 const PROPER = /^(API|HTML|VAT|URL|NetLicensing)$/;
 test('names, labels and descriptions follow Make conventions', () => {
   const labels = new Set();
