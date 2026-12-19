@@ -52,7 +52,7 @@ export const typed = (value, type) => {
 };
 
 export const formatUtc = (name) =>
-  `{{${ifSet(`parameters.${name}`, `formatDate(parameters.${name}, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC')`)}}}`;
+  `{{${ifSet(`parameters.${name}`, `formatDate(parameters.${name}, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z'`)}}}`;
 
 // NetLicensing counts pages from 0, `pagination.page` counts from 1.
 export const PAGE_SIZE = 100;

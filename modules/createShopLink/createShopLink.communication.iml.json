@@ -7,7 +7,7 @@
     "tokenType": "SHOP",
     "licenseeNumber": "{{parameters.licenseeNumber}}",
     "productNumber": "{{parameters.productNumber}}",
-    "expirationTime": "{{if(parameters.expirationTime, formatDate(parameters.expirationTime, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}",
+    "expirationTime": "{{if(parameters.expirationTime, formatDate(parameters.expirationTime, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}",
     "successURL": "{{parameters.successURL}}",
     "successURLTitle": "{{parameters.successURLTitle}}",
     "cancelURL": "{{parameters.cancelURL}}",

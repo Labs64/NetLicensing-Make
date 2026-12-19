@@ -24,8 +24,8 @@
     "discountAmount": "{{parameters.discountAmount}}",
     "discountCurrency": "{{parameters.discountCurrency}}",
     "minCartTotal": "{{parameters.minCartTotal}}",
-    "startDate": "{{if(parameters.startDate, formatDate(parameters.startDate, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}",
-    "endDate": "{{if(parameters.endDate, formatDate(parameters.endDate, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}"
+    "startDate": "{{if(parameters.startDate, formatDate(parameters.startDate, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}",
+    "endDate": "{{if(parameters.endDate, formatDate(parameters.endDate, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}"
   },
   "response": {
     "valid": {

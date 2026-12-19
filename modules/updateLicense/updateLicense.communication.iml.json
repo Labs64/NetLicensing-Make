@@ -7,7 +7,7 @@
     "name": "{{parameters.name}}",
     "active": "{{parameters.active}}",
     "number": "{{parameters.newNumber}}",
-    "startDate": "{{if(parameters.startDate, formatDate(parameters.startDate, 'YYYY-MM-DDTHH:mm:ss[Z]', 'UTC'), undefined)}}",
+    "startDate": "{{if(parameters.startDate, formatDate(parameters.startDate, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}",
     "parentFeature": "{{parameters.parentFeature}}",
     "quantity": "{{parameters.quantity}}",
     "timeVolume": "{{parameters.timeVolume}}",

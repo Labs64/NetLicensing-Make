@@ -144,7 +144,7 @@ function formatDate(value, format, zone) {
   if (isEmpty(value)) return undefined;
   const date = new Date(value);
   if (format === 'x') return String(date.getTime());
-  if (format === 'YYYY-MM-DDTHH:mm:ss[Z]' && zone === 'UTC') return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  if (format === 'YYYY-MM-DDTHH:mm:ss' && zone === 'UTC') return date.toISOString().replace(/\.\d{3}Z$/, '');
   throw new Error(`formatDate: unsupported format ${format}`);
 }
 
