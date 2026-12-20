@@ -30,7 +30,7 @@
     "type": "boolean",
     "label": "Dry run",
     "default": false,
-    "help": "Validate without saving anything: no checkout, node binding or quota use."
+    "help": "No checkout, node binding or quota use. An unknown licensee is still created if you choose a product that creates licensees automatically."
   },
   {
     "name": "forOfflineUse",

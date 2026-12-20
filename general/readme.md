@@ -53,10 +53,11 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 
 **Triggers**
 * **Watch events** registers one notification in NetLicensing for each webhook. NetLicensing may not send *Licensee created* for licensees created through the API.
+* NetLicensing does not sign notifications: the webhook address is the only secret. Before you act on an event, such as a payment, read the record it names.
 * **Watch new transactions** checks on a schedule. A transaction starts one run, with the status it has at that moment, so check **Status** before you count a sale. **Shop only** is on by default; turned off, the trigger also starts on transactions NetLicensing records itself, such as for automatic licenses and transfers. There is no such trigger for new products, licensees or licenses, because NetLicensing records no creation date for them.
 
 **Secrets**
-* A shop link expires after 30 minutes unless you set **Valid until**.
+* A shop link for a licensee expires after 30 minutes unless you set **Valid until**. One made for a product only does not expire.
 * The number of an API key token is the key itself. Treat the output of token modules as a password.
 * Payment method modules leave out the credentials of the payment providers.
 
@@ -66,7 +67,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 * **Limit** sets how many results you get. Leave it empty for all. Make reads at most 3,200 records in one run, and **Match properties** and **Email** compare only those: on a larger account, narrow the search first.
 * **Aliases** of a licensee are a JSON list, such as `["customer-42"]`. NetLicensing drops any other text.
 * **Transfer licenses** deletes the source licensee after moving its licenses.
-* Dropdowns show up to 500 entries. Map the number if the entry you need is not listed.
+* Dropdowns show up to 500 entries, and need a key that may list those records. Otherwise, or if the entry you need is not listed, map the number.
 * NetLicensing cannot sort every property. It answers with an error for those.
 
 **Anything else**: **Make an API call** reaches any endpoint of the [NetLicensing REST API](https://netlicensing.io/wiki/restful-api).

@@ -5,7 +5,7 @@
   "body": {
     "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
     "name": "{{parameters.name}}",
-    "licenseTemplateNumbers": "{{if(parameters.licenseTemplateNumbers, join(parameters.licenseTemplateNumbers, ','), undefined)}}",
+    "licenseTemplateNumbers": "{{if(length(ifempty(parameters.licenseTemplateNumbers, emptyarray)) > 0, join(parameters.licenseTemplateNumbers, ','), undefined)}}",
     "active": "{{parameters.active}}",
     "number": "{{parameters.number}}",
     "price": "{{parameters.price}}",

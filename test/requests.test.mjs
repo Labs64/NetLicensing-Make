@@ -36,8 +36,9 @@ const CONTACT = ['email', 'fullName', 'companyName', 'address1', 'zip', 'city', 
 const UNDOCUMENTED = {
   createLicensee: CONTACT,
   updateLicensee: CONTACT,
-  createTransaction: ['datecreated', 'dateclosed', 'licenseeNumber', 'paymentMethod'],
-  updateTransaction: ['datecreated', 'dateclosed', 'licenseeNumber', 'paymentMethod'],
+  // The wiki's "Create transaction" example sends the licensee.
+  createTransaction: ['licenseeNumber'],
+  updateTransaction: ['licenseeNumber'],
   updatePaymentMethod: ['paypal.subject']
 };
 const NUMBERED = ['productModuleNumber', 'sessionId', 'action', 'maxCheckoutValidity', 'nodeSecret', 'usedQuantity', 'reserveQuantity'];

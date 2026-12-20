@@ -17,7 +17,8 @@
   {
     "name": "licenseeNumber",
     "type": "text",
-    "label": "Licensee number"
+    "label": "Licensee number",
+    "help": "Empty for a processed payment: NetLicensing names the licenses there, under entities.Transaction[].licenses in Payload. Get a license returns its licensee."
   },
   {
     "name": "licenseNumber",

@@ -285,6 +285,9 @@ test('the connection can point to another https endpoint', async () => {
   assert.equal(requests[0].url, 'https://agent.example.com/core/v2/rest/product/P');
   const field = json(app.connections.netlicensing, 'parameters').find((f) => f.name === 'baseUrl');
   assert.ok(!new RegExp(field.validate.pattern).test('http://agent.example.com'));
+  // A user name or password in the address would be stored and shown with it.
+  assert.ok(!new RegExp(field.validate.pattern).test('https://user:secret@agent.example.com/core/v2/rest'));
+  assert.ok(new RegExp(field.validate.pattern).test('https://agent.example.com:8443/core/v2/rest'));
 });
 
 test('errors carry the message of NetLicensing', async () => {
@@ -440,9 +443,61 @@ test('the transaction trigger starts on Shop transactions unless asked for all',
 test('transactions offer no date that NetLicensing would ignore', () => {
   for (const name of ['createTransaction', 'updateTransaction']) {
     const names = moduleByName[name].fields.map((f) => f.name);
-    assert.ok(names.includes('licenseeNumber') && names.includes('paymentMethod'), name);
+    assert.ok(names.includes('licenseeNumber'), name);
+    assert.ok(!names.includes('paymentMethod'), name);
     assert.ok(!names.includes('dateCreated') && !names.includes('dateClosed'), name);
   }
+});
+
+const fieldOf = (module, name) => moduleByName[module].fields.find((f) => f.name === name);
+
+// TransactionStatus and the note on TransactionForm.source in the API description.
+test('transactions offer only the statuses and the source the API describes for them', () => {
+  for (const name of ['createTransaction', 'updateTransaction']) {
+    assert.deepEqual(fieldOf(name, 'status').options.map((o) => o.value), ['PENDING', 'CLOSED'], name);
+    assert.deepEqual(fieldOf(name, 'source').options.map((o) => o.value), ['SHOP'], name);
+  }
+  for (const field of ['status', 'source']) assert.ok(!fieldOf('createTransaction', field).required, field);
+});
+
+test('a bundle needs only a name, as in the API', async () => {
+  assert.ok(!fieldOf('createBundle', 'licenseTemplateNumbers').required);
+  const { requests } = await call('createBundle', { name: 'Empty' });
+  assert.ok(!('licenseTemplateNumbers' in requests[0].body));
+});
+
+test('an empty multiple select leaves the stored list unchanged', async () => {
+  const bundle = await call('updateBundle', { bundleNumber: 'B', licenseTemplateNumbers: [] });
+  assert.ok(!('licenseTemplateNumbers' in bundle.requests[0].body));
+  const notification = await call('updateNotification', { notificationNumber: 'N', events: [] });
+  assert.ok(!('events' in notification.requests[0].body));
+  const changed = await call('updateBundle', { bundleNumber: 'B', licenseTemplateNumbers: ['T1', 'T2'] });
+  assert.equal(changed.requests[0].body.licenseTemplateNumbers, 'T1,T2');
+  // Nothing rather than "": the app does not rely on Make leaving an empty text out.
+  for (const [module, name] of [['updateBundle', 'licenseTemplateNumbers'], ['updateNotification', 'events']]) {
+    assert.equal(render(moduleByName[module].api.body[name], { parameters: { [name]: [] } }), undefined, name);
+  }
+});
+
+test('the universal module refuses a path that steps out of the API', () => {
+  const accepts = new RegExp(fieldOf('makeApiCall', 'url').validate.pattern);
+  for (const url of ['/v2/rest/../x', '/..', '/v2/./rest', '/v2/%2e%2E/x', '/v2\\..\\x', '/v2/rest/..?a=1']) {
+    assert.ok(!accepts.test(url), url);
+  }
+  for (const url of ['/v2/rest/product', '/v2/rest/licensee/a..b', '/v2/rest/product/.x', '/v2/rest/licensee/x.y']) {
+    assert.ok(accepts.test(url), url);
+  }
+});
+
+test('a rate limit says how long to wait', async () => {
+  await assert.rejects(call('getProduct', { productNumber: 'X' }, [{ statusCode: 429 }]), /300 seconds/);
+});
+
+// The documented payment payload names licenses, not a licensee.
+test('a processed payment does not guess the licensee', () => {
+  const paid = notified('PAYMENT_TRANSACTION_PROCESSED', { Transaction: [{ number: 'X1', licenseeNumber: 'I1', licenses: ['L1'] }] });
+  assert.equal(paid.licenseeNumber, undefined);
+  assert.match(moduleByName.watchEvents.iface.find((f) => f.name === 'licenseeNumber').help, /payment/i);
 });
 
 test('aliases are a JSON list, in the sample and in the input', () => {
@@ -465,4 +520,10 @@ test('the help of Limit states what Make reads at most', () => {
     const field = fields.find((f) => f.name === 'limit');
     if (field) assert.match(field.help, /3,200/, name);
   }
+});
+
+// Seen on the demo account: a dry run still creates an unknown licensee.
+test('the dry run help does not promise that nothing is saved', () => {
+  const dryRun = moduleByName.validateLicensee.fields.find((f) => f.name === 'dryRun');
+  assert.match(dryRun.help, /unknown licensee is still created/);
 });

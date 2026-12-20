@@ -7,7 +7,8 @@ import { join, relative } from 'node:path';
 import { test } from 'node:test';
 import { app, base, json, moduleByName, modules, ROOT } from './support/app.mjs';
 
-const files = (dir) => readdirSync(dir).flatMap((entry) => {
+// Dot files, such as the .DS_Store that macOS leaves behind, are not part of the app.
+const files = (dir) => readdirSync(dir).filter((entry) => !entry.startsWith('.')).flatMap((entry) => {
   const path = join(dir, entry);
   return statSync(path).isDirectory() ? files(path) : [path];
 });

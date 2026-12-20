@@ -13,7 +13,7 @@
     "advanced": true,
     "default": "https://go.netlicensing.io/core/v2/rest",
     "validate": {
-      "pattern": "^https://[^\\s?#]*[^\\s?#/]$"
+      "pattern": "^https://[^\\s?#@]*[^\\s?#@/]$"
     },
     "help": "Change only for a dedicated or Enterprise endpoint, or a NetLicensing Agent reachable over https. Your API key is sent to this address."
   }

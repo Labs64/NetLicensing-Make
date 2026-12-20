@@ -11,8 +11,7 @@
     "licenseeNumber": "{{parameters.licenseeNumber}}",
     "grandTotal": "{{parameters.grandTotal}}",
     "discount": "{{parameters.discount}}",
-    "currency": "{{parameters.currency}}",
-    "paymentMethod": "{{parameters.paymentMethod}}"
+    "currency": "{{parameters.currency}}"
   },
   "response": {
     "valid": {
