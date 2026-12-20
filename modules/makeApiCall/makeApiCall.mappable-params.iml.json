@@ -5,7 +5,7 @@
     "label": "URL",
     "required": true,
     "validate": {
-      "pattern": "^/[^/\\\\].*$"
+      "pattern": "^(?!.*[/\\\\](\\.|%2[eE]){1,2}([/\\\\?#]|$))/[^/\\\\].*$"
     },
     "help": "Path relative to `https://go.netlicensing.io/core`, or to the base URL of your connection without `/v2/rest`. For example: `/v2/rest/product`"
   },

@@ -31,7 +31,7 @@ export const connection = {
     },
     {
       name: 'baseUrl', type: 'text', label: 'Base URL', advanced: true, default: DEFAULT_BASE_URL,
-      validate: { pattern: '^https://[^\\s?#]*[^\\s?#/]$' },
+      validate: { pattern: '^https://[^\\s?#@]*[^\\s?#@/]$' },
       help: 'Change only for a dedicated or Enterprise endpoint, or a NetLicensing Agent reachable over https. Your API key is sent to this address.'
     }
   ],

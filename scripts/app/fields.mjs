@@ -45,7 +45,8 @@ export const multi = (name, label, values, options = {}) =>
   field('select', name, label, {
     multiple: true,
     options: typeof values === 'string' ? `rpc://${values}` : choices(values),
-    value: `{{${ifSet(`parameters.${name}`, `join(parameters.${name}, ',')`)}}}`,
+    // An empty selection sends nothing: it must not clear the stored list.
+    value: `{{${ifSet(`length(ifempty(parameters.${name}, emptyarray)) > 0`, `join(parameters.${name}, ',')`)}}}`,
     ...options
   });
 
@@ -236,16 +237,15 @@ export const bundleFields = () => [
 ];
 
 export const transactionStatus = (options) =>
-  select('status', 'Status', [['Pending', 'PENDING'], ['Closed', 'CLOSED'], ['Cancelled', 'CANCELLED']], options);
-export const transactionSource = (options) =>
-  select('source', 'Source', [['Shop', 'SHOP'], ['Obtain bundle', 'OBTAIN_BUNDLE']], options);
+  select('status', 'Status', [['Pending', 'PENDING'], ['Closed', 'CLOSED']], options);
+// The other sources are set by NetLicensing itself.
+export const transactionSource = (options) => select('source', 'Source', [['Shop', 'SHOP']], options);
 
 export const transactionFields = () => [
   text('licenseeNumber', 'Licensee number'),
   num('grandTotal', 'Grand total'),
   num('discount', 'Discount'),
-  select('currency', 'Currency', CURRENCIES),
-  text('paymentMethod', 'Payment method')
+  select('currency', 'Currency', CURRENCIES)
   // No dates: NetLicensing sets the created and closed dates and ignores them in requests.
 ];
 

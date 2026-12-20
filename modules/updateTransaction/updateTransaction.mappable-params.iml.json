@@ -19,10 +19,6 @@
       {
         "label": "Closed",
         "value": "CLOSED"
-      },
-      {
-        "label": "Cancelled",
-        "value": "CANCELLED"
       }
     ]
   },
@@ -34,10 +30,6 @@
       {
         "label": "Shop",
         "value": "SHOP"
-      },
-      {
-        "label": "Obtain bundle",
-        "value": "OBTAIN_BUNDLE"
       }
     ]
   },
@@ -83,11 +75,6 @@
         "value": "USD"
       }
     ]
-  },
-  {
-    "name": "paymentMethod",
-    "type": "text",
-    "label": "Payment method"
   },
   {
     "name": "customProperties",

@@ -11,7 +11,7 @@
     "label": "License template numbers",
     "multiple": true,
     "options": "rpc://listLicenseTemplates",
-    "required": true
+    "required": false
   },
   {
     "name": "active",

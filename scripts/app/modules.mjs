@@ -415,7 +415,7 @@ define('validateLicensee', {
     F.pick('checkedModuleNumber', 'Module to check', 'listProductModules', { help: 'The output Checked module valid then says whether the customer may use this product module. A Licensee key cannot load this list: map the module number instead.' }),
     F.pick('productNumber', 'Product number', 'listProducts', { help: 'Needed only when the licensee is new and the product creates licensees automatically.' }),
     F.text('licenseeName', 'Licensee name', { help: 'Name of a licensee that is created automatically.' }),
-    F.bool('dryRun', 'Dry run', { default: false, help: 'Validate without saving anything: no checkout, node binding or quota use.' }),
+    F.bool('dryRun', 'Dry run', { default: false, help: 'No checkout, node binding or quota use. An unknown licensee is still created if you choose a product that creates licensees automatically.' }),
     F.bool('forOfflineUse', 'For offline use', { default: false }),
     {
       name: 'modules', type: 'array', label: 'Module parameters', validate: { maxItems: VALIDATION_SLOTS },
@@ -549,7 +549,7 @@ search('listBundles', { ...BUNDLE, label: 'Search bundles', description: 'Search
 get('getBundle', 'bundle', '/bundle', 'bundleNumber', 'Bundle number', 'listBundles', 'Get a bundle', 'Gets one bundle.', 'Analytics');
 create('createBundle', {
   ...BUNDLE, label: 'Create a bundle', description: 'Creates a bundle of license templates.', apiRole: 'Maintenance',
-  expect: [F.named(true), templateNumbers(true), F.activeCreate, F.newNumber, ...F.bundleFields()]
+  expect: [F.named(true), templateNumbers(false), F.activeCreate, F.newNumber, ...F.bundleFields()]
 });
 update('updateBundle', {
   ...BUNDLE, label: 'Update a bundle', description: 'Changes fields of a bundle.', apiRole: 'Maintenance',
@@ -663,8 +663,8 @@ get('getTransaction', 'transaction', '/transaction', 'transactionNumber', 'Trans
 create('createTransaction', {
   ...TRANSACTION, label: 'Create a transaction', description: 'Records a transaction.', apiRole: 'Admin',
   expect: [
-    F.transactionStatus({ required: true, default: 'PENDING' }),
-    F.transactionSource({ required: true, default: 'SHOP' }),
+    F.transactionStatus({ default: 'PENDING' }),
+    F.transactionSource({ default: 'SHOP' }),
     F.activeCreate, F.newNumber, ...F.transactionFields()
   ]
 });
@@ -820,7 +820,7 @@ const eventFields = [
   ['event', 'text', 'Event', 'WARNING_LEVEL_CHANGED', `{{${eventValue('Event', 'name')}}}`],
   ['timestamp', 'date', 'Timestamp', '2026-09-19T04:30:00.000Z', '{{if(body.timestamp, parseDate(body.timestamp), undefined)}}'],
   ['origin', 'text', 'Origin', 'Notification', "{{get(body, 'origin')}}"],
-  ['licenseeNumber', 'text', 'Licensee number', 'I-001', `{{ifempty(${eventValue('Licensee', 'number')}, ifempty(${eventValue('License', 'licensee')}, ${eventValue('Transaction', 'licenseeNumber')}))}}`],
+  ['licenseeNumber', 'text', 'Licensee number', 'I-001', `{{ifempty(${eventValue('Licensee', 'number')}, ${eventValue('License', 'licensee')})}}`],
   ['licenseNumber', 'text', 'License number', 'L-001', `{{${eventValue('License', 'number')}}}`],
   ['licenseTemplateNumber', 'text', 'License template number', 'LT-001', `{{${eventValue('License', 'licenseTemplate')}}}`],
   ['transactionNumber', 'text', 'Transaction number', 'T-001', `{{${eventValue('Transaction', 'number')}}}`],
@@ -857,6 +857,7 @@ define('watchEvents', {
   iface: [
     ...eventFields.map(([n, type, label]) => ({
       name: n, type, label,
+      ...(n === 'licenseeNumber' && { help: 'Empty for a processed payment: NetLicensing names the licenses there, under entities.Transaction[].licenses in Payload. Get a license returns its licensee.' }),
       ...(n === 'valid' && { help: 'Whether all listed product modules are valid.' }),
       ...(['warningLevel', 'productModuleNumber'].includes(n) && { help: 'The worst warning level, and the first module that has it.' })
     })),
@@ -907,12 +908,14 @@ const pairs = (name_, label) => ({
   spec: [{ name: 'key', type: 'text', label: 'Key' }, { name: 'value', type: 'text', label: 'Value' }]
 });
 const spread = (name_) => ({ '{{...}}': `{{toCollection(ifempty(parameters.${name_}, emptyarray), 'key', 'value')}}` });
+// A path on the host, without "." or ".." segments that would step out of the API.
+const UNDER_HOST = '^(?!.*[/\\\\](\\.|%2[eE]){1,2}([/\\\\?#]|$))/[^/\\\\].*$';
 define('makeApiCall', {
   type: 'universal',
   label: 'Make an API call',
   description: 'Performs an arbitrary authorized API call.',
   expect: [
-    { name: 'url', type: 'text', label: 'URL', required: true, validate: { pattern: '^/[^/\\\\].*$' }, help: 'Path relative to `https://go.netlicensing.io/core`, or to the base URL of your connection without `/v2/rest`. For example: `/v2/rest/product`' },
+    { name: 'url', type: 'text', label: 'URL', required: true, validate: { pattern: UNDER_HOST }, help: 'Path relative to `https://go.netlicensing.io/core`, or to the base URL of your connection without `/v2/rest`. For example: `/v2/rest/product`' },
     { name: 'method', type: 'select', label: 'Method', required: true, default: 'GET', options: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((m) => ({ label: m, value: m })) },
     {
       ...pairs('headers', 'Headers'),

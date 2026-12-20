@@ -31,7 +31,7 @@ export const errors = {
   402: { type: 'InvalidConfigurationError', message: `${infoMessage('Your NetLicensing plan does not include this operation.')} (HTTP 402)` },
   403: { type: 'InvalidConfigurationError', message: `NetLicensing refused the request (HTTP 403). Use an API key with the role named in the module description. The NetLicensing firewall can also block a request.${detail}` },
   404: { type: 'DataError', message: `${infoMessage('NetLicensing found nothing at this address.')} (HTTP 404).` },
-  429: { type: 'RateLimitError', message: `NetLicensing rate limit reached (HTTP 429). Retry later.${detail}` }
+  429: { type: 'RateLimitError', message: `NetLicensing rate limit reached (HTTP 429). Retry after 300 seconds.${detail}` }
 };
 
 // A NetLicensing item is { type, property: [{ name, value }], list: [{ name, property }] }.

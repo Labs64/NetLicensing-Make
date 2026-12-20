@@ -6,7 +6,7 @@
     "{{...}}": "{{toCollection(ifempty(parameters.customProperties, emptyarray), 'name', 'value')}}",
     "protocol": "WEBHOOK",
     "name": "{{parameters.name}}",
-    "events": "{{if(parameters.events, join(parameters.events, ','), undefined)}}",
+    "events": "{{if(length(ifempty(parameters.events, emptyarray)) > 0, join(parameters.events, ','), undefined)}}",
     "endpoint": "{{parameters.endpoint}}",
     "payload": "{{parameters.payload}}",
     "active": "{{parameters.active}}",
