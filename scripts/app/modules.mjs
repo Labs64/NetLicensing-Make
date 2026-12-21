@@ -768,7 +768,8 @@ define('getReport', {
       output: {
         report: '{{parameters.reportName}}',
         series: '{{item.name}}',
-        data: `{{parseJSON(${prop('item', 'data')})}}`,
+        // A series without points gives an empty list: Make's documentation does not say what parseJSON does with nothing.
+        data: `{{parseJSON(ifempty(${prop('item', 'data')}, '[]'))}}`,
         properties: "{{toCollection(ifempty(get(map(body.items.item[1].list, 'property', 'name', 'Properties'), 1), emptyarray), 'name', 'value')}}"
       }
     }

@@ -17,7 +17,7 @@
     "output": {
       "report": "{{parameters.reportName}}",
       "series": "{{item.name}}",
-      "data": "{{parseJSON(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'data'))}}",
+      "data": "{{parseJSON(ifempty(get(toCollection(ifempty(item.property, emptyarray), 'name', 'value'), 'data'), '[]'))}}",
       "properties": "{{toCollection(ifempty(get(map(body.items.item[1].list, 'property', 'name', 'Properties'), 1), emptyarray), 'name', 'value')}}"
     }
   }
