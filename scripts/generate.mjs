@@ -29,6 +29,8 @@ const manifest = {
   fileVersion: 1,
   generalCodeFiles: {
     base: write('general/base.iml.json', base),
+    // Not uploaded on purpose: Make's common data holds the credentials that are entered in Make itself,
+    // and writing {} over it would erase them. This app has none, so the file stays empty.
     common: write('general/common.json', {}),
     readme: 'general/readme.md',
     groups: write('modules/groups.json', groups)

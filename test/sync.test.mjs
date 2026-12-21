@@ -108,6 +108,20 @@ test('diff mode reports an edited section without writing it', async () => {
   assert.deepEqual(make.writes, []);
 });
 
+test('a changed crud type of an existing module is reported, because the update call cannot write it', async () => {
+  const make = fakeMake();
+  const state = {};
+  const [name, { metadata }] = Object.entries(app.modules).find(([, m]) => m.metadata.crud);
+  assert.deepEqual((await syncApp(make, app, state, { apply: true })).failed, []);
+  make.items.modules.find((m) => m.name === name).crud = 'other';
+  make.writes.length = 0;
+  for (const apply of [false, true]) {
+    const result = await syncApp(make, app, state, { apply });
+    assert.deepEqual(result.failed, [`module ${name}: crud is other, expected ${metadata.crud}. The update call has no crud field: change it in Make, or delete the module and re-run.`]);
+  }
+  assert.deepEqual(make.writes, []);
+});
+
 test('the icon is compared with the one uploaded last, and written only when it changed', async () => {
   const make = fakeMake();
   const state = {};

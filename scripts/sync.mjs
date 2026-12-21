@@ -202,6 +202,10 @@ export async function syncApp(make, app, state, { apply = false, allowPublic = f
         full = await sdk.modules.get(name, version, module);
       }
     }
+    // The SDK reads `crud` of a module but has no `crud` in its update body, so a changed one cannot be written.
+    if (crud && full.crud !== crud) {
+      result.failed.push(`module ${module}: crud is ${full.crud}, expected ${crud}. The update call has no crud field: change it in Make, or delete the module and re-run.`);
+    }
     // The type and webhook of an existing module cannot be changed through the API.
     if (full.typeId !== typeId) result.failed.push(`module ${module}: type is ${full.typeId}, expected ${typeId}. Delete it in Make and re-run.`);
     if (webhook && full.webhook !== webhook) result.failed.push(`module ${module}: not linked to webhook ${webhook}. Delete it in Make and re-run.`);
