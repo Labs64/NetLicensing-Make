@@ -58,7 +58,7 @@ A Licensee key sees only the records of its own licensee. See [API keys and role
 
 **Secrets**
 * A shop link for a licensee expires after 30 minutes unless you set **Valid until**. One made for a product only does not expire.
-* The number of an API key token is the key itself. Treat the output of token modules as a password.
+* The number of an API key token is the key itself. Treat the output of token modules as a password. **Make an API call** keeps its request body and the entries of its answer out of the logs, but returns the answer as it is, so treat the output of a call to tokens, notifications or payment methods in the same way.
 * Payment method modules leave out the credentials of the payment providers.
 
 **Lists**

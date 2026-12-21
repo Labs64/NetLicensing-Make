@@ -9,6 +9,13 @@
   },
   "body": "{{parameters.body}}",
   "type": "text",
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.body",
+      "response.body.items"
+    ]
+  },
   "response": {
     "output": {
       "body": "{{body}}",
