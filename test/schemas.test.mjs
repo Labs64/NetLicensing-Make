@@ -25,6 +25,16 @@ function validate(schema, path) {
   assert.ok(check(read(path)), `${path}: ${ajv.errorsText(check.errors, { separator: '\n' })}`);
 }
 
+test('fetches only main or a commit, not another path', () => {
+  for (const ref of ['../../other/repo/main', 'main/../x', 'v1', 'abc123']) {
+    assert.throws(
+      () => execFileSync(process.execPath, ['scripts/schemas.mjs', ref], { cwd: ROOT, stdio: 'pipe' }),
+      (error) => /main or a 40-character commit/.test(String(error.stderr)),
+      ref
+    );
+  }
+});
+
 const manifest = read('makecomapp.json');
 
 test('makecomapp.json', () => validate('makecomapp.schema.json', 'makecomapp.json'));

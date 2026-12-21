@@ -76,8 +76,8 @@ const manifest = {
     // SDK Endpoints are not used; the editor's schema requires the key.
     endpoint: {}
   },
-  // Filled by the Make Apps Editor when you link a Make account. Kept empty in the repository.
-  // Added by the Make Apps Editor when the app is linked to an account: keep them.
+  // Added by the Make Apps Editor when the app is linked to an account. They are kept as they are,
+  // and the repository holds an empty list.
   origins: existsSync(join(APP_DIR, 'makecomapp.json')) ? JSON.parse(readFileSync(join(APP_DIR, 'makecomapp.json'), 'utf8')).origins ?? [] : []
 };
 write('makecomapp.json', manifest);

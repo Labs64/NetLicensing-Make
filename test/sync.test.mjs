@@ -122,6 +122,13 @@ test('the icon is compared with the one uploaded last, and written only when it 
   assert.deepEqual((await syncApp(make, changed, state, { apply: true })).changed, []);
 });
 
+test('diff says that the app is not in Make yet, and writes nothing', async () => {
+  const make = fakeMake();
+  const result = await syncApp(make, app, {});
+  assert.deepEqual(result.changed, ['app (not in Make yet)']);
+  assert.deepEqual(make.writes, []);
+});
+
 test('refuses to adopt an existing app or to change a public one unasked', async () => {
   const make = fakeMake();
   make.items.apps.push({ name: 'netlicensing', version: 1, public: true });

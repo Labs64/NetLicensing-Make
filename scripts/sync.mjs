@@ -77,7 +77,12 @@ export async function syncApp(make, app, state, { apply = false, allowPublic = f
     const wanted = app.metadata.name;
     // Also proves the token can read custom apps, before anything is written.
     const existing = await sdk.apps.list({ cols: ['name', 'version'] });
-    if (!apply) throw new Error('Access to Make works, but make-app.json records no app yet. Run `npm run upload` to create it.');
+    if (!apply) {
+      // Access to Make works. There is nothing to compare with yet, and this is not a failure.
+      log('differs  app (make-app.json records no app yet; `npm run upload` creates it)');
+      result.changed.push('app (not in Make yet)');
+      return result;
+    }
     if (existing.some((a) => a.name === wanted || a.name.startsWith(`${wanted}-`))) {
       throw new Error(`An app named like "${wanted}" already exists. Record its name and version in make-app.json to update it.`);
     }

@@ -237,6 +237,13 @@ test('obtaining a bundle returns the new licenses and their numbers', async () =
   assert.equal(output.licenses[0].active, true);
 });
 
+test('a report series without points returns an empty list of points', async () => {
+  const list = (name, properties) => ({ name, property: Object.entries(properties).map(([n, value]) => ({ name: n, value })) });
+  const chart = item('Chart', {}, [list('Properties', { unit: 'day' }), { name: 'Empty', list: [] }, list('Blank', { data: '' })]);
+  const { output } = await call('getReport', { reportName: 'requests-day' }, [envelope([chart])]);
+  assert.deepEqual(output.map((s) => [s.series, s.data]), [['Empty', []], ['Blank', []]]);
+});
+
 test('a report returns one bundle per series with parsed points', async () => {
   const list = (name, properties) => ({ name, property: Object.entries(properties).map(([n, value]) => ({ name: n, value })) });
   const chart = item('Chart', {}, [list('Properties', { unit: 'day' }), list('RequestsPerDay', { data: '[[1,2]]' }), list('ValidationsPerDay', { data: '[[1,3]]' })]);
