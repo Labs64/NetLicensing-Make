@@ -144,6 +144,14 @@ test('requests that carry the API key are sanitized and handle errors', () => {
   }
 });
 
+test('Make an API call keeps what it sends and receives out of the logs', () => {
+  // It can reach any endpoint, such as the token list or a notification with its secret address.
+  const { sanitize } = moduleByName.makeApiCall.api.log;
+  for (const path of ['request.headers.authorization', 'request.body', 'response.body.items']) {
+    assert.ok(sanitize.includes(path), path);
+  }
+});
+
 test('a Make webhook address stays out of the request logs', () => {
   const sanitized = (api, name) => api.log?.sanitize ?? assert.fail(`${name}: no log entry`);
   const read = ['listNotifications', 'getNotification', 'createNotification', 'updateNotification'].map((name) => [name, moduleByName[name].api]);

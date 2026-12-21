@@ -934,6 +934,8 @@ define('makeApiCall', {
     qs: spread('qs'),
     body: '{{parameters.body}}',
     type: 'text',
+    // The call can reach any endpoint, such as the token list or a notification with its secret address.
+    log: { sanitize: [...SANITIZE, 'request.body', 'response.body.items'] },
     response: { output: { body: '{{body}}', headers: '{{headers}}', statusCode: '{{statusCode}}' } }
   },
   iface: [
