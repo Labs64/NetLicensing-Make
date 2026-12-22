@@ -42,7 +42,8 @@ function define(name, { type, label, description, crud, expect = [], parameters 
 /** A list of entities with filters, sorting and paging. */
 function search(name, { entity, path, label, description, apiRole, filters = [], sort = true }) {
   const fields = filters.map((filter) => filter.field);
-  // Only filters NetLicensing honours are sent: parent records, `active`, `tokenType` and `shopOnly`.
+  // Only filters NetLicensing applies are sent, as seen on the live API on 2026-12-22. The API description
+  // documents `tokenType`, `shopOnly` and the licensee of a transaction, not `active` or the other parents.
   const clauses = filters.map((filter) => filter.clause).filter(Boolean);
   // What NetLicensing cannot filter on, the app compares after reading.
   const matches = filters.map((filter) => filter.match).filter(Boolean);
@@ -266,11 +267,13 @@ define('renderPricingTable', {
     headers: { Accept: 'text/html' },
     response: {
       type: { '*': 'json', '200-299': 'text' },
+      // The container of the table, see https://netlicensing.io/wiki/pricing-table
+      valid: { condition: "{{contains(body, 'nlic-pricing-table')}}", message: 'The answer is not a pricing table of NetLicensing. Check the Base URL of the connection.' },
       output: { productModuleNumber: '{{parameters.productModuleNumber}}', html: '{{body}}' }
     }
   },
   iface: [{ name: 'productModuleNumber', type: 'text', label: 'Product module number' }, { name: 'html', type: 'text', label: 'HTML' }],
-  sample: { productModuleNumber: 'PM-001', html: '<table>...</table>' }
+  sample: { productModuleNumber: 'PM-001', html: '<div class="nlic-pricing-table">...</div>' }
 });
 
 // --- License templates ------------------------------------------------------------------------
@@ -629,6 +632,7 @@ const tokenFields = [
     { label: 'Default', value: 'DEFAULT' }
   ], { required: true }),
   F.date('expirationTime', 'Valid until', { help: 'If empty, the default lifetime of the token type applies. API keys do not expire.' }),
+  F.activeCreate, F.newNumber,
   F.custom
 ];
 action('createToken', {

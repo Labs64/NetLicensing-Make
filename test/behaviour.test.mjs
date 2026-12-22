@@ -458,13 +458,23 @@ test('transactions offer no date that NetLicensing would ignore', () => {
 
 const fieldOf = (module, name) => moduleByName[module].fields.find((f) => f.name === name);
 
-// TransactionStatus and the note on TransactionForm.source in the API description.
-test('transactions offer only the statuses and the source the API describes for them', () => {
+// TransactionStatus and the note on TransactionForm.source in the API description, and CANCELLED from the wiki.
+test('transactions offer only the statuses and the source NetLicensing documents', () => {
   for (const name of ['createTransaction', 'updateTransaction']) {
-    assert.deepEqual(fieldOf(name, 'status').options.map((o) => o.value), ['PENDING', 'CLOSED'], name);
+    assert.deepEqual(fieldOf(name, 'status').options.map((o) => o.value), ['PENDING', 'CLOSED', 'CANCELLED'], name);
     assert.deepEqual(fieldOf(name, 'source').options.map((o) => o.value), ['SHOP'], name);
   }
   for (const field of ['status', 'source']) assert.ok(!fieldOf('createTransaction', field).required, field);
+});
+
+test('a pricing table must be one, not the sign-in page of a gateway', async () => {
+  const answer = (body) => run({
+    base, communication: moduleByName.renderPricingTable.api, parameters: { productModuleNumber: 'M1' },
+    send: async () => ({ statusCode: 200, body })
+  });
+  const html = '<div class="nlic-pricing-table"></div>';
+  assert.deepEqual([await answer(html)].flat()[0], { productModuleNumber: 'M1', html });
+  await assert.rejects(answer('<html>Sign in</html>'), /not a pricing table/);
 });
 
 test('a bundle needs only a name, as in the API', async () => {

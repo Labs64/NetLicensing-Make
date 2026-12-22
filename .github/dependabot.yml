@@ -4,7 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A malicious release is usually found within days. Security updates do not wait
+    cooldown:
+      default-days: 7
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    # A malicious release is usually found within days. Security updates do not wait
+    cooldown:
+      default-days: 7

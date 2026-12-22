@@ -1,6 +1,6 @@
 // Downloads the JSON schemas of the Make Apps Editor (MIT, © Celonis) into test/fixtures/make-schemas/,
 // which Git ignores. The tests fetch the pinned version when it is missing; `npm run schemas` fetches it
-// again, and `node scripts/schemas.mjs main` the latest one.
+// again, and `node scripts/schemas.mjs master` the latest one.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const PINNED = '45affd1fd1092107e1ea5f43e05866633081525a';
 const ref = process.argv[2] ?? PINNED;
 // The ref becomes part of the address, so "../" could reach another repository.
-if (!/^(main|[0-9a-f]{40})$/.test(ref)) {
-  console.error('The git ref must be main or a 40-character commit id.');
+if (!/^(master|[0-9a-f]{40})$/.test(ref)) {
+  console.error('The git ref must be master or a 40-character commit id.');
   process.exit(1);
 }
 const SOURCE = `https://raw.githubusercontent.com/integromat/vscode-apps-sdk/${ref}`;

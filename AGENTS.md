@@ -5,8 +5,8 @@ Human-oriented detail (CI, upload, publishing) is in [CONTRIBUTING.md](CONTRIBUT
 
 ## What this is
 
-The official Make custom app for Labs64 NetLicensing. It covers every operation of
-[n8n-nodes-netlicensing](https://github.com/Labs64/n8n-nodes-netlicensing) and adds a few. Make runs IML and JSON only:
+The official Make custom app for Labs64 NetLicensing. It covers every operation of the
+NetLicensing OpenAPI description. Make runs IML and JSON only:
 no npm library runs inside the app. The definitions in `scripts/app/*.mjs` are the source of truth;
 `npm run generate` writes `makecomapp.json`, `general/base.iml.json`, `modules/`, `connections/`,
 `webhooks/` and `rpcs/` from them. `general/readme.md` is written by hand.

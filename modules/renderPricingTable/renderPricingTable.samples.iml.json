@@ -1,4 +1,4 @@
 {
   "productModuleNumber": "PM-001",
-  "html": "<table>...</table>"
+  "html": "<div class=\"nlic-pricing-table\">...</div>"
 }

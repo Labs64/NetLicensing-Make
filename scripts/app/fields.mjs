@@ -236,8 +236,9 @@ export const bundleFields = () => [
   text('description', 'Description', { multiline: true })
 ];
 
+// The wiki's "Update transaction" example sends CANCELLED; the OpenAPI description lists only the others.
 export const transactionStatus = (options) =>
-  select('status', 'Status', [['Pending', 'PENDING'], ['Closed', 'CLOSED']], options);
+  select('status', 'Status', [['Pending', 'PENDING'], ['Closed', 'CLOSED'], ['Cancelled', 'CANCELLED']], options);
 // The other sources are set by NetLicensing itself.
 export const transactionSource = (options) => select('source', 'Source', [['Shop', 'SHOP']], options);
 

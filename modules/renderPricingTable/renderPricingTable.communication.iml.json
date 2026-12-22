@@ -12,6 +12,10 @@
       "*": "json",
       "200-299": "text"
     },
+    "valid": {
+      "condition": "{{contains(body, 'nlic-pricing-table')}}",
+      "message": "The answer is not a pricing table of NetLicensing. Check the Base URL of the connection."
+    },
     "output": {
       "productModuleNumber": "{{parameters.productModuleNumber}}",
       "html": "{{body}}"

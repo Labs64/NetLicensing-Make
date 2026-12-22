@@ -11,6 +11,10 @@
       {
         "label": "Closed",
         "value": "CLOSED"
+      },
+      {
+        "label": "Cancelled",
+        "value": "CANCELLED"
       }
     ],
     "default": "PENDING"

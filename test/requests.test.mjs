@@ -50,7 +50,8 @@ async function firstRequest(communication, parameters) {
     base, communication, parameters,
     send: async (request) => {
       sent ??= request;
-      return { statusCode: 200, body: { infos: { info: [] }, items: { item: [] } } };
+      const page = communication.headers?.Accept === 'text/html';
+      return { statusCode: 200, body: page ? '<div class="nlic-pricing-table"></div>' : { infos: { info: [] }, items: { item: [] } } };
     }
   });
   return sent;
