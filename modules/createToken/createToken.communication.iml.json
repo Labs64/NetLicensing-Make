@@ -9,7 +9,9 @@
     "licenseeNumber": "{{parameters.licenseeNumber}}",
     "privateKey": "{{parameters.privateKey}}",
     "action": "{{parameters.action}}",
-    "expirationTime": "{{if(parameters.expirationTime, formatDate(parameters.expirationTime, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}"
+    "expirationTime": "{{if(parameters.expirationTime, formatDate(parameters.expirationTime, 'YYYY-MM-DDTHH:mm:ss', 'UTC') + 'Z', undefined)}}",
+    "active": "{{parameters.active}}",
+    "number": "{{parameters.number}}"
   },
   "log": {
     "sanitize": [

@@ -95,6 +95,18 @@
     "help": "If empty, the default lifetime of the token type applies. API keys do not expire."
   },
   {
+    "name": "active",
+    "type": "boolean",
+    "label": "Active",
+    "default": true
+  },
+  {
+    "name": "number",
+    "type": "text",
+    "label": "Number",
+    "help": "Your own unique number: letters, digits and - _ . @ + & $ :. NetLicensing creates one if empty."
+  },
+  {
     "name": "customProperties",
     "type": "array",
     "label": "Custom properties",

@@ -136,7 +136,7 @@ test('requests that carry the API key are sanitized and handle errors', () => {
   for (const { name, api } of modules) {
     if (api.log) assert.ok(api.log.sanitize.includes('request.headers.authorization'), name);
     // NetLicensing can report a failure inside a successful response.
-    if (api.url && !['makeApiCall', 'renderPricingTable'].includes(name)) assert.ok(api.response.valid, `${name}: no response.valid`);
+    if (api.url && name !== 'makeApiCall') assert.ok(api.response.valid, `${name}: no response.valid`);
   }
   // Responses with keys or payment credentials stay out of the logs.
   for (const name of ['listTokens', 'getToken', 'createToken', 'createShopLink', 'listPaymentMethods', 'getPaymentMethod', 'updatePaymentMethod']) {
