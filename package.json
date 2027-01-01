@@ -60,7 +60,7 @@
     "@eslint/js": "^10.0.1",
     "ajv": "^8.20.0",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "netlicensing-client": "^2.0.7",
     "yaml": "^2.9.1"
   }
